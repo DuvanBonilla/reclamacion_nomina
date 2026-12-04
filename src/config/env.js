@@ -24,8 +24,24 @@ function urlCompatible(url) {
   return url + (url.includes('?') ? '&' : '?') + 'uselibpqcompat=true';
 }
 
+/**
+ * Subruta donde se publica la aplicación (BASE_PATH), p. ej. `/reclamacion_nomina` cuando Apache la sirve en
+ * http://servidor/reclamacion_nomina/. Vacía o `/` = en la raíz del dominio. Se devuelve sin `/` al final.
+ * @param {string} [valor]
+ * @returns {string} '' o '/algo'
+ */
+function normalizarBase(valor) {
+  const v = String(valor || '').trim().replace(/\/+$/, '');
+  if (!v) return '';
+  const base = v.startsWith('/') ? v : `/${v}`;
+  if (!/^(\/[A-Za-z0-9_-]+)+$/.test(base)) throw new Error(`BASE_PATH inválido: "${valor}". Ejemplo válido: /reclamacion_nomina`);
+  return base;
+}
+
 module.exports = {
   port: Number(process.env.PORT) || 3000,
+  // Prefijo de todas las rutas (páginas, API, estáticos y cookie). '' en la raíz.
+  basePath: normalizarBase(process.env.BASE_PATH),
   isProduction: process.env.NODE_ENV === 'production',
   // true cuando la app queda detrás de HTTPS (cookie "secure"); en local con http déjalo en false.
   cookieSegura: process.env.COOKIE_SEGURA === 'true',

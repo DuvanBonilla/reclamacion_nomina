@@ -2,6 +2,15 @@
  * @fileoverview Utilidades de interfaz: modales, avisos y menú de cuenta.
  * También anima los selectores segmentados (`.vista-sel`) y pide confirmación antes de cerrar sesión.
  */
+
+/**
+ * Antepone la subruta de la aplicación (BASE_PATH, en `<html data-base>`) a una ruta absoluta del servidor.
+ * Ej.: con BASE_PATH=/reclamacion_nomina, RUTA('/novedades') → '/reclamacion_nomina/novedades'. Sin subruta la deja igual.
+ * @param {string} p Ruta que empieza con «/».
+ * @returns {string}
+ */
+window.RUTA = (p) => (document.documentElement.dataset.base || '') + p;
+
 (function () {
   /** ¿La persona pidió reducir animaciones? Si sí, los modales se cierran sin transición. */
   const reducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -145,7 +154,7 @@
   /** Cerrar sesión pide confirmación en todos los botones «Salir» / «Cerrar sesión» (formularios que envían a /salir). */
   document.addEventListener('submit', (e) => {
     const f = e.target;
-    if (!(f instanceof HTMLFormElement) || f.getAttribute('action') !== '/salir') return;
+    if (!(f instanceof HTMLFormElement) || f.getAttribute('action') !== RUTA('/salir')) return;
     e.preventDefault();
     confirmar({ titulo: 'Cerrar sesión', texto: '¿Quieres cerrar tu sesión? Tendrás que ingresar de nuevo con tu usuario y clave.', ok: 'Cerrar sesión', cancelar: 'Quedarme', tipo: 'info' })
       .then((ok) => { if (ok) f.submit(); });

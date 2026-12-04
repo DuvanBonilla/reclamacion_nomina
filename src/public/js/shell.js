@@ -65,7 +65,7 @@
     /** Texto de la segunda línea de cada notificación según estado y permiso. */
     const msg = (n) => (n.estado === 'devuelta' ? (H.tiene('editar') ? 'devuelta, pendiente de corregir' : 'devuelta para revisión') : `esperando tu aprobación${(() => { const k = H.unidadesDe(n).filter((u) => H.etapaUnidad(n, u.x)).length; return k ? ` (${k} por aprobar)` : ''; })()}`);
     document.getElementById('campana-lista').innerHTML = pendientes.length
-      ? pendientes.map((n) => `<li><a href="/novedades?ver=${n.id}"><strong>Novedad #${n.id}</strong><span>${n.tipos.map((t) => H.TIPOS[t]).join(" + ")} · ${msg(n)}</span><small>${H.fmtFecha(n.fechaRegistro)}</small></a></li>`).join('')
+      ? pendientes.map((n) => `<li><a href="${RUTA('/novedades')}?ver=${n.id}"><strong>Novedad #${n.id}</strong><span>${n.tipos.map((t) => H.TIPOS[t]).join(" + ")} · ${msg(n)}</span><small>${H.fmtFecha(n.fechaRegistro)}</small></a></li>`).join('')
       : '<li class="menu-vacio">No tienes notificaciones.</li>';
   }
   pintarCampana();

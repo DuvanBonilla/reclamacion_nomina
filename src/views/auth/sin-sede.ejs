@@ -5,7 +5,7 @@
     <p class="eyebrow">Acceso</p>
     <h1>Sin sede asignada</h1>
     <p class="login-sub">Tu cuenta aún no tiene acceso a ninguna sede (Santa Marta o Urabá). Pide al administrador que te la asigne y vuelve a ingresar.</p>
-    <form action="/salir" method="post"><button class="btn btn-primary btn-lg" type="submit"><%- icon('logout') %> Cerrar sesión</button></form>
+    <form action="<%= base %>/salir" method="post"><button class="btn btn-primary btn-lg" type="submit"><%- icon('logout') %> Cerrar sesión</button></form>
   </div>
 </div>
 <%- include('../partials/foot') %>

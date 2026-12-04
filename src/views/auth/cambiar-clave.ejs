@@ -1,6 +1,6 @@
 <%- include('../partials/head') %>
 <div class="login-escena">
-  <form class="login-card" action="/cambiar-clave" method="post" autocomplete="off">
+  <form class="login-card" action="<%= base %>/cambiar-clave" method="post" autocomplete="off">
     <span class="login-marca"><%- icon('key') %></span>
     <p class="eyebrow"><%= forzado ? 'Primer ingreso' : 'Cuenta' %></p>
     <h1>Cambiar contraseña</h1>
@@ -10,7 +10,7 @@
     <label class="field"><span>Contraseña nueva</span><input name="nueva" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
     <label class="field"><span>Confirmar contraseña nueva</span><input name="confirmar" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
     <button class="btn btn-primary btn-lg" type="submit"><%- icon('check') %> Guardar contraseña</button>
-    <% if (!forzado) { %><a class="btn btn-light" href="/">Cancelar</a><% } %>
+    <% if (!forzado) { %><a class="btn btn-light" href="<%= base %>/">Cancelar</a><% } %>
   </form>
 </div>
 <%- include('../partials/foot') %>

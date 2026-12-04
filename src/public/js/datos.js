@@ -261,9 +261,9 @@
    */
   async function api(url, opciones = {}) {
     let res;
-    try { res = await fetch(url, opciones); } catch (_) { throw new Error('No hay conexión con el servidor.'); }
+    try { res = await fetch(RUTA(url), opciones); } catch (_) { throw new Error('No hay conexión con el servidor.'); }
     const cuerpo = await res.json().catch(() => ({}));
-    if (res.status === 401) { location.href = '/login'; throw new Error('Tu sesión expiró.'); }
+    if (res.status === 401) { location.href = RUTA('/login'); throw new Error('Tu sesión expiró.'); }
     if (!res.ok) throw new Error(cuerpo.error || 'No se pudo completar la acción.');
     return cuerpo;
   }

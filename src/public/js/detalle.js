@@ -79,7 +79,7 @@
   }
   /** Enlaces a los adjuntos del grupo (vacío si no tiene); abren en otra pestaña. */
   const adjuntosGrupo = (g) => (g.archivos && g.archivos.length
-    ? `<span class="grupo-adj-det">${g.archivos.map((a) => `<a class="enlace-adj" href="/adjuntos/${a.id}" target="_blank" rel="noopener">${icon('paperclip')} ${e(a.nombre)}</a>`).join('')}</span>` : '');
+    ? `<span class="grupo-adj-det">${g.archivos.map((a) => `<a class="enlace-adj" href="${RUTA('/adjuntos/')}${a.id}" target="_blank" rel="noopener">${icon('paperclip')} ${e(a.nombre)}</a>`).join('')}</span>` : '');
   /**
    * Cada grupo se muestra con su tipo, sus servicios y su personal.
    * Una sección por grupo con su título (número y tipo), sus servicios, su tabla de personal y sus adjuntos.
@@ -115,7 +115,7 @@
     const linea = (d) => `<li class="trab-res-fila"><span class="trab-res-serv">${e(nombreServ(d.servicio || g.servicios[0]))}</span>
       ${g.tipo === 'cambio' ? `<span class="pill-mov pill-mov--${d.sentido}">${d.sentido === 'sale' ? 'Sale' : 'Entra'}</span>` : `<span>${d.unidad === 'No aplica' ? 'Solo valor' : `${e(d.unidad)} · ${H.fmtCant(d.cantidad)}`}</span><strong>${H.fmtCOP(d.valor)}</strong>`}
       ${d.comentario ? `<em class="trab-res-com">${e(d.comentario)}</em>` : ''}<span class="ap-celda"><span class="pill-ap pill-ap--${estadoUnidad(d)[0]}">${estadoUnidad(d)[1]}</span></span></li>`;
-    const adj = (g.archivos || []).length ? g.archivos.map((a) => `<a class="enlace-adj" href="/adjuntos/${a.id}" target="_blank" rel="noopener">${icon('paperclip')} ${e(a.nombre)}</a>`).join('') : 'Sin adjuntos';
+    const adj = (g.archivos || []).length ? g.archivos.map((a) => `<a class="enlace-adj" href="${RUTA('/adjuntos/')}${a.id}" target="_blank" rel="noopener">${icon('paperclip')} ${e(a.nombre)}</a>`).join('') : 'Sin adjuntos';
     return `<section class="trab-res"><div class="trab-res-cab"><span class="avatar">${e(filas[0].trabajador.split(' ').filter(Boolean).slice(0, 2).map((x) => x[0]).join('').toUpperCase())}</span>
         <div><h3>${e(filas[0].trabajador)}</h3><small>Código ${e(f.cod)} · Grupo ${g.numero} · ${H.TIPOS[g.tipo]}</small></div>
         <button type="button" class="btn btn-light" data-det-completa>${icon('file')} Ver novedad completa</button></div>
@@ -150,7 +150,7 @@
         <div class="dato"><dt>Coordinador</dt><dd>${e(n.coordinador)}</dd></div>
         <div class="dato"><dt>Zona</dt><dd>${e(n.zona)} · ${e(n.subzona)}</dd></div>
         <div class="dato"><dt>Registrada</dt><dd>${H.fmtFechaHora(n.fechaRegistro)}</dd></div>
-        <div class="dato dato--ancho"><dt>Adjuntos</dt><dd>${n.archivos.length ? `<span class="grupo-adj-det grupo-adj-det--resumen">${n.archivos.map((a) => `<a class="enlace-adj" href="/adjuntos/${a.id}" target="_blank" rel="noopener">${icon('paperclip')} ${e(a.nombre)}</a>`).join('')}</span>` : 'Sin adjuntos'}</dd></div>
+        <div class="dato dato--ancho"><dt>Adjuntos</dt><dd>${n.archivos.length ? `<span class="grupo-adj-det grupo-adj-det--resumen">${n.archivos.map((a) => `<a class="enlace-adj" href="${RUTA('/adjuntos/')}${a.id}" target="_blank" rel="noopener">${icon('paperclip')} ${e(a.nombre)}</a>`).join('')}</span>` : 'Sin adjuntos'}</dd></div>
       </dl>
       <section><h3 class="seccion-titulo">${icon('shield')} Aprobaciones</h3><div class="pasos">${paso(n, 'Costos')}<span class="paso-flecha">${icon('chevron')}</span>${paso(n, 'Nómina')}</div></section>
       ${gruposHTML(n)}
@@ -238,7 +238,7 @@
     const b = ev.target.closest('[data-accion]');
     if (!b) return;
     const a = b.dataset.accion;
-    if (a === 'editar') { location.href = `/novedades/${actual.id}/editar`; return; }
+    if (a === 'editar') { location.href = RUTA(`/novedades/${actual.id}/editar`); return; }
     if (enfoque && ['aprobarCostos', 'aprobarNomina', 'devolver'].includes(a)) {
       const g = actual.grupos.find((x) => x.numero === enfoque.grupo);
       const fs = g ? g.detalles.filter((d) => d.cod === enfoque.cod && (!enfoque.servicio || (d.servicio || '') === enfoque.servicio)) : [];

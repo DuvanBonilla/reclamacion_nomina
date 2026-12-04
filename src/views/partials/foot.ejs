@@ -6,9 +6,9 @@
 </div>
 <% } %>
 <div class="toasts" id="toasts" aria-live="polite" popover="manual"></div>
-<script src="/static/js/ui.js"></script>
-<% if (conNav2) { %><script src="/static/js/datos.js"></script><script src="/static/js/shell.js"></script><% } %>
-<% scripts.forEach((s) => { %><script src="/static/js/<%= s %>"></script>
+<script src="<%= base %>/static/js/ui.js"></script>
+<% if (conNav2) { %><script src="<%= base %>/static/js/datos.js"></script><script src="<%= base %>/static/js/shell.js"></script><% } %>
+<% scripts.forEach((s) => { %><script src="<%= base %>/static/js/<%= s %>"></script>
 <% }) %>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <%- include('../partials/head') %>
 <div class="login-escena">
-  <form class="login-card" action="/sede" method="post" autocomplete="off">
+  <form class="login-card" action="<%= base %>/sede" method="post" autocomplete="off">
     <span class="login-marca"><%- icon('shield') %></span>
     <p class="eyebrow">Administrador</p>
     <h1>¿A qué sede quieres entrar?</h1>
@@ -11,7 +11,7 @@
       <button class="btn btn-lg <%= s.id === actual ? 'btn-primary' : 'btn-light' %>" type="submit" name="sedeId" value="<%= s.id %>"><%= s.nombre %></button>
       <% }) %>
     </div>
-    <% if (actual) { %><a class="btn btn-light" href="/">Cancelar</a><% } %>
+    <% if (actual) { %><a class="btn btn-light" href="<%= base %>/">Cancelar</a><% } %>
   </form>
 </div>
 <%- include('../partials/foot') %>

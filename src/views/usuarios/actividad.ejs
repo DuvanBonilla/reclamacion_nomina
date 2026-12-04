@@ -1,7 +1,7 @@
 <%- include('../partials/head') %>
 
 <section class="card reveal" style="--i:1">
-  <form class="tabla-head tabla-head--filtros" method="get" action="/actividad" autocomplete="off">
+  <form class="tabla-head tabla-head--filtros" method="get" action="<%= base %>/actividad" autocomplete="off">
     <div class="buscador buscador--ancho"><%- icon('search', 'buscador-icono') %><input type="search" name="usuario" value="<%= f.usuario %>" maxlength="60" placeholder="Buscar por usuario o detalle" aria-label="Buscar por usuario o detalle"></div>
     <select name="tipo" class="select-corto" aria-label="Tipo de evento">
       <option value="">Todos los eventos</option>

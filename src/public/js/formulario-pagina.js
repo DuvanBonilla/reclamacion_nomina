@@ -772,7 +772,7 @@
     try {
       const n = await H.guardar(modo === 'editar' ? base.id : null, datos, S.grupos.map((g) => g.archivos));
       try { sessionStorage.setItem('nomina_aviso', modo === 'editar' ? `Novedad #${n.id} actualizada.` : `Novedad #${n.id} registrada.`); sessionStorage.setItem('nomina_nueva', String(n.id)); } catch (_) { /* ignorado */ }
-      location.href = '/novedades';
+      location.href = RUTA('/novedades');
     } catch (err) {
       S.enviando = false; boton.disabled = false;
       UI.aviso(err.message, 'error', 5000);
@@ -787,7 +787,7 @@
     S.grupos = [nuevoGrupo(tiposDisponibles().length === 1 ? tiposDisponibles()[0] : '')];
   } else {
     const permitido = base && H.puede(base, 'editar');
-    if (!permitido) { try { sessionStorage.setItem('nomina_aviso', 'No tienes permiso para esa acción o la novedad no existe.'); } catch (_) { /* ignorado */ } location.href = '/novedades'; return; }
+    if (!permitido) { try { sessionStorage.setItem('nomina_aviso', 'No tienes permiso para esa acción o la novedad no existe.'); } catch (_) { /* ignorado */ } location.href = RUTA('/novedades'); return; }
     form.fecha.value = base.fechaNovedad; $('f-guardar-txt').textContent = 'Guardar cambios';
     opcionesSemana();
     form.subzona.value = base.subzona; opcionesCoordinador(); form.coordinador.value = String(base.coordinadorId);

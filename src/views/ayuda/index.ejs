@@ -24,7 +24,7 @@
       <div class="ayuda-txt">
         <p>Documentación del código del proyecto (módulos, funciones, parámetros y reglas), generada automáticamente a partir de los comentarios del código. Está dirigida a quienes desarrollan o mantienen el aplicativo y solo es visible para el administrador.</p>
         <% if (tecnica.lista) { %>
-        <p><a class="btn btn-primary" href="/ayuda/tecnica/" target="_blank" rel="noopener"><%- icon('eye', 'btn-icon') %> Abrir documentación técnica</a></p>
+        <p><a class="btn btn-primary" href="<%= base %>/ayuda/tecnica/" target="_blank" rel="noopener"><%- icon('eye', 'btn-icon') %> Abrir documentación técnica</a></p>
         <% } else { %>
         <p class="nota-aviso"><%- icon('info') %><span>Aún no ha sido generada. En el servidor, ejecutar <code>npm run docs</code> y recargar esta página.</span></p>
         <% } %>

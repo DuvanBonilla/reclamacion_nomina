@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-base="<%= base %>">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= titulo %> · Novedades de nómina</title>
-  <link rel="icon" type="image/png" href="/static/img/favicon.png">
-  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="icon" type="image/png" href="<%= base %>/static/img/favicon.png">
+  <link rel="stylesheet" href="<%= base %>/static/css/app.css">
 </head>
 <% const conNav = typeof sinNav === 'undefined' || !sinNav; %>
 <body class="<%= conNav ? '' : 'pagina-auth' %>">
@@ -14,26 +14,26 @@
 <script type="application/json" id="datos-app"><%- datosJson %></script>
 <div class="shell">
   <aside class="sidebar" aria-label="Navegación principal">
-    <a class="sb-logo" href="/" aria-label="Novedades de nómina, inicio"><img src="/static/img/logo-cargoban-icono-blanco.png" alt="Cargoban" width="228" height="240"></a>
+    <a class="sb-logo" href="<%= base %>/" aria-label="Novedades de nómina, inicio"><img src="<%= base %>/static/img/logo-cargoban-icono-blanco.png" alt="Cargoban" width="228" height="240"></a>
     <nav class="sb-nav" aria-label="Menú principal">
-      <a href="/" class="sb-item <%= activo === 'inicio' ? 'activo' : '' %>" aria-label="Inicio"><%- icon('home') %><span>Inicio</span></a>
-      <a href="/novedades" class="sb-item <%= activo === 'novedades' ? 'activo' : '' %>" aria-label="Novedades"><%- icon('file') %><span>Novedades</span></a>
+      <a href="<%= base %>/" class="sb-item <%= activo === 'inicio' ? 'activo' : '' %>" aria-label="Inicio"><%- icon('home') %><span>Inicio</span></a>
+      <a href="<%= base %>/novedades" class="sb-item <%= activo === 'novedades' ? 'activo' : '' %>" aria-label="Novedades"><%- icon('file') %><span>Novedades</span></a>
       <% if (tiene('gestionar_coordinadores')) { %>
-      <a href="/coordinadores" class="sb-item <%= activo === 'coordinadores' ? 'activo' : '' %>" aria-label="Coordinadores"><%- icon('user') %><span>Coordinadores</span></a>
+      <a href="<%= base %>/coordinadores" class="sb-item <%= activo === 'coordinadores' ? 'activo' : '' %>" aria-label="Coordinadores"><%- icon('user') %><span>Coordinadores</span></a>
       <% } %>
       <% if (tiene('gestionar_usuarios')) { %>
       <div class="sb-grupo <%= activo === 'configuracion' || activo === 'ayuda' ? 'activo-grupo' : '' %>">
         <button type="button" class="sb-item sb-grupo-btn <%= activo === 'configuracion' || activo === 'ayuda' ? 'activo' : '' %>" aria-haspopup="true" aria-expanded="false" aria-controls="sb-sub" aria-label="Configuración"><%- icon('settings') %><span>Configuración</span></button>
         <div class="sb-sub" id="sb-sub" role="menu">
-          <a href="/configuracion" role="menuitem" class="sb-sub-item <%= activo === 'configuracion' ? 'activo' : '' %>"><%- icon('user') %><span>Usuarios</span></a>
-          <a href="/ayuda" role="menuitem" class="sb-sub-item <%= activo === 'ayuda' ? 'activo' : '' %>"><%- icon('info') %><span>Ayuda</span></a>
+          <a href="<%= base %>/configuracion" role="menuitem" class="sb-sub-item <%= activo === 'configuracion' ? 'activo' : '' %>"><%- icon('user') %><span>Usuarios</span></a>
+          <a href="<%= base %>/ayuda" role="menuitem" class="sb-sub-item <%= activo === 'ayuda' ? 'activo' : '' %>"><%- icon('info') %><span>Ayuda</span></a>
         </div>
       </div>
       <% } else { %>
-      <a href="/ayuda" class="sb-item <%= activo === 'ayuda' ? 'activo' : '' %>" aria-label="Ayuda"><%- icon('info') %><span>Ayuda</span></a>
+      <a href="<%= base %>/ayuda" class="sb-item <%= activo === 'ayuda' ? 'activo' : '' %>" aria-label="Ayuda"><%- icon('info') %><span>Ayuda</span></a>
       <% } %>
     </nav>
-    <form action="/salir" method="post" class="sb-salir-form"><button class="sb-item sb-salir" type="submit" aria-label="Salir"><%- icon('logout') %><span>Salir</span></button></form>
+    <form action="<%= base %>/salir" method="post" class="sb-salir-form"><button class="sb-item sb-salir" type="submit" aria-label="Salir"><%- icon('logout') %><span>Salir</span></button></form>
   </aside>
 
   <div class="principal">
@@ -61,7 +61,7 @@
           </button>
           <div class="menu menu--sede" role="menu">
             <p class="menu-titulo">Sede de trabajo</p>
-            <form action="/sede" method="post">
+            <form action="<%= base %>/sede" method="post">
               <input type="hidden" name="volver" value="<%= ruta.split('/').slice(0, 2).join('/') %>">
               <% sedes.forEach((s) => { %><button class="menu-enlace<%= s.id === usuario.sedeId ? ' menu-enlace--activo' : '' %>" type="submit" name="sedeId" value="<%= s.id %>"><%- icon(s.id === usuario.sedeId ? 'check' : 'shield') %> <%= s.nombre %></button><% }) %>
             </form>
@@ -81,8 +81,8 @@
           </button>
           <div class="menu menu--usuario" role="menu">
             <div class="menu-persona"><strong><%= usuario.nombre %></strong><span><%= usuario.correo %></span><span class="menu-zona"><%- icon('shield') %> Zona: <%= usuario.zona %></span></div>
-            <a class="menu-enlace" href="/cambiar-clave"><%- icon('key') %> Cambiar contraseña</a>
-            <form action="/salir" method="post"><button class="menu-salir" type="submit"><%- icon('logout') %> Cerrar sesión</button></form>
+            <a class="menu-enlace" href="<%= base %>/cambiar-clave"><%- icon('key') %> Cambiar contraseña</a>
+            <form action="<%= base %>/salir" method="post"><button class="menu-salir" type="submit"><%- icon('logout') %> Cerrar sesión</button></form>
           </div>
         </div>
       </div>

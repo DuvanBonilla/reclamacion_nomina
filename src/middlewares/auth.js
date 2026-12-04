@@ -12,7 +12,7 @@ const { vistaDatos } = require('../modules/datosApp');
 
 /**
  * Middleware de sesión (express-session) guardada en la tabla `sesiones` de PostgreSQL.
- * Cookie `nomina.sid`: httpOnly, SameSite=lax, `secure` según COOKIE_SEGURA, dura 8 horas y se renueva con cada petición (rolling).
+ * Cookie `nomina.sid`: httpOnly, SameSite=lax, `secure` según COOKIE_SEGURA, limitada a BASE_PATH, dura 8 horas y se renueva con cada petición (rolling).
  */
 const sesion = session({
   store: new PgStore({ pool: db.pool, tableName: 'sesiones' }),
@@ -21,7 +21,8 @@ const sesion = session({
   resave: false,
   saveUninitialized: false,
   rolling: true,
-  cookie: { httpOnly: true, sameSite: 'lax', secure: env.cookieSegura, maxAge: 8 * 3600 * 1000 },
+  // path: con BASE_PATH la cookie solo viaja a esta aplicación, no a las otras del mismo servidor.
+  cookie: { path: env.basePath || '/', httpOnly: true, sameSite: 'lax', secure: env.cookieSegura, maxAge: 8 * 3600 * 1000 },
 });
 
 /**

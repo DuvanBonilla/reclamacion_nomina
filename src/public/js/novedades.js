@@ -178,7 +178,7 @@
   /** Celda de adjuntos: «Sin adjunto», enlace directo si hay uno, o botón «N archivos» que abre el detalle. */
   const celdaAdj = (n) => {
     if (!n.adjuntos) return `<span class="pill-adj pill-adj--no">${icon('paperclip')} Sin adjunto</span>`;
-    if (n.archivos.length === 1) return `<a class="pill-adj" href="/adjuntos/${n.archivos[0].id}" target="_blank" rel="noopener">${icon('paperclip')} Ver archivo</a>`;
+    if (n.archivos.length === 1) return `<a class="pill-adj" href="${RUTA('/adjuntos/')}${n.archivos[0].id}" target="_blank" rel="noopener">${icon('paperclip')} Ver archivo</a>`;
     return `<button class="pill-adj" type="button" data-verarch="${n.id}">${icon('paperclip')} ${n.archivos.length} archivos</button>`;
   };
   /**
@@ -301,7 +301,7 @@
   const celdaAdjFila = (r) => {
     const a = r.g.archivos || [];
     if (!a.length) return `<span class="pill-adj pill-adj--no">${icon('paperclip')} Sin adjunto</span>`;
-    if (a.length === 1) return `<a class="pill-adj" href="/adjuntos/${a[0].id}" target="_blank" rel="noopener">${icon('paperclip')} Ver archivo</a>`;
+    if (a.length === 1) return `<a class="pill-adj" href="${RUTA('/adjuntos/')}${a[0].id}" target="_blank" rel="noopener">${icon('paperclip')} Ver archivo</a>`;
     return `<button class="pill-adj" type="button" data-verarch="${r.n.id}">${icon('paperclip')} ${a.length} archivos</button>`;
   };
   /** Valor de orden de cada columna en la vista por trabajador (las demás usan los datos de la novedad). */
@@ -393,7 +393,7 @@
     const mas = ev.target.closest('[data-mas]');
     if (mas) { const c = mas.closest('.trab'), ab = !c.classList.contains('abierto'); c.classList.toggle('abierto', ab); mas.setAttribute('aria-expanded', String(ab)); return; }
     if ((id = q('data-ver')) !== null) { const bv = ev.target.closest('[data-ver]'); Detalle.abrir(id, bv.dataset.cod ? { grupo: Number(bv.dataset.grupo), cod: bv.dataset.cod, servicio: bv.dataset.servicio || '' } : null); }
-    else if ((id = q('data-editar')) !== null) location.href = `/novedades/${id}/editar`;
+    else if ((id = q('data-editar')) !== null) location.href = RUTA(`/novedades/${id}/editar`);
     else if ((id = q('data-anular')) !== null) Detalle.pedir('anular', get(id));
     else if ((id = q('data-reabrir')) !== null) Detalle.pedir('reabrir', get(id));
     else if ((id = q('data-verarch')) !== null) Detalle.abrir(id);
@@ -425,7 +425,7 @@
     // Tope por archivo (igual que MAX_IDS del servidor): si lo filtrado lo pasa, se avisa en vez de recortar en silencio.
     if (lista.length > MAX_EXPORTAR) return UI.aviso(`Hay ${lista.length} novedades con estos filtros y el máximo por archivo es ${MAX_EXPORTAR.toLocaleString('es-CO')}. Acota el periodo o los filtros y exporta por partes.`, 'error', 8000);
     const f = document.createElement('form');
-    f.method = 'post'; f.action = '/exportar'; f.hidden = true;
+    f.method = 'post'; f.action = RUTA('/exportar'); f.hidden = true;
     const campos = [['ids', lista.map((n) => n.id).join(',')], ['tipo', filtros.tipo]];
     if (porTrab) campos.push(['modo', 'trabajadores'], ['q', filtros.q], ['estado', filtros.estado], ['adjunto', filtros.adjunto ? '1' : ''], ['ordenCol', orden.col], ['ordenDir', String(orden.dir)]);
     campos.forEach(([nom, val]) => { if (val) { const t = document.createElement('input'); t.name = nom; t.value = val; f.appendChild(t); } });

@@ -3,10 +3,10 @@
  * El botón de la derecha los limpia todos.
  */
 (function () {
-  const form = document.querySelector('form[action="/actividad"]');
+  const form = document.querySelector('form[action="' + RUTA('/actividad') + '"]');
   if (!form) return;
   let espera;
   form.addEventListener('change', () => { clearTimeout(espera); form.requestSubmit(); });
   form.usuario.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(() => form.requestSubmit(), 450); });
-  document.getElementById('limpiar-filtros').addEventListener('click', () => { location.href = '/actividad'; });
+  document.getElementById('limpiar-filtros').addEventListener('click', () => { location.href = RUTA('/actividad'); });
 })();

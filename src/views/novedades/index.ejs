@@ -1,0 +1,89 @@
+<%- include('../partials/head') %>
+
+<div class="barra-acciones reveal">
+  <div class="acciones">
+    <% if (registra) { %>
+    <a class="btn btn-primary" href="/novedades/nueva"><%- icon('plus', 'btn-icon') %> Registrar novedad</a>
+    <% } %>
+  </div>
+  <div class="acciones acciones--fin">
+  <%- include('../partials/periodo', { compacta: true }) %>
+  <% if (tiene('exportar') && usuario.rolCodigo === 'administrador') { %><button class="btn btn-light" type="button" data-exportar><%- icon('sheet', 'btn-icon') %> Exportar excel grupal</button><% } %>
+  <% if (tiene('exportar') && ['Costos', 'Nómina'].includes(usuario.rol)) { %><button class="btn btn-light" type="button" data-exportar="trabajadores" title="Una sola hoja con una fila por trabajador"><%- icon('sheetuser', 'btn-icon') %> Exportar excel individual</button><% } %>
+  </div>
+</div>
+
+<form class="card filtros-barra reveal" style="--i:1" id="filtros-nov" autocomplete="off" aria-label="Filtros">
+  <button class="filtros-toggle" type="button" aria-expanded="false" aria-controls="filtros-nov"><%- icon('filter', 'btn-icon') %><span>Filtros</span><span class="filtros-n" hidden></span><%- icon('chevdown', 'chev') %></button>
+  <div class="field field--rango">
+    <span>Rango de fechas</span>
+    <div class="rango-wrap" id="rango">
+      <button type="button" class="rango-btn" aria-haspopup="dialog" aria-expanded="false"><%- icon('calendar', 'rango-icono') %><span data-txt>Selecciona inicio y fin</span><%- icon('chevdown', 'chev') %></button>
+      <input type="hidden" name="desde"><input type="hidden" name="hasta">
+      <div class="cal" role="dialog" aria-label="Calendario de rango" hidden></div>
+    </div>
+  </div>
+  <div class="field"><span>Semana</span>
+    <div class="sem-wrap" id="sem">
+      <button type="button" class="rango-btn" aria-haspopup="dialog" aria-expanded="false"><%- icon('calendar', 'rango-icono') %><span data-txt>Todas</span><%- icon('chevdown', 'chev') %></button>
+      <select name="semana" hidden></select>
+      <div class="sem-pop" role="dialog" aria-label="Elegir semana" hidden></div>
+    </div>
+  </div>
+  <input type="hidden" name="estado" value=""><%# El estado se filtra con los indicadores de abajo (Pendientes de Costos / Nómina / Completadas). %>
+  <label class="field"><span>Zona específica</span><select name="subzona"></select></label>
+  <label class="field"><span>Tipo de novedad</span><select name="tipo"></select></label>
+  <label class="field"><span>Coordinador</span><select name="coordinador"></select></label>
+  <label class="field field--q"><span class="sr-only">Buscar</span>
+    <div class="buscador"><%- icon('search', 'buscador-icono') %><input type="search" name="q" placeholder="Buscar por ID, trabajador o servicio" data-ph-movil="Buscar novedad"></div>
+  </label>
+  <div class="filtros-acciones">
+    <button class="btn-limpiar" type="button" id="limpiar-filtros" aria-label="Limpiar filtros" title="Limpiar filtros"><%- icon('reset', 'btn-icon') %></button>
+  </div>
+</form>
+
+<section class="kpis kpis--5" id="kpis" aria-label="Indicadores">
+  <% [['total','Total novedades','file','kpi--total'],['pend-costos','Pendientes de Costos','clock','kpi--pendiente'],['pend-nomina','Pendientes de Nómina','user','kpi--nomina'],['completada','Aprobadas','check','kpi--ok'],['adjunto','Con adjunto','paperclip','kpi--adj']].forEach(([k, label, ic, cls], i) => { %>
+  <button type="button" class="kpi-mini <%= cls %> reveal" style="--i:<%= i + 2 %>" data-kpi="<%= k %>" aria-pressed="false" title="<%= k === 'total' ? 'Mostrar todas' : 'Filtrar: ' + label %>">
+    <span class="kpi-mini-icono"><%- icon(ic) %></span>
+    <div><p class="kpi-mini-label"><%= label %></p><p class="kpi-mini-valor" data-valor>—</p></div>
+  </button>
+  <% }) %>
+</section>
+
+<section class="card card--tabla reveal" style="--i:6">
+  <% if (usuario && ['Costos', 'Nómina'].includes(usuario.rol)) { %>
+  <div class="vista-barra">
+    <span class="vista-etq">Vista</span>
+    <div class="vista-sel" role="group" aria-label="Vista de la tabla">
+      <button type="button" data-vista="nov" aria-pressed="false">Grupo</button>
+      <button type="button" data-vista="trab" aria-pressed="false">Individual</button>
+    </div>
+  </div>
+  <% } %>
+  <div class="tabla-wrap tabla-wrap--plana">
+    <table class="tabla tabla--novedades" id="tabla-nov">
+      <thead><tr>
+        <th data-orden="id"><button type="button" class="th-ord">ID <%- icon('sort', 'ord') %></button></th>
+        <th data-orden="fecha"><button type="button" class="th-ord">Fecha <%- icon('sort', 'ord') %></button></th>
+        <th data-orden="semana"><button type="button" class="th-ord">Semana <%- icon('sort', 'ord') %></button></th>
+        <th data-orden="coordinador"><button type="button" class="th-ord">Coordinador <%- icon('sort', 'ord') %></button></th>
+        <th data-orden="tipo"><button type="button" class="th-ord">Tipo de novedad <%- icon('sort', 'ord') %></button></th>
+        <th data-orden="trabajadores"><button type="button" class="th-ord">Trabajador(es) <%- icon('sort', 'ord') %></button></th>
+        <th data-orden="servicio"><button type="button" class="th-ord">Servicio <%- icon('sort', 'ord') %></button></th>
+        <th data-orden="adjunto"><button type="button" class="th-ord">Adjunto <%- icon('sort', 'ord') %></button></th>
+        <th data-orden="estado"><button type="button" class="th-ord">Estado <%- icon('sort', 'ord') %></button></th>
+        <th class="col-acc">Acciones</th>
+      </tr></thead>
+      <tbody id="tabla-novedades"></tbody>
+    </table>
+  </div>
+  <div class="paginacion">
+    <p class="tabla-meta" id="pag-info"></p>
+    <label class="pag-tam">Mostrar <select id="pag-tam" aria-label="Novedades por página"><option>5</option><option>10</option><option>25</option><option>50</option></select> por página</label>
+    <nav class="pager" id="pager" aria-label="Paginación"></nav>
+  </div>
+</section>
+
+<%- include('../partials/modal-detalle') %>
+<%- include('../partials/foot') %>

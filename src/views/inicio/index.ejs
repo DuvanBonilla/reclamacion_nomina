@@ -1,0 +1,52 @@
+<%- include('../partials/head') %>
+
+<%- include('../partials/periodo') %>
+
+<section class="kpis kpis--6" id="kpis" aria-label="Indicadores">
+  <% [
+    ['total','Total de novedades','clipboard','kpi--total'],
+    ['pend-costos','Pendientes por Costos','hourglass','kpi--pendiente'],
+    ['pend-nomina','Pendientes por Nómina','clock','kpi--nomina'],
+    ['completadas','Aprobadas','check','kpi--ok'],
+    ['tiempo','Tiempo promedio de aprobación','history','kpi--mes'],
+    ['antiguo','Pendiente más antiguo','alert','kpi--alerta'],
+  ].forEach(([k, label, ic, cls], i) => { %>
+  <article class="card kpi <%= cls %> reveal" style="--i:<%= i + 2 %>" data-kpi="<%= k %>">
+    <div class="kpi-header"><p class="kpi-label"><%= label %></p><span class="kpi-icon-wrapper"><%- icon(ic) %></span></div>
+    <p class="kpi-value" data-valor>—</p>
+    <p class="kpi-nota" data-nota></p>
+  </article>
+  <% }) %>
+</section>
+
+<section class="graficos">
+  <article class="card grafico grafico--2 reveal" style="--i:8"><div class="card-title-group"><%- icon('chart', 'card-icon') %><h2>Evolución semanal por tipo</h2></div><div id="g-semanas"></div></article>
+  <article class="card grafico  reveal" style="--i:9"><div class="card-title-group"><%- icon('shield', 'card-icon') %><h2>Estado de las novedades</h2></div><div id="g-estado"></div></article>
+  <article class="card grafico  reveal" style="--i:10"><div class="card-title-group"><%- icon('chart', 'card-icon') %><h2>Novedades por tipo</h2></div><div id="g-tipos"></div></article>
+  <article class="card grafico  reveal" style="--i:11"><div class="card-title-group"><%- icon('chart', 'card-icon') %><h2>Novedades por zona específica</h2></div><div id="g-zona"></div></article>
+  <article class="card grafico  reveal" style="--i:12"><div class="card-title-group"><%- icon('hourglass', 'card-icon') %><h2>Antigüedad de pendientes</h2></div><div id="g-antig"></div></article>
+  <article class="card grafico grafico--2 reveal" style="--i:13"><div class="card-title-group"><%- icon('chart', 'card-icon') %><h2>Valor de saldos por semana (COP)</h2></div><div id="g-valores"></div></article>
+  <article class="card grafico  reveal" style="--i:14"><div class="card-title-group"><%- icon('history', 'card-icon') %><h2>Tiempo de aprobación por semana</h2></div><div id="g-tiempos"></div></article>
+  <article class="card grafico  reveal" style="--i:15"><div class="card-title-group"><%- icon('users', 'card-icon') %><h2>Novedades por coordinador</h2></div><div id="g-coord"></div></article>
+  <article class="card grafico grafico--2 reveal" style="--i:16"><div class="card-title-group"><%- icon('file', 'card-icon') %><h2>Servicios con más novedades</h2></div><div id="g-servicios"></div></article>
+</section>
+
+<section class="card pend-sec reveal" style="--i:17">
+  <div class="tabla-head">
+    <div class="card-title-group" style="margin:0"><%- icon('hourglass', 'card-icon') %><h2>Pendientes de aprobación</h2></div>
+    <div class="tabla-head-der">
+      <p class="tabla-meta" id="pend-meta"></p>
+      <label class="pag-tam">Mostrar <select id="pend-tam" aria-label="Cantidad de novedades pendientes a mostrar"><option value="5">5</option><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="0">Todas</option></select></label>
+    </div>
+  </div>
+  <div class="tabla-wrap">
+    <table class="tabla tabla--pendientes">
+      <thead><tr><th>Fecha</th><th>Coordinador</th><th>Servicios</th><th>Etapa pendiente</th><th>Antigüedad</th><th class="col-acc"><span class="sr-only">Acciones</span></th></tr></thead>
+      <tbody id="tabla-pendientes"></tbody>
+    </table>
+  </div>
+  <div class="paginacion" id="pend-pag" hidden><nav class="pager" id="pend-pager" aria-label="Paginación de pendientes"></nav></div>
+</section>
+
+<%- include('../partials/modal-detalle') %>
+<%- include('../partials/foot') %>

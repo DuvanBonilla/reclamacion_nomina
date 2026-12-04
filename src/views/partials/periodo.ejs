@@ -1,0 +1,10 @@
+<%# Selector del periodo de novedades cargado en el navegador (lo maneja datos.js). %>
+<div class="periodo-barra<%= typeof compacta !== 'undefined' && compacta ? ' periodo-barra--compacta' : '' %> reveal" id="periodo-barra">
+  <span class="vista-etq">Periodo</span>
+  <div class="vista-sel" role="group" aria-label="Periodo de novedades">
+    <button type="button" data-periodo="semestre" aria-pressed="false">Este semestre</button>
+    <button type="button" data-periodo="anio" aria-pressed="false">Este año</button>
+    <button type="button" data-periodo="todo" aria-pressed="false">Todo</button>
+  </div>
+  <small data-periodo-nota></small>
+</div>

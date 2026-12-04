@@ -1,0 +1,38 @@
+<%- include('../partials/head') %>
+
+<div class="ayuda">
+  <aside class="ayuda-indice card" aria-label="Contenido de la guía">
+    <label class="ayuda-buscar"><%- icon('search') %><input type="search" id="ayuda-q" placeholder="Buscar en la guía" aria-label="Buscar en la guía" autocomplete="off"></label>
+    <nav aria-label="Secciones de la guía">
+      <% secciones.forEach((s) => { %><a href="#<%= s.id %>" data-ir="<%= s.id %>"><%- icon(s.icono) %><span><%= s.titulo %></span></a><% }) %>
+      <% if (tecnica) { %><a href="#tecnica" data-ir="tecnica"><%- icon('file') %><span>Documentación técnica</span></a><% } %>
+    </nav>
+  </aside>
+
+  <div class="ayuda-cuerpo">
+    <% secciones.forEach((s, i) => { %>
+    <section class="card reveal ayuda-sec" style="--i:<%= Math.min(i + 1, 6) %>" id="<%= s.id %>">
+      <h2><%- icon(s.icono) %> <%= s.titulo %></h2>
+      <div class="ayuda-txt"><%- s.html %></div>
+    </section>
+    <% }) %>
+    <p class="ayuda-vacio" id="ayuda-vacio" hidden>No hay resultados para esa búsqueda.</p>
+
+    <% if (tecnica) { %>
+    <section class="card reveal ayuda-sec" id="tecnica">
+      <h2><%- icon('file') %> Documentación técnica</h2>
+      <div class="ayuda-txt">
+        <p>Documentación del código del proyecto (módulos, funciones, parámetros y reglas), generada automáticamente a partir de los comentarios del código. Está dirigida a quienes desarrollan o mantienen el aplicativo y solo es visible para el administrador.</p>
+        <% if (tecnica.lista) { %>
+        <p><a class="btn btn-primary" href="/ayuda/tecnica/" target="_blank" rel="noopener"><%- icon('eye', 'btn-icon') %> Abrir documentación técnica</a></p>
+        <% } else { %>
+        <p class="nota-aviso"><%- icon('info') %><span>Aún no ha sido generada. En el servidor, ejecutar <code>npm run docs</code> y recargar esta página.</span></p>
+        <% } %>
+        <p>Para actualizarla después de modificar el código, ejecutar nuevamente <code>npm run docs</code>.</p>
+      </div>
+    </section>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/foot') %>

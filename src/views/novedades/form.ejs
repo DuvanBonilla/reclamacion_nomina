@@ -1,0 +1,27 @@
+<%- include('../partials/head') %>
+<form class="form-pagina" id="form-novedad" data-modo="<%= modo %>" data-base="<%= idBase %>" novalidate autocomplete="off">
+  <p class="form-sub reveal" id="form-sub">Registra una novedad: los datos generales una sola vez y, abajo, un grupo por cada tipo de novedad.</p>
+
+  <section class="card bloque-card reveal" style="--i:1">
+    <h2>Información general</h2>
+    <div class="form-grid">
+      <label class="field" data-campo="fecha"><span>Fecha de la novedad <b class="req">*</b></span>
+        <input type="date" name="fecha" required><em class="field-error">Indica la fecha.</em></label>
+      <label class="field"><span>Semana</span><select name="semana"></select></label>
+      <label class="field" data-campo="subzona"><span>Zona específica <b class="req">*</b></span>
+        <select name="subzona" required></select><em class="field-error">Selecciona la zona específica.</em></label>
+      <label class="field" data-campo="coordinador"><span>Coordinador <b class="req">*</b></span>
+        <select name="coordinador" required></select><em class="field-error">Selecciona el coordinador.</em></label>
+    </div>
+  </section>
+
+  <div id="grupos" class="grupos" aria-live="polite" style="position:relative;z-index:3"><%# la lista de trabajadores abierta se dibuja por encima de la fila de Cancelar / Guardar novedad, que va después %></div>
+  <div class="grupos-add reveal" style="--i:3">
+    <button class="btn btn-light" type="button" id="f-add-grupo"><%- icon('plus', 'btn-icon') %> Agregar otro grupo</button>
+    <div class="adj-acciones">
+      <a class="btn btn-light" href="/novedades">Cancelar</a>
+      <button class="btn btn-primary" type="submit" id="f-guardar"><%- icon('check', 'btn-icon') %> <span id="f-guardar-txt">Guardar novedad</span></button>
+    </div>
+  </div>
+</form>
+<%- include('../partials/foot') %>

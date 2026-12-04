@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Source: src/modules/ayuda/guia.js · Documentación del código</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+<div class="shell">
+  <nav class="sidebar">
+    <a class="marca" href="index.html"><img src="img/logo-cargoban-icono-blanco.png" alt=""><span><strong>Novedades</strong><small>Documentación del código</small></span></a>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="ErrorApp.html">ErrorApp</a></li></ul><h3>Global</h3><ul><li><a href="global.html#ACCIONES">ACCIONES</a></li><li><a href="global.html#CODIGOS">CODIGOS</a></li><li><a href="global.html#COP">COP</a></li><li><a href="global.html#DOCS">DOCS</a></li><li><a href="global.html#ESTADOS">ESTADOS</a></li><li><a href="global.html#EVENTOS">EVENTOS</a></li><li><a href="global.html#FECHA_MINIMA">FECHA_MINIMA</a></li><li><a href="global.html#FH">FH</a></li><li><a href="global.html#FIJOS">FIJOS</a></li><li><a href="global.html#FIRMAS">FIRMAS</a></li><li><a href="global.html#FMT">FMT</a></li><li><a href="global.html#HASH_FALSO">HASH_FALSO</a></li><li><a href="global.html#ICONOS">ICONOS</a></li><li><a href="global.html#MARGEN_TOKEN_MIN">MARGEN_TOKEN_MIN</a></li><li><a href="global.html#MAX_ARCHIVOS">MAX_ARCHIVOS</a></li><li><a href="global.html#MAX_BYTES">MAX_BYTES</a></li><li><a href="global.html#MAX_IDS">MAX_IDS</a></li><li><a href="global.html#MAX_VALOR">MAX_VALOR</a></li><li><a href="global.html#PERMISOS">PERMISOS</a></li><li><a href="global.html#PERMISOS_VISIBLES">PERMISOS_VISIBLES</a></li><li><a href="global.html#REGISTRO">REGISTRO</a></li><li><a href="global.html#REINTENTO_MIN">REINTENTO_MIN</a></li><li><a href="global.html#ROLES">ROLES</a></li><li><a href="global.html#SECCIONES">SECCIONES</a></li><li><a href="global.html#SEDE_PERMISOS">SEDE_PERMISOS</a></li><li><a href="global.html#SELECT">SELECT</a></li><li><a href="global.html#SOLO_ADJ">SOLO_ADJ</a></li><li><a href="global.html#SPRITE">SPRITE</a></li><li><a href="global.html#TIPOS">TIPOS</a></li><li><a href="global.html#TIPOS_SIN_OFRECER">TIPOS_SIN_OFRECER</a></li><li><a href="global.html#TRANSICIONES">TRANSICIONES</a></li><li><a href="global.html#UNIDADES">UNIDADES</a></li><li><a href="global.html#aNumero">aNumero</a></li><li><a href="global.html#absoluta">absoluta</a></li><li><a href="global.html#ahoraBogota">ahoraBogota</a></li><li><a href="global.html#aplanarServicios">aplanarServicios</a></li><li><a href="global.html#aprobacion">aprobacion</a></li><li><a href="global.html#aprobacionesPorClave">aprobacionesPorClave</a></li><li><a href="global.html#archivosPorGrupo">archivosPorGrupo</a></li><li><a href="global.html#asyncH">asyncH</a></li><li><a href="global.html#bad">bad</a></li><li><a href="global.html#bloqueado">bloqueado</a></li><li><a href="global.html#borrar">borrar</a></li><li><a href="global.html#cache">cache</a></li><li><a href="global.html#cantidad">cantidad</a></li><li><a href="global.html#cargar">cargar</a></li><li><a href="global.html#cargarUsuario">cargarUsuario</a></li><li><a href="global.html#catalogos">catalogos</a></li><li><a href="global.html#cerrar">cerrar</a></li><li><a href="global.html#clave">clave</a></li><li><a href="global.html#claveNombre">claveNombre</a></li><li><a href="global.html#claveTemporal">claveTemporal</a></li><li><a href="global.html#clavesUnidades">clavesUnidades</a></li><li><a href="global.html#cmp">cmp</a></li><li><a href="global.html#coincideTexto">coincideTexto</a></li><li><a href="global.html#conservarAprobaciones">conservarAprobaciones</a></li><li><a href="global.html#correo">correo</a></li><li><a href="global.html#crear">crear</a></li><li><a href="global.html#datosApp">datosApp</a></li><li><a href="global.html#describir">describir</a></li><li><a href="global.html#dinero">dinero</a></li><li><a href="global.html#duplicado">duplicado</a></li><li><a href="global.html#editar">editar</a></li><li><a href="global.html#enCurso">enCurso</a></li><li><a href="global.html#errorHandler">errorHandler</a></li><li><a href="global.html#escribir">escribir</a></li><li><a href="global.html#escribirPorGrupo">escribirPorGrupo</a></li><li><a href="global.html#evento">evento</a></li><li><a href="global.html#fallo">fallo</a></li><li><a href="global.html#fecha">fecha</a></li><li><a href="global.html#fechaISO">fechaISO</a></li><li><a href="global.html#filtrarTrabajadores">filtrarTrabajadores</a></li><li><a href="global.html#filtroVisible">filtroVisible</a></li><li><a href="global.html#formulario">formulario</a></li><li><a href="global.html#guardarGrupos">guardarGrupos</a></li><li><a href="global.html#guardarPermisos">guardarPermisos</a></li><li><a href="global.html#hashear">hashear</a></li><li><a href="global.html#hoja">hoja</a></li><li><a href="global.html#hoyBogota">hoyBogota</a></li><li><a href="global.html#icon">icon</a></li><li><a href="global.html#id">id</a></li><li><a href="global.html#idUrl">idUrl</a></li><li><a href="global.html#idValido">idValido</a></li><li><a href="global.html#iniciales">iniciales</a></li><li><a href="global.html#iniciarSesion">iniciarSesion</a></li><li><a href="global.html#inicioSemestre">inicioSemestre</a></li><li><a href="global.html#intentos">intentos</a></li><li><a href="global.html#leer">leer</a></li><li><a href="global.html#leerDatos">leerDatos</a></li><li><a href="global.html#limpiar">limpiar</a></li><li><a href="global.html#limpiarNombre">limpiarNombre</a></li><li><a href="global.html#lista">lista</a></li><li><a href="global.html#listar">listar</a></li><li><a href="global.html#llamar">llamar</a></li><li><a href="global.html#main">main</a></li><li><a href="global.html#mismoOrigen">mismoOrigen</a></li><li><a href="global.html#mostrar">mostrar</a></li><li><a href="global.html#mostrarInicio">mostrarInicio</a></li><li><a href="global.html#n2">n2</a></li><li><a href="global.html#nombrePersona">nombrePersona</a></li><li><a href="global.html#nombreUnico">nombreUnico</a></li><li><a href="global.html#normalizar">normalizar</a></li><li><a href="global.html#notFound">notFound</a></li><li><a href="global.html#num">num</a></li><li><a href="global.html#objeto">objeto</a></li><li><a href="global.html#obtener">obtener</a></li><li><a href="global.html#pedir">pedir</a></li><li><a href="global.html#permisoDeSede">permisoDeSede</a></li><li><a href="global.html#pool">pool</a></li><li><a href="global.html#prueba">prueba</a></li><li><a href="global.html#query">query</a></li><li><a href="global.html#quiereJson">quiereJson</a></li><li><a href="global.html#recalcular">recalcular</a></li><li><a href="global.html#recibir">recibir</a></li><li><a href="global.html#refrescar">refrescar</a></li><li><a href="global.html#registrar">registrar</a></li><li><a href="global.html#requerirLogin">requerirLogin</a></li><li><a href="global.html#requerirPermiso">requerirPermiso</a></li><li><a href="global.html#rolDe">rolDe</a></li><li><a href="global.html#servicios">servicios</a></li><li><a href="global.html#sesion">sesion</a></li><li><a href="global.html#sinTilde">sinTilde</a></li><li><a href="global.html#sirve">sirve</a></li><li><a href="global.html#siteDe">siteDe</a></li><li><a href="global.html#siteOError">siteOError</a></li><li><a href="global.html#soloFecha">soloFecha</a></li><li><a href="global.html#subida">subida</a></li><li><a href="global.html#texto">texto</a></li><li><a href="global.html#textoError">textoError</a></li><li><a href="global.html#tiene">tiene</a></li><li><a href="global.html#tokenDeSede">tokenDeSede</a></li><li><a href="global.html#tokenEnCurso">tokenEnCurso</a></li><li><a href="global.html#totalesPorTipo">totalesPorTipo</a></li><li><a href="global.html#trabajadores">trabajadores</a></li><li><a href="global.html#transicion">transicion</a></li><li><a href="global.html#ubicacion">ubicacion</a></li><li><a href="global.html#unidades">unidades</a></li><li><a href="global.html#usuario">usuario</a></li><li><a href="global.html#validarClave">validarClave</a></li><li><a href="global.html#validarPersonas">validarPersonas</a></li><li><a href="global.html#venceEn">venceEn</a></li><li><a href="global.html#verificar">verificar</a></li><li><a href="global.html#versionVigente">versionVigente</a></li><li><a href="global.html#vigente">vigente</a></li><li><a href="global.html#vistaDatos">vistaDatos</a></li><li><a href="global.html#vistaLogin">vistaLogin</a></li><li><a href="global.html#volverA">volverA</a></li><li><a href="global.html#withTransaction">withTransaction</a></li></ul>
+  </nav>
+  <div class="principal">
+    <header class="topbar"><h1 class="page-title">Source: src/modules/ayuda/guia.js</h1></header>
+    <main id="contenido-principal" class="contenido">
+      
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @fileoverview Contenido de la guía de usuario (vista Ayuda). Es texto fijo escrito por el equipo (no viene del usuario),
+ * por eso se inserta como HTML. Para cambiar la guía basta con editar este archivo; no hay lógica aquí.
+ */
+const REGISTRO = ['registrar_cambio', 'registrar_faltante', 'registrar_sobrante', 'registrar_cambio_valor', 'registrar_pagar_valor', 'registrar_servicios_pagar'];
+
+/**
+ * Secciones de la guía en el orden en que se muestran. Cada una: `id`, `titulo`, `icono` (nombre de icons.js), `ver` (opcional) y `html`.
+ * `ver` = lista de permisos: la sección solo se muestra a quien tenga AL MENOS UNO (sin `ver`, la ven todos).
+ * @type {Array&lt;object>}
+ */
+const SECCIONES = [
+  {
+    id: 'primeros-pasos', titulo: 'Primeros pasos', icono: 'home',
+    html: `
+&lt;p>El ingreso se realiza con el &lt;strong>usuario&lt;/strong> y la &lt;strong>clave&lt;/strong> asignados. La clave inicial es temporal: el sistema solicita cambiarla antes de continuar. En caso de olvido, el administrador puede restablecerla.&lt;/p>
+&lt;ul>
+  &lt;li>&lt;strong>Sede:&lt;/strong> el aplicativo opera con una sola sede a la vez (Santa Marta o Urabá). Solo se muestran las sedes que el administrador haya asignado; cuando hay más de una, se cambia desde el selector de la barra superior.&lt;/li>
+  &lt;li>&lt;strong>Inicio:&lt;/strong> presenta un resumen de la sede activa con indicadores, gráficas y los pendientes.&lt;/li>
+  &lt;li>&lt;strong>Notificaciones:&lt;/strong> la campana informa sobre las novedades que esperan aprobación o que fueron devueltas.&lt;/li>
+  &lt;li>&lt;strong>Seguridad:&lt;/strong> tras cinco intentos fallidos de ingreso, la cuenta se bloquea durante 15 minutos. En equipos compartidos, se recomienda cerrar la sesión con la opción «Salir».&lt;/li>
+&lt;/ul>`,
+  },
+  {
+    id: 'que-es-una-novedad', titulo: 'Qué es una novedad y cómo avanza', icono: 'file',
+    html: `
+&lt;p>Una novedad es el registro de un ajuste de nómina. Consta de &lt;strong>datos generales&lt;/strong> (fecha, semana, zona específica y coordinador) y de &lt;strong>1 a 20 grupos&lt;/strong>. Cada grupo tiene su propio tipo, sus servicios, sus trabajadores, adjuntos opcionales y una observación opcional. En consecuencia, una misma novedad puede combinar tipos; por ejemplo, un cambio de personal y un saldo faltante.&lt;/p>
+&lt;p>Estados del flujo ordinario:&lt;/p>
+&lt;ol>
+  &lt;li>&lt;strong>Pendiente de Costos:&lt;/strong> novedad recién registrada, a la espera de revisión y aprobación por parte de Costos.&lt;/li>
+  &lt;li>&lt;strong>Pendiente de Nómina:&lt;/strong> Costos ya aprobó; corresponde la revisión y aprobación de Nómina.&lt;/li>
+  &lt;li>&lt;strong>Aprobada:&lt;/strong> el flujo ha concluido.&lt;/li>
+&lt;/ol>
+&lt;p>Fuera del flujo ordinario existen dos estados: &lt;strong>Devuelta&lt;/strong>, cuando se solicita una corrección (la novedad se edita y se reenvía), y &lt;strong>Anulada&lt;/strong>. Una novedad solo puede editarse mientras esté pendiente de Costos o devuelta.&lt;/p>
+&lt;p>La aprobación se realiza por fila: puede aprobarse un trabajador, un grupo completo o la novedad entera. El estado de la novedad se determina a partir de lo aprobado.&lt;/p>`,
+  },
+  {
+    id: 'registrar', titulo: 'Registrar una novedad', icono: 'plus', ver: REGISTRO,
+    html: `
+&lt;ol>
+  &lt;li>En &lt;strong>Novedades&lt;/strong>, seleccionar &lt;strong>Registrar&lt;/strong>.&lt;/li>
+  &lt;li>Diligenciar los datos generales: fecha, zona específica y coordinador. Las zonas y los coordinadores corresponden a la sede activa.&lt;/li>
+  &lt;li>Agregar uno o más &lt;strong>grupos&lt;/strong>. En cada uno se define el tipo, los servicios y los trabajadores (por nombre o por código).&lt;/li>
+  &lt;li>Para replicar un grupo similar, utilizar &lt;strong>Copiar grupo&lt;/strong>: se copian los servicios y los trabajadores, pero no los valores.&lt;/li>
+  &lt;li>Cuando hay muchos trabajadores, &lt;strong>Asignar a varios&lt;/strong> aplica la misma unidad, cantidad y valor a todos; la casilla «Solo a los que no tienen valor» conserva lo ya diligenciado.&lt;/li>
+  &lt;li>Adjuntar los soportes, si los hay, y guardar.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;strong>Reglas de registro:&lt;/strong>&lt;/p>
+&lt;ul>
+  &lt;li>No existe un tope de trabajadores por grupo (el límite técnico es de 200 filas).&lt;/li>
+  &lt;li>Un trabajador puede repetirse en el mismo grupo cuando se asocia a servicios distintos; con el mismo servicio, no.&lt;/li>
+  &lt;li>Un grupo sin trabajadores solo se admite si incluye al menos un adjunto.&lt;/li>
+  &lt;li>Unidades de pago: Jornal, Hora, Caja o No aplica. Con «No aplica» no se registra cantidad. La cantidad admite hasta 4 decimales y el valor en pesos, hasta 2.&lt;/li>
+  &lt;li>Las novedades no se copian; los grupos, sí.&lt;/li>
+&lt;/ul>
+&lt;p>Solo se muestran los tipos de novedad que el usuario tiene permiso de registrar.&lt;/p>`,
+  },
+  {
+    id: 'tipos', titulo: 'Tipos de novedad', icono: 'swap',
+    html: `
+&lt;dl class="ayuda-tipos">
+  &lt;dt>Cambio de personal&lt;/dt>
+  &lt;dd>Registra reemplazos y ajustes en el personal que trabajó en un servicio. Se diligencian dos listas independientes: el personal que &lt;strong>sale&lt;/strong> y el que &lt;strong>entra&lt;/strong>, las cuales no tienen que ser de igual cantidad. Cada trabajador se asocia a un servicio y puede llevar un comentario; este tipo no incluye unidad, cantidad ni valor. Cuando un trabajador sale de un servicio y entra a otro, se registra una vez en cada lista.&lt;/dd>
+  &lt;dt>Saldo faltante&lt;/dt>
+  &lt;dd>Corresponde a un valor que debe pagarse a un trabajador por no habérsele pagado o por haberse pagado de menos. Incluye servicio, unidad de pago, cantidad, valor (obligatorio y mayor que cero) y comentario opcional. Si el error se presentó en varias ocasiones, se registra al mismo trabajador una vez por cada servicio afectado.&lt;/dd>
+  &lt;dt>Saldo sobrante&lt;/dt>
+  &lt;dd>Es el caso opuesto al faltante: un valor que se pagó de más y debe descontarse al trabajador. Incluye los mismos campos, con valor obligatorio y mayor que cero.&lt;/dd>
+  &lt;dt>Cambiar valor&lt;/dt>
+  &lt;dd>Se utiliza cuando el valor registrado para un trabajador era diferente y debe sustituirse (por ejemplo, un jornal de $161.166 que debía ser de $128.059). Incluye servicio, unidad, cantidad y el nuevo valor. El valor es opcional, con el fin de registrar casos históricos que no lo contenían; si se deja vacío, la unidad no puede ser «No aplica».&lt;/dd>
+&lt;/dl>`,
+  },
+  {
+    id: 'adjuntos', titulo: 'Adjuntos', icono: 'paperclip',
+    html: `
+&lt;ul>
+  &lt;li>Son opcionales, salvo en un grupo sin trabajadores, donde se requiere al menos uno.&lt;/li>
+  &lt;li>Solo se admiten archivos &lt;strong>PDF&lt;/strong> o &lt;strong>Excel (.xlsx)&lt;/strong>, de máximo &lt;strong>1 MB&lt;/strong> cada uno y hasta 10 por novedad.&lt;/li>
+  &lt;li>El sistema verifica el contenido real del archivo; modificar la extensión de otro tipo de archivo no permite cargarlo.&lt;/li>
+  &lt;li>Cada adjunto pertenece a un grupo y puede abrirse desde el detalle de la novedad por quien tenga acceso a ella.&lt;/li>
+&lt;/ul>`,
+  },
+  {
+    id: 'aprobar', titulo: 'Aprobar, devolver, anular y reabrir', icono: 'shield', ver: ['aprobar_costos', 'aprobar_nomina', 'editar', 'eliminar', 'reabrir'],
+    html: `
+&lt;p>Al abrir una novedad desde la lista se muestra su detalle y las acciones que el usuario tiene permitidas.&lt;/p>
+&lt;ul>
+  &lt;li>&lt;strong>Aprobar:&lt;/strong> aprueba un trabajador, un grupo o la novedad completa. Costos aprueba en primer lugar; Nómina solo puede aprobar lo que Costos ya aprobó.&lt;/li>
+  &lt;li>&lt;strong>Devolver:&lt;/strong> requiere una observación. Se conserva lo aprobado en las demás filas. Quien registró la novedad la corrige y la &lt;strong>reenvía&lt;/strong>, con lo cual regresa a Costos.&lt;/li>
+  &lt;li>&lt;strong>Editar:&lt;/strong> solo es posible mientras la novedad esté pendiente de Costos o devuelta. Lo que no se modifica conserva su aprobación; no puede cambiarse lo que Nómina ya aprobó.&lt;/li>
+  &lt;li>&lt;strong>Anular:&lt;/strong> no es posible cuando existen filas aprobadas por Nómina.&lt;/li>
+  &lt;li>&lt;strong>Reabrir:&lt;/strong> reabre una novedad aprobada y elimina sus aprobaciones.&lt;/li>
+&lt;/ul>
+&lt;p>Si dos personas editan la misma novedad de forma simultánea, a la segunda se le informa que la novedad cambió y debe recargarla antes de guardar.&lt;/p>`,
+  },
+  {
+    id: 'buscar', titulo: 'Buscar, filtrar y periodo', icono: 'filter',
+    html: `
+&lt;ul>
+  &lt;li>La búsqueda localiza por &lt;strong>ID&lt;/strong> de la novedad, &lt;strong>trabajador&lt;/strong>, &lt;strong>código&lt;/strong> o &lt;strong>nombre del servicio&lt;/strong>.&lt;/li>
+  &lt;li>Los filtros combinan estado, zona, coordinador, tipo, fechas y adjuntos, y pueden retirarse todos a la vez.&lt;/li>
+  &lt;li>El &lt;strong>periodo&lt;/strong> (Este semestre, Este año o Todo) limita la información cargada para mantener la rapidez de la pantalla. Las novedades pendientes o devueltas siempre se muestran. Al buscar información antigua o seleccionar fechas fuera del periodo, el sistema carga lo que falta.&lt;/li>
+  &lt;li>La tabla ofrece dos vistas: &lt;strong>Grupo&lt;/strong> (una fila por grupo) e &lt;strong>Individual&lt;/strong> (una fila por trabajador).&lt;/li>
+&lt;/ul>`,
+  },
+  {
+    id: 'excel', titulo: 'Exportar a Excel', icono: 'sheet', ver: ['exportar'],
+    html: `
+&lt;ul>
+  &lt;li>El archivo respeta los &lt;strong>filtros activos&lt;/strong>: incluye exactamente lo que se visualiza en pantalla (hasta 100.000 novedades).&lt;/li>
+  &lt;li>&lt;strong>Individual:&lt;/strong> una fila por trabajador, con el estado de cada fila. Está disponible para Costos y Nómina. El comentario corresponde siempre a la última columna.&lt;/li>
+  &lt;li>&lt;strong>Grupal:&lt;/strong> libro con las hojas &lt;em>Datos&lt;/em> (una fila por grupo) y &lt;em>RDT&lt;/em> (una fila por movimiento). Es de uso exclusivo del administrador.&lt;/li>
+  &lt;li>Las fechas se expresan en hora de Bogotá y solo se exportan las novedades de la sede activa.&lt;/li>
+&lt;/ul>`,
+  },
+  {
+    id: 'coordinadores', titulo: 'Coordinadores', icono: 'user', ver: ['gestionar_coordinadores'],
+    html: `
+&lt;p>La vista &lt;strong>Coordinadores&lt;/strong> contiene la lista de nombres que se seleccionan en el campo Coordinador al registrar una novedad. No requieren cuenta de usuario ni zona.&lt;/p>
+&lt;ul>
+  &lt;li>Cada sede mantiene su propia lista: se visualizan y agregan los coordinadores de la sede activa.&lt;/li>
+  &lt;li>El nombre admite únicamente letras y no puede repetirse dentro de la sede.&lt;/li>
+  &lt;li>Un coordinador no se elimina: se &lt;strong>desactiva&lt;/strong>. Deja de aparecer al registrar novedades, pero conserva su historial.&lt;/li>
+&lt;/ul>`,
+  },
+  {
+    id: 'usuarios', titulo: 'Usuarios y permisos (Configuración)', icono: 'settings', ver: ['gestionar_usuarios'],
+    html: `
+&lt;ul>
+  &lt;li>&lt;strong>Crear usuario:&lt;/strong> el sistema entrega una clave temporal por única vez; la persona debe cambiarla al ingresar.&lt;/li>
+  &lt;li>&lt;strong>Roles:&lt;/strong> Administrador (acceso total); Costos (registra, edita, anula, exporta y aprueba en primer lugar; gestiona coordinadores); Nómina (consulta, exporta y aprueba después de Costos; no registra); y Coordinador (reservado para uso futuro).&lt;/li>
+  &lt;li>&lt;strong>Permisos:&lt;/strong> el rol funciona como plantilla; los permisos de Registro y Gestión pueden ajustarse por usuario. Los de Aprobación y Administración los define el rol.&lt;/li>
+  &lt;li>&lt;strong>Sedes:&lt;/strong> solo el administrador define a qué sedes accede cada usuario; si no se asigna ninguna, la persona verá el mensaje «Sin sede asignada».&lt;/li>
+  &lt;li>&lt;strong>Restablecer clave y desactivar:&lt;/strong> se realizan desde la lista de usuarios. El administrador no puede desactivarse a sí mismo ni retirarse el permiso de gestionar usuarios.&lt;/li>
+  &lt;li>&lt;strong>Cambio de contraseña:&lt;/strong> cuando una persona modifica su clave, se cierran sus demás sesiones abiertas.&lt;/li>
+&lt;/ul>`,
+  },
+];
+
+module.exports = { SECCIONES };
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+    </main>
+    <footer>
+      Generado con <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+    </footer>
+  </div>
+</div>
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+<script src="scripts/indice.js"> </script>
+</body>
+</html>

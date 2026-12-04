@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Source: src/modules/adjuntos/adjuntos.service.js · Documentación del código</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+<div class="shell">
+  <nav class="sidebar">
+    <a class="marca" href="index.html"><img src="img/logo-cargoban-icono-blanco.png" alt=""><span><strong>Novedades</strong><small>Documentación del código</small></span></a>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="ErrorApp.html">ErrorApp</a></li></ul><h3>Global</h3><ul><li><a href="global.html#ACCIONES">ACCIONES</a></li><li><a href="global.html#CODIGOS">CODIGOS</a></li><li><a href="global.html#COP">COP</a></li><li><a href="global.html#DOCS">DOCS</a></li><li><a href="global.html#ESTADOS">ESTADOS</a></li><li><a href="global.html#EVENTOS">EVENTOS</a></li><li><a href="global.html#FECHA_MINIMA">FECHA_MINIMA</a></li><li><a href="global.html#FH">FH</a></li><li><a href="global.html#FIJOS">FIJOS</a></li><li><a href="global.html#FIRMAS">FIRMAS</a></li><li><a href="global.html#FMT">FMT</a></li><li><a href="global.html#HASH_FALSO">HASH_FALSO</a></li><li><a href="global.html#ICONOS">ICONOS</a></li><li><a href="global.html#MARGEN_TOKEN_MIN">MARGEN_TOKEN_MIN</a></li><li><a href="global.html#MAX_ARCHIVOS">MAX_ARCHIVOS</a></li><li><a href="global.html#MAX_BYTES">MAX_BYTES</a></li><li><a href="global.html#MAX_IDS">MAX_IDS</a></li><li><a href="global.html#MAX_VALOR">MAX_VALOR</a></li><li><a href="global.html#PERMISOS">PERMISOS</a></li><li><a href="global.html#PERMISOS_VISIBLES">PERMISOS_VISIBLES</a></li><li><a href="global.html#REGISTRO">REGISTRO</a></li><li><a href="global.html#REINTENTO_MIN">REINTENTO_MIN</a></li><li><a href="global.html#ROLES">ROLES</a></li><li><a href="global.html#SECCIONES">SECCIONES</a></li><li><a href="global.html#SEDE_PERMISOS">SEDE_PERMISOS</a></li><li><a href="global.html#SELECT">SELECT</a></li><li><a href="global.html#SOLO_ADJ">SOLO_ADJ</a></li><li><a href="global.html#SPRITE">SPRITE</a></li><li><a href="global.html#TIPOS">TIPOS</a></li><li><a href="global.html#TIPOS_SIN_OFRECER">TIPOS_SIN_OFRECER</a></li><li><a href="global.html#TRANSICIONES">TRANSICIONES</a></li><li><a href="global.html#UNIDADES">UNIDADES</a></li><li><a href="global.html#aNumero">aNumero</a></li><li><a href="global.html#absoluta">absoluta</a></li><li><a href="global.html#ahoraBogota">ahoraBogota</a></li><li><a href="global.html#aplanarServicios">aplanarServicios</a></li><li><a href="global.html#aprobacion">aprobacion</a></li><li><a href="global.html#aprobacionesPorClave">aprobacionesPorClave</a></li><li><a href="global.html#archivosPorGrupo">archivosPorGrupo</a></li><li><a href="global.html#asyncH">asyncH</a></li><li><a href="global.html#bad">bad</a></li><li><a href="global.html#bloqueado">bloqueado</a></li><li><a href="global.html#borrar">borrar</a></li><li><a href="global.html#cache">cache</a></li><li><a href="global.html#cantidad">cantidad</a></li><li><a href="global.html#cargar">cargar</a></li><li><a href="global.html#cargarUsuario">cargarUsuario</a></li><li><a href="global.html#catalogos">catalogos</a></li><li><a href="global.html#cerrar">cerrar</a></li><li><a href="global.html#clave">clave</a></li><li><a href="global.html#claveNombre">claveNombre</a></li><li><a href="global.html#claveTemporal">claveTemporal</a></li><li><a href="global.html#clavesUnidades">clavesUnidades</a></li><li><a href="global.html#cmp">cmp</a></li><li><a href="global.html#coincideTexto">coincideTexto</a></li><li><a href="global.html#conservarAprobaciones">conservarAprobaciones</a></li><li><a href="global.html#correo">correo</a></li><li><a href="global.html#crear">crear</a></li><li><a href="global.html#datosApp">datosApp</a></li><li><a href="global.html#describir">describir</a></li><li><a href="global.html#dinero">dinero</a></li><li><a href="global.html#duplicado">duplicado</a></li><li><a href="global.html#editar">editar</a></li><li><a href="global.html#enCurso">enCurso</a></li><li><a href="global.html#errorHandler">errorHandler</a></li><li><a href="global.html#escribir">escribir</a></li><li><a href="global.html#escribirPorGrupo">escribirPorGrupo</a></li><li><a href="global.html#evento">evento</a></li><li><a href="global.html#fallo">fallo</a></li><li><a href="global.html#fecha">fecha</a></li><li><a href="global.html#fechaISO">fechaISO</a></li><li><a href="global.html#filtrarTrabajadores">filtrarTrabajadores</a></li><li><a href="global.html#filtroVisible">filtroVisible</a></li><li><a href="global.html#formulario">formulario</a></li><li><a href="global.html#guardarGrupos">guardarGrupos</a></li><li><a href="global.html#guardarPermisos">guardarPermisos</a></li><li><a href="global.html#hashear">hashear</a></li><li><a href="global.html#hoja">hoja</a></li><li><a href="global.html#hoyBogota">hoyBogota</a></li><li><a href="global.html#icon">icon</a></li><li><a href="global.html#id">id</a></li><li><a href="global.html#idUrl">idUrl</a></li><li><a href="global.html#idValido">idValido</a></li><li><a href="global.html#iniciales">iniciales</a></li><li><a href="global.html#iniciarSesion">iniciarSesion</a></li><li><a href="global.html#inicioSemestre">inicioSemestre</a></li><li><a href="global.html#intentos">intentos</a></li><li><a href="global.html#leer">leer</a></li><li><a href="global.html#leerDatos">leerDatos</a></li><li><a href="global.html#limpiar">limpiar</a></li><li><a href="global.html#limpiarNombre">limpiarNombre</a></li><li><a href="global.html#lista">lista</a></li><li><a href="global.html#listar">listar</a></li><li><a href="global.html#llamar">llamar</a></li><li><a href="global.html#main">main</a></li><li><a href="global.html#mismoOrigen">mismoOrigen</a></li><li><a href="global.html#mostrar">mostrar</a></li><li><a href="global.html#mostrarInicio">mostrarInicio</a></li><li><a href="global.html#n2">n2</a></li><li><a href="global.html#nombrePersona">nombrePersona</a></li><li><a href="global.html#nombreUnico">nombreUnico</a></li><li><a href="global.html#normalizar">normalizar</a></li><li><a href="global.html#notFound">notFound</a></li><li><a href="global.html#num">num</a></li><li><a href="global.html#objeto">objeto</a></li><li><a href="global.html#obtener">obtener</a></li><li><a href="global.html#pedir">pedir</a></li><li><a href="global.html#permisoDeSede">permisoDeSede</a></li><li><a href="global.html#pool">pool</a></li><li><a href="global.html#prueba">prueba</a></li><li><a href="global.html#query">query</a></li><li><a href="global.html#quiereJson">quiereJson</a></li><li><a href="global.html#recalcular">recalcular</a></li><li><a href="global.html#recibir">recibir</a></li><li><a href="global.html#refrescar">refrescar</a></li><li><a href="global.html#registrar">registrar</a></li><li><a href="global.html#requerirLogin">requerirLogin</a></li><li><a href="global.html#requerirPermiso">requerirPermiso</a></li><li><a href="global.html#rolDe">rolDe</a></li><li><a href="global.html#servicios">servicios</a></li><li><a href="global.html#sesion">sesion</a></li><li><a href="global.html#sinTilde">sinTilde</a></li><li><a href="global.html#sirve">sirve</a></li><li><a href="global.html#siteDe">siteDe</a></li><li><a href="global.html#siteOError">siteOError</a></li><li><a href="global.html#soloFecha">soloFecha</a></li><li><a href="global.html#subida">subida</a></li><li><a href="global.html#texto">texto</a></li><li><a href="global.html#textoError">textoError</a></li><li><a href="global.html#tiene">tiene</a></li><li><a href="global.html#tokenDeSede">tokenDeSede</a></li><li><a href="global.html#tokenEnCurso">tokenEnCurso</a></li><li><a href="global.html#totalesPorTipo">totalesPorTipo</a></li><li><a href="global.html#trabajadores">trabajadores</a></li><li><a href="global.html#transicion">transicion</a></li><li><a href="global.html#ubicacion">ubicacion</a></li><li><a href="global.html#unidades">unidades</a></li><li><a href="global.html#usuario">usuario</a></li><li><a href="global.html#validarClave">validarClave</a></li><li><a href="global.html#validarPersonas">validarPersonas</a></li><li><a href="global.html#venceEn">venceEn</a></li><li><a href="global.html#verificar">verificar</a></li><li><a href="global.html#versionVigente">versionVigente</a></li><li><a href="global.html#vigente">vigente</a></li><li><a href="global.html#vistaDatos">vistaDatos</a></li><li><a href="global.html#vistaLogin">vistaLogin</a></li><li><a href="global.html#volverA">volverA</a></li><li><a href="global.html#withTransaction">withTransaction</a></li></ul>
+  </nav>
+  <div class="principal">
+    <header class="topbar"><h1 class="page-title">Source: src/modules/adjuntos/adjuntos.service.js</h1></header>
+    <main id="contenido-principal" class="contenido">
+      
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @fileoverview Adjuntos de cada grupo de una novedad: PDF y Excel (.xlsx), máximo 1 MB cada uno y 5 por grupo.
+ * Los archivos viven en disco (UPLOADS_DIR, subcarpeta por año, nombre aleatorio), fuera de /static;
+ * en la base solo se guarda su nombre original, ruta relativa y tamaño (tabla `adjuntos`).
+ */
+const fs = require('fs/promises');
+const path = require('path');
+const crypto = require('crypto');
+const env = require('../../config/env');
+const { ErrorApp } = require('../../utils/errores');
+
+/** Tamaño máximo por archivo: 1 MB. */
+const MAX_BYTES = 1048576;
+/** Máximo de archivos por grupo. */
+const MAX_ARCHIVOS = 5;
+/** Firma (primeros bytes) de cada formato permitido: no basta con confiar en la extensión del nombre. */
+const FIRMAS = { pdf: Buffer.from('%PDF-'), xlsx: Buffer.from([0x50, 0x4b, 0x03, 0x04]) };
+
+/**
+ * Nombre de archivo seguro para mostrar: multer lo entrega en latin1, se pasa a UTF-8 y se reemplazan por «_» los caracteres
+ * de ruta o de control; se conservan los últimos 150.
+ * @param {string} n
+ * @returns {string}
+ */
+const limpiarNombre = (n) => Buffer.from(n, 'latin1').toString('utf8').replace(/[\\/:*?"&lt;>|\x00-\x1f]/g, '_').slice(-150);
+
+/**
+ * Valida y guarda en disco los archivos de UN grupo (los que multer dejó en memoria).
+ * Valida: máximo 5, extensión pdf/xlsx, tamaño entre 1 byte y 1 MB y que el contenido coincida con la firma del formato.
+ * Si cualquiera falla, borra los que ya había escrito y propaga el error (todo o nada).
+ * @param {Array&lt;{originalname: string, size: number, buffer: Buffer}>} [archivos] Archivos de multer.
+ * @returns {Promise&lt;Array&lt;{nombre: string, ruta: string, tamano: number}>>} Datos para `registrar`.
+ * @throws {ErrorApp} 400 con el motivo.
+ */
+async function escribir(archivos = []) {
+  if (archivos.length > MAX_ARCHIVOS) throw new ErrorApp(400, `Cada grupo admite máximo ${MAX_ARCHIVOS} archivos adjuntos.`);
+  const hechos = [];
+  try {
+    for (const f of archivos) {
+      const nombre = limpiarNombre(f.originalname);
+      const ext = path.extname(nombre).slice(1).toLowerCase();
+      if (!FIRMAS[ext]) throw new ErrorApp(400, `"${nombre}": solo se permiten archivos PDF o Excel (.xlsx).`);
+      if (f.size > MAX_BYTES || f.size &lt; 1) throw new ErrorApp(400, `"${nombre}" supera 1 MB o está vacío.`);
+      if (!f.buffer.subarray(0, FIRMAS[ext].length).equals(FIRMAS[ext])) throw new ErrorApp(400, `"${nombre}" no es un archivo ${ext.toUpperCase()} válido.`);
+      const sub = String(new Date().getFullYear());
+      const ruta = path.posix.join(sub, `${crypto.randomUUID()}.${ext}`);
+      await fs.mkdir(path.join(env.uploadsDir, sub), { recursive: true });
+      await fs.writeFile(path.join(env.uploadsDir, ruta), f.buffer, { flag: 'wx' });
+      hechos.push({ nombre, ruta, tamano: f.size });
+    }
+  } catch (err) {
+    await borrar(hechos.map((h) => h.ruta));
+    throw err;
+  }
+  return hechos;
+}
+
+/**
+ * Inserta en la tabla `adjuntos` los archivos ya guardados de un grupo. Va dentro de la transacción de la novedad.
+ * @param {pg.PoolClient} cliente Cliente de la transacción.
+ * @param {number} novedadId
+ * @param {number} grupoNumero Número del grupo (1, 2…).
+ * @param {Array&lt;{nombre: string, ruta: string, tamano: number}>} guardados Resultado de `escribir`.
+ */
+async function registrar(cliente, novedadId, grupoNumero, guardados) {
+  for (const g of guardados) {
+    await cliente.query('INSERT INTO adjuntos (novedad_id, grupo_numero, nombre, ruta, tamano_bytes) VALUES ($1,$2,$3,$4,$5)', [novedadId, grupoNumero, g.nombre, g.ruta, g.tamano]);
+  }
+}
+
+/** Borra de disco los archivos de esas rutas relativas; ignora los que no existan o fallen. @param {string[]} rutas @returns {Promise&lt;void[]>} */
+const borrar = (rutas) => Promise.all(rutas.map((r) => fs.rm(path.join(env.uploadsDir, r), { force: true }).catch(() => {})));
+
+/**
+ * Convierte una ruta relativa guardada en la base en ruta absoluta, garantizando que no salga de la carpeta de adjuntos.
+ * @param {string} ruta
+ * @returns {string}
+ * @throws {ErrorApp} 404 si apunta fuera de la carpeta.
+ */
+function absoluta(ruta) {
+  const p = path.resolve(env.uploadsDir, ruta);
+  if (!p.startsWith(env.uploadsDir + path.sep)) throw new ErrorApp(404, 'Archivo no encontrado.');
+  return p;
+}
+
+module.exports = { MAX_BYTES, MAX_ARCHIVOS, escribir, registrar, borrar, absoluta };
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+    </main>
+    <footer>
+      Generado con <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+    </footer>
+  </div>
+</div>
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+<script src="scripts/indice.js"> </script>
+</body>
+</html>

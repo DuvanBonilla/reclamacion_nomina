@@ -1,0 +1,15 @@
+<%- include('../partials/head') %>
+
+<section class="card reveal" style="--i:1" id="coordinadores">
+  <div class="tabla-head"><div><h2>Lista de coordinadores</h2><p class="permisos-ayuda">Estos nombres se eligen en el campo Coordinador al registrar una novedad. No necesitan cuenta ni zona.</p></div>
+    <form class="form-linea" id="form-coord" autocomplete="off"><input name="nombre" maxlength="120" placeholder="Nombre del coordinador" aria-label="Nombre del coordinador" required><button class="btn btn-primary" type="submit"><%- icon('plus', 'btn-icon') %> Agregar</button></form></div>
+  <ul class="lista-coord">
+    <% coordinadores.forEach((c) => { %>
+    <li data-id="<%= c.id %>" data-activo="<%= c.activo %>"><span><%= c.nombre %></span>
+      <span class="pill <%= c.activo ? 'pill--ok' : 'pill--muted' %>"><%= c.activo ? 'Activo' : 'Inactivo' %></span>
+      <button class="btn-acc" type="button" data-alternar-coord><%- icon('ban') %><span><%= c.activo ? 'Desactivar' : 'Activar' %></span></button></li>
+    <% }) %>
+  </ul>
+</section>
+
+<%- include('../partials/foot') %>

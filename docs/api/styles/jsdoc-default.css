@@ -1,0 +1,124 @@
+/* Estilo de la documentación: mismos colores, radios y tipografía que la aplicación (src/public/css/input.css). */
+:root {
+  --bg: #f1f5f9; --ink: #0f172a; --ink-2: #334155; --muted: #64748b; --line: #e2e8f0; --line-2: #f1f5f9; --card: #fff;
+  --primary: #2563eb; --primary-hover: #1d4ed8; --primary-light: #eff6ff;
+  --ok: #15803d; --ok-bg: #f0fdf4; --wait: #d97706; --wait-bg: #fffbeb; --back: #dc2626; --back-bg: #fef2f2; --violet: #7c3aed; --violet-bg: #f5f3ff;
+  --nav: #0f2547; --nav-2: #16305c; --nav-ink: #c7d2e6; --radius: 12px;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.05);
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--primary-hover); text-decoration: underline; }
+.shell { display: flex; min-height: 100vh; }
+
+/* Barra lateral oscura */
+.sidebar { position: sticky; top: 0; align-self: flex-start; height: 100vh; width: 280px; flex-shrink: 0; overflow-y: auto; background: var(--nav); color: var(--nav-ink); padding: 18px 14px 32px; }
+.marca { display: flex; align-items: center; gap: 12px; padding: 4px 6px 18px; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.08); color: #fff; text-decoration: none !important; }
+.marca img { width: 40px; height: auto; flex: none; }
+.marca strong { display: block; font-size: 15px; letter-spacing: -0.01em; }
+.marca small { display: block; font-size: 11px; color: var(--nav-ink); }
+.sidebar h2, .sidebar h3 { margin: 18px 8px 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8fa3c7; }
+.sidebar h2 a, .sidebar h3 a { color: inherit; }
+.sidebar ul { list-style: none; margin: 0; padding: 0; }
+.sidebar li a { display: block; padding: 7px 10px; border-radius: 8px; color: var(--nav-ink); font-size: 13px; font-weight: 500; word-break: break-word; transition: background 150ms, color 150ms; }
+.sidebar li a:hover { background: var(--nav-2); color: #fff; text-decoration: none; }
+.sidebar::-webkit-scrollbar { width: 8px; } .sidebar::-webkit-scrollbar-thumb { background: var(--nav-2); border-radius: 8px; }
+
+/* Contenido */
+.principal { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar { position: sticky; top: 0; z-index: 5; padding: 14px 28px; background: #fff; border-bottom: 1px solid var(--line); }
+.page-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.contenido { width: 100%; max-width: 1100px; margin: 0 auto; padding: 24px 28px 48px; }
+footer { margin-top: auto; padding: 18px 28px; color: var(--muted); font-size: 12px; text-align: right; }
+
+/* Tarjetas por elemento documentado */
+.contenido > section, .contenido article > section { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 18px 22px; margin-bottom: 16px; }
+.contenido > section > header { padding: 0; }
+.contenido h2, .contenido h3, .contenido h4 { letter-spacing: -0.01em; }
+.contenido h2 { font-size: 18px; font-weight: 800; margin: 0 0 8px; }
+.contenido h3 { font-size: 15px; font-weight: 800; margin: 22px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.contenido h3:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.contenido h3 .type-signature, .contenido h4.name .type-signature { color: var(--muted); font-weight: 500; }
+.contenido h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 14px 0 6px; }
+h4.name { font-family: var(--mono); font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--ink); background: var(--primary-light); border: 1px solid #dbeafe; border-radius: 8px; padding: 8px 12px; margin: 22px 0 10px; }
+h4.name .signature-attributes { color: var(--violet); }
+p { margin: 8px 0; }
+.description, .container-overview .description { color: var(--ink-2); }
+.subsection-title, dt.tag-source, .details dt { font-size: 12px; font-weight: 700; color: var(--muted); }
+.details { margin: 10px 0; padding: 10px 14px; background: var(--line-2); border-radius: 10px; }
+.details dt { float: none; margin: 6px 0 0; }
+.details dd { margin: 0 0 4px 0; }
+.details ul { list-style: none; margin: 0; padding: 0; }
+.tag-source, .tag-source a { color: var(--muted); }
+
+/* Parámetros */
+table.params, table.props { width: 100%; border-collapse: separate; border-spacing: 0; margin: 10px 0 14px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 13px; }
+table.params thead th, table.props thead th { background: #f8fafc; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+table.params td, table.props td { padding: 9px 12px; vertical-align: top; border-bottom: 1px solid var(--line-2); }
+table.params tr:last-child td, table.props tr:last-child td { border-bottom: 0; }
+table.params td.name code, table.props td.name code { font-weight: 700; color: var(--ink); }
+.param-type, .type-signature, .params .type { font-family: var(--mono); font-size: 12px; color: var(--violet); }
+.params .type code, .returns .type, td.type code { background: var(--violet-bg); color: var(--violet); }
+.optional { background: var(--wait-bg); color: var(--wait); padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.attributes { color: var(--muted); font-size: 12px; }
+
+/* Código */
+code, tt, pre { font-family: var(--mono); font-size: 12.5px; }
+code { background: var(--line-2); padding: 1px 6px; border-radius: 6px; color: var(--ink-2); }
+pre, pre.prettyprint { background: #0f172a; color: #e2e8f0; border: 0; border-radius: 10px; padding: 14px 16px; overflow-x: auto; margin: 10px 0; }
+pre code { background: none; padding: 0; color: inherit; }
+.prettyprint.linenums { padding-left: 0; }
+.prettyprint.source { width: auto; }
+.prettyprint code { padding: 0; }
+.prettyprint ol.linenums { margin: 0 0 0 48px; padding: 0; }
+.prettyprint li { color: #64748b; }
+.prettyprint li code { color: #e2e8f0; }
+
+/* Excepciones y retornos */
+.param-desc { margin: 0; }
+.returns-desc, .exceptions { color: var(--ink-2); }
+dl.details dd.tag-throws, .exceptions { border-left: 3px solid var(--back); background: var(--back-bg); padding: 6px 12px; border-radius: 6px; }
+ul li, ol li { margin: 2px 0; }
+.clear { clear: both; }
+
+@media (max-width: 900px) {
+  .shell { display: block; }
+  .sidebar { position: static; width: auto; height: auto; max-height: 50vh; }
+  .contenido { padding: 16px; }
+}
+/* Oculta bloques vacíos (cabeceras sin descripción) */
+.contenido header:empty, .contenido .container-overview:empty, .contenido article:empty { display: none; }
+.contenido header { padding: 0; }
+.contenido header > .description:empty { display: none; }
+.contenido h2:empty { display: none; }
+.details:not(:has(dt)) { display: none; }
+
+/* Cada método, miembro o tipo documentado va en su propia tarjeta, claramente separada de las demás. */
+.metodo { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 12px; background: #fff; box-shadow: var(--shadow-sm); padding: 0 18px 14px; margin: 0 0 18px; overflow: hidden; }
+.metodo:hover { border-color: #bfdbfe; border-left-color: var(--primary); box-shadow: 0 4px 14px rgba(15, 23, 42, .06); }
+.metodo > h4.name:first-child { margin: 0 -18px 12px; border: 0; border-bottom: 1px solid #dbeafe; border-radius: 0; padding: 12px 18px; font-size: 14px; font-weight: 700; }
+.metodo h5 { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 16px 0 6px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.metodo h5:first-of-type { }
+.metodo .details { margin: 14px 0 0; }
+.metodo table { margin-bottom: 4px; }
+.subsection-title { margin-top: 26px; }
+
+/* Índice lateral: el elemento que se está leyendo va en azul. */
+.sidebar li a.activo { background: var(--primary); color: #fff; font-weight: 600; box-shadow: 0 4px 12px rgba(37, 99, 235, .35); }
+.sidebar li a.activo:hover { background: var(--primary); }
+
+/* Al saltar a un elemento desde el índice queda por debajo de la barra superior fija. */
+.contenido h4.name { scroll-margin-top: 80px; }
+
+/* Título de cada página: del mismo azul oscuro de la barra lateral. */
+.page-title { color: var(--nav); }
+
+/* La marca azul del índice es una píldora que se desliza entre enlaces (la crea indice.js). */
+.indice-pill { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 8px; background: var(--primary); box-shadow: 0 4px 12px rgba(37, 99, 235, .35); pointer-events: none; opacity: 0;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), width 380ms cubic-bezier(0.22, 1, 0.36, 1), height 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms; }
+.sidebar li a { position: relative; z-index: 1; }
+.sidebar.con-pastilla li a.activo, .sidebar.con-pastilla li a.activo:hover { background: transparent; box-shadow: none; }

@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<div class="login-escena">
+  <form class="login-card" action="/login" method="post" autocomplete="on">
+    <img class="login-logo" src="/static/img/logo-cargoban.png" alt="Cargoban, operador logístico y portuario" width="600" height="404">
+    <p class="eyebrow">Acceso</p>
+    <h1>Novedades de nómina</h1>
+    <p class="login-sub">Ingresa con la cuenta que te creó el Administrador.</p>
+    <% if (error) { %><div class="login-error" role="alert"><%- icon('alert') %><span><%= error %></span></div><% } %>
+    <label class="field">
+      <span>Usuario</span>
+      <input name="usuario" maxlength="40" type="text" placeholder="Código de usuario" value="<%= usuarioIngresado %>" autocomplete="username" required autofocus>
+    </label>
+    <label class="field">
+      <span>Contraseña</span>
+      <span class="clave-wrap">
+        <input name="clave" maxlength="200" type="password" placeholder="••••••••" autocomplete="current-password" required>
+        <button class="clave-ver" type="button" aria-pressed="false" aria-label="Mostrar contraseña" title="Mostrar contraseña"><%- icon('eye') %></button>
+      </span>
+    </label>
+    <button class="btn btn-primary btn-lg" type="submit"><%- icon('check') %> Ingresar</button>
+  </form>
+</div>
+<%- include('../partials/foot') %>

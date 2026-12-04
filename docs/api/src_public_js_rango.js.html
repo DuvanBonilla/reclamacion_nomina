@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Source: src/public/js/rango.js · Documentación del código</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+<div class="shell">
+  <nav class="sidebar">
+    <a class="marca" href="index.html"><img src="img/logo-cargoban-icono-blanco.png" alt=""><span><strong>Novedades</strong><small>Documentación del código</small></span></a>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="ErrorApp.html">ErrorApp</a></li></ul><h3>Global</h3><ul><li><a href="global.html#ACCIONES">ACCIONES</a></li><li><a href="global.html#CODIGOS">CODIGOS</a></li><li><a href="global.html#COP">COP</a></li><li><a href="global.html#DOCS">DOCS</a></li><li><a href="global.html#ESTADOS">ESTADOS</a></li><li><a href="global.html#EVENTOS">EVENTOS</a></li><li><a href="global.html#FECHA_MINIMA">FECHA_MINIMA</a></li><li><a href="global.html#FH">FH</a></li><li><a href="global.html#FIJOS">FIJOS</a></li><li><a href="global.html#FIRMAS">FIRMAS</a></li><li><a href="global.html#FMT">FMT</a></li><li><a href="global.html#HASH_FALSO">HASH_FALSO</a></li><li><a href="global.html#ICONOS">ICONOS</a></li><li><a href="global.html#MARGEN_TOKEN_MIN">MARGEN_TOKEN_MIN</a></li><li><a href="global.html#MAX_ARCHIVOS">MAX_ARCHIVOS</a></li><li><a href="global.html#MAX_BYTES">MAX_BYTES</a></li><li><a href="global.html#MAX_IDS">MAX_IDS</a></li><li><a href="global.html#MAX_VALOR">MAX_VALOR</a></li><li><a href="global.html#PERMISOS">PERMISOS</a></li><li><a href="global.html#PERMISOS_VISIBLES">PERMISOS_VISIBLES</a></li><li><a href="global.html#REGISTRO">REGISTRO</a></li><li><a href="global.html#REINTENTO_MIN">REINTENTO_MIN</a></li><li><a href="global.html#ROLES">ROLES</a></li><li><a href="global.html#SECCIONES">SECCIONES</a></li><li><a href="global.html#SEDE_PERMISOS">SEDE_PERMISOS</a></li><li><a href="global.html#SELECT">SELECT</a></li><li><a href="global.html#SOLO_ADJ">SOLO_ADJ</a></li><li><a href="global.html#SPRITE">SPRITE</a></li><li><a href="global.html#TIPOS">TIPOS</a></li><li><a href="global.html#TIPOS_SIN_OFRECER">TIPOS_SIN_OFRECER</a></li><li><a href="global.html#TRANSICIONES">TRANSICIONES</a></li><li><a href="global.html#UNIDADES">UNIDADES</a></li><li><a href="global.html#aNumero">aNumero</a></li><li><a href="global.html#absoluta">absoluta</a></li><li><a href="global.html#ahoraBogota">ahoraBogota</a></li><li><a href="global.html#aplanarServicios">aplanarServicios</a></li><li><a href="global.html#aprobacion">aprobacion</a></li><li><a href="global.html#aprobacionesPorClave">aprobacionesPorClave</a></li><li><a href="global.html#archivosPorGrupo">archivosPorGrupo</a></li><li><a href="global.html#asyncH">asyncH</a></li><li><a href="global.html#bad">bad</a></li><li><a href="global.html#bloqueado">bloqueado</a></li><li><a href="global.html#borrar">borrar</a></li><li><a href="global.html#cache">cache</a></li><li><a href="global.html#cantidad">cantidad</a></li><li><a href="global.html#cargar">cargar</a></li><li><a href="global.html#cargarUsuario">cargarUsuario</a></li><li><a href="global.html#catalogos">catalogos</a></li><li><a href="global.html#cerrar">cerrar</a></li><li><a href="global.html#clave">clave</a></li><li><a href="global.html#claveNombre">claveNombre</a></li><li><a href="global.html#claveTemporal">claveTemporal</a></li><li><a href="global.html#clavesUnidades">clavesUnidades</a></li><li><a href="global.html#cmp">cmp</a></li><li><a href="global.html#coincideTexto">coincideTexto</a></li><li><a href="global.html#conservarAprobaciones">conservarAprobaciones</a></li><li><a href="global.html#correo">correo</a></li><li><a href="global.html#crear">crear</a></li><li><a href="global.html#datosApp">datosApp</a></li><li><a href="global.html#describir">describir</a></li><li><a href="global.html#dinero">dinero</a></li><li><a href="global.html#duplicado">duplicado</a></li><li><a href="global.html#editar">editar</a></li><li><a href="global.html#enCurso">enCurso</a></li><li><a href="global.html#errorHandler">errorHandler</a></li><li><a href="global.html#escribir">escribir</a></li><li><a href="global.html#escribirPorGrupo">escribirPorGrupo</a></li><li><a href="global.html#evento">evento</a></li><li><a href="global.html#fallo">fallo</a></li><li><a href="global.html#fecha">fecha</a></li><li><a href="global.html#fechaISO">fechaISO</a></li><li><a href="global.html#filtrarTrabajadores">filtrarTrabajadores</a></li><li><a href="global.html#filtroVisible">filtroVisible</a></li><li><a href="global.html#formulario">formulario</a></li><li><a href="global.html#guardarGrupos">guardarGrupos</a></li><li><a href="global.html#guardarPermisos">guardarPermisos</a></li><li><a href="global.html#hashear">hashear</a></li><li><a href="global.html#hoja">hoja</a></li><li><a href="global.html#hoyBogota">hoyBogota</a></li><li><a href="global.html#icon">icon</a></li><li><a href="global.html#id">id</a></li><li><a href="global.html#idUrl">idUrl</a></li><li><a href="global.html#idValido">idValido</a></li><li><a href="global.html#iniciales">iniciales</a></li><li><a href="global.html#iniciarSesion">iniciarSesion</a></li><li><a href="global.html#inicioSemestre">inicioSemestre</a></li><li><a href="global.html#intentos">intentos</a></li><li><a href="global.html#leer">leer</a></li><li><a href="global.html#leerDatos">leerDatos</a></li><li><a href="global.html#limpiar">limpiar</a></li><li><a href="global.html#limpiarNombre">limpiarNombre</a></li><li><a href="global.html#lista">lista</a></li><li><a href="global.html#listar">listar</a></li><li><a href="global.html#llamar">llamar</a></li><li><a href="global.html#main">main</a></li><li><a href="global.html#mismoOrigen">mismoOrigen</a></li><li><a href="global.html#mostrar">mostrar</a></li><li><a href="global.html#mostrarInicio">mostrarInicio</a></li><li><a href="global.html#n2">n2</a></li><li><a href="global.html#nombrePersona">nombrePersona</a></li><li><a href="global.html#nombreUnico">nombreUnico</a></li><li><a href="global.html#normalizar">normalizar</a></li><li><a href="global.html#notFound">notFound</a></li><li><a href="global.html#num">num</a></li><li><a href="global.html#objeto">objeto</a></li><li><a href="global.html#obtener">obtener</a></li><li><a href="global.html#pedir">pedir</a></li><li><a href="global.html#permisoDeSede">permisoDeSede</a></li><li><a href="global.html#pool">pool</a></li><li><a href="global.html#prueba">prueba</a></li><li><a href="global.html#query">query</a></li><li><a href="global.html#quiereJson">quiereJson</a></li><li><a href="global.html#recalcular">recalcular</a></li><li><a href="global.html#recibir">recibir</a></li><li><a href="global.html#refrescar">refrescar</a></li><li><a href="global.html#registrar">registrar</a></li><li><a href="global.html#requerirLogin">requerirLogin</a></li><li><a href="global.html#requerirPermiso">requerirPermiso</a></li><li><a href="global.html#rolDe">rolDe</a></li><li><a href="global.html#servicios">servicios</a></li><li><a href="global.html#sesion">sesion</a></li><li><a href="global.html#sinTilde">sinTilde</a></li><li><a href="global.html#sirve">sirve</a></li><li><a href="global.html#siteDe">siteDe</a></li><li><a href="global.html#siteOError">siteOError</a></li><li><a href="global.html#soloFecha">soloFecha</a></li><li><a href="global.html#subida">subida</a></li><li><a href="global.html#texto">texto</a></li><li><a href="global.html#textoError">textoError</a></li><li><a href="global.html#tiene">tiene</a></li><li><a href="global.html#tokenDeSede">tokenDeSede</a></li><li><a href="global.html#tokenEnCurso">tokenEnCurso</a></li><li><a href="global.html#totalesPorTipo">totalesPorTipo</a></li><li><a href="global.html#trabajadores">trabajadores</a></li><li><a href="global.html#transicion">transicion</a></li><li><a href="global.html#ubicacion">ubicacion</a></li><li><a href="global.html#unidades">unidades</a></li><li><a href="global.html#usuario">usuario</a></li><li><a href="global.html#validarClave">validarClave</a></li><li><a href="global.html#validarPersonas">validarPersonas</a></li><li><a href="global.html#venceEn">venceEn</a></li><li><a href="global.html#verificar">verificar</a></li><li><a href="global.html#versionVigente">versionVigente</a></li><li><a href="global.html#vigente">vigente</a></li><li><a href="global.html#vistaDatos">vistaDatos</a></li><li><a href="global.html#vistaLogin">vistaLogin</a></li><li><a href="global.html#volverA">volverA</a></li><li><a href="global.html#withTransaction">withTransaction</a></li></ul>
+  </nav>
+  <div class="principal">
+    <header class="topbar"><h1 class="page-title">Source: src/public/js/rango.js</h1></header>
+    <main id="contenido-principal" class="contenido">
+      
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @fileoverview Calendario de rango: un solo calendario para elegir fecha de inicio y de fin.
+ */
+(function () {
+  const raiz = document.getElementById('rango');
+  if (!raiz || !window.Datos) return;
+  const H = window.Datos, { icon } = H;
+  const form = raiz.closest('form');
+  const btn = raiz.querySelector('.rango-btn'), txt = raiz.querySelector('[data-txt]'), cal = raiz.querySelector('.cal');
+  const [inDesde, inHasta] = [form.desde, form.hasta];
+  const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+  const hoy = H.iso(H.ahora());
+  let vista = H.ahora(), a = '', b = '', hover = '';
+  vista = new Date(vista.getFullYear(), vista.getMonth(), 1);
+
+  /** Fecha ISO -> texto corto de la interfaz (Datos.fmtFecha). */
+  const corto = (s) => H.fmtFecha(s);
+  /** Muestra en el botón el rango elegido («dd/mm – dd/mm», o una sola fecha) o el texto guía si falta alguno de los extremos. */
+  const pintarTexto = () => {
+    const d = inDesde.value, h = inHasta.value;
+    txt.textContent = d &amp;&amp; h ? (d === h ? corto(d) : `${corto(d)} – ${corto(h)}`) : 'Selecciona inicio y fin';
+    txt.classList.toggle('vacio', !(d &amp;&amp; h));
+  };
+
+  /**
+   * Dibuja el mes visible del calendario: encabezado con navegación, días (lunes primero) con las marcas de hoy, inicio, fin
+   * y rango intermedio, línea de ayuda y atajos (Hoy, Esta semana, Este mes, Borrar).
+   */
+  function pintar() {
+    const y = vista.getFullYear(), m = vista.getMonth();
+    const primero = (new Date(y, m, 1).getDay() + 6) % 7, dias = new Date(y, m + 1, 0).getDate();
+    const fin = b || (a &amp;&amp; hover &amp;&amp; hover >= a ? hover : '');
+    let celdas = '';
+    for (let i = 0; i &lt; primero; i++) celdas += '&lt;span>&lt;/span>';
+    for (let d = 1; d &lt;= dias; d++) {
+      const f = H.iso(new Date(y, m, d));
+      const cls = ['dia', f === hoy ? 'hoy' : '', f === a ? 'ini' : '', f === (b || '') ? 'fin' : '', a &amp;&amp; fin &amp;&amp; f > a &amp;&amp; f &lt; fin ? 'medio' : '', a &amp;&amp; fin &amp;&amp; f === a &amp;&amp; fin !== a ? 'con-rango' : ''].filter(Boolean).join(' ');
+      celdas += `&lt;button type="button" class="${cls}" data-f="${f}"${f === a || f === b ? ' aria-pressed="true"' : ''}>${d}&lt;/button>`;
+    }
+    cal.innerHTML = `&lt;div class="cal-cab">&lt;button type="button" data-mes="-1" aria-label="Mes anterior">${icon('chevron')}&lt;/button>&lt;strong>${MESES[m]} ${y}&lt;/strong>&lt;button type="button" data-mes="1" aria-label="Mes siguiente">${icon('chevron')}&lt;/button>&lt;/div>
+      &lt;div class="cal-sem">&lt;span>L&lt;/span>&lt;span>M&lt;/span>&lt;span>M&lt;/span>&lt;span>J&lt;/span>&lt;span>V&lt;/span>&lt;span>S&lt;/span>&lt;span>D&lt;/span>&lt;/div>
+      &lt;div class="cal-dias">${celdas}&lt;/div>
+      &lt;p class="cal-ayuda">${!a ? 'Elige la fecha de inicio' : !b ? 'Ahora elige la fecha de fin' : `${corto(a)} – ${corto(b)}`}&lt;/p>
+      &lt;div class="cal-pie">&lt;div class="cal-atajos">&lt;button type="button" data-atajo="hoy">Hoy&lt;/button>&lt;button type="button" data-atajo="semana">Esta semana&lt;/button>&lt;button type="button" data-atajo="mes">Este mes&lt;/button>&lt;/div>&lt;button type="button" class="cal-borrar" data-atajo="borrar">Borrar&lt;/button>&lt;/div>`;
+  }
+
+  /**
+   * Resalta el rango tentativo sin volver a dibujar el calendario (evita parpadeo).
+   * Resalta el rango tentativo (inicio -> fecha bajo el cursor) sin redibujar el calendario.
+   */
+  function marcar() {
+    const fin = b || (a &amp;&amp; hover &amp;&amp; hover >= a ? hover : '');
+    cal.querySelectorAll('[data-f]').forEach((el) => {
+      const f = el.dataset.f;
+      el.classList.toggle('medio', !!(a &amp;&amp; fin &amp;&amp; f > a &amp;&amp; f &lt; fin));
+      el.classList.toggle('con-rango', !!(a &amp;&amp; fin &amp;&amp; f === a &amp;&amp; fin !== a));
+    });
+  }
+
+  /**
+   * Guarda el rango en los inputs ocultos desde/hasta, actualiza el texto y avisa con un evento 'change' para que los filtros se apliquen.
+   * @param {string} d Inicio ISO ('' para borrar).
+   * @param {string} h Fin ISO ('' para borrar).
+   */
+  const aplicar = (d, h) => {
+    inDesde.value = d; inHasta.value = h; pintarTexto();
+    inDesde.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  /** Abre el calendario tomando el rango actual de los inputs y mostrando el mes de la fecha de inicio. */
+  const abrir = () => { a = inDesde.value; b = inHasta.value; hover = ''; if (a) { const d = H.aFecha(a); vista = new Date(d.getFullYear(), d.getMonth(), 1); } pintar(); cal.hidden = false; raiz.classList.add('abierto'); btn.setAttribute('aria-expanded', 'true'); };
+  /** Cierra el calendario y actualiza aria-expanded. */
+  const cerrar = () => { cal.hidden = true; raiz.classList.remove('abierto'); btn.setAttribute('aria-expanded', 'false'); };
+
+  btn.addEventListener('click', () => (cal.hidden ? abrir() : cerrar()));
+  document.addEventListener('click', (ev) => { if (!cal.hidden &amp;&amp; !ev.composedPath().includes(raiz)) cerrar(); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' &amp;&amp; !cal.hidden) { cerrar(); btn.focus(); } });
+  cal.addEventListener('mouseover', (ev) => { const d = ev.target.closest('[data-f]'); if (d &amp;&amp; a &amp;&amp; !b &amp;&amp; hover !== d.dataset.f) { hover = d.dataset.f; marcar(); } });
+  // Clics dentro del calendario: cambiar de mes, elegir día (primer clic = inicio, segundo = fin; si es anterior se invierten y se cierra) o usar un atajo.
+  cal.addEventListener('click', (ev) => {
+    const mes = ev.target.closest('[data-mes]'), dia = ev.target.closest('[data-f]'), at = ev.target.closest('[data-atajo]');
+    if (mes) { vista = new Date(vista.getFullYear(), vista.getMonth() + Number(mes.dataset.mes), 1); pintar(); return; }
+    if (dia) {
+      const f = dia.dataset.f;
+      if (!a || (a &amp;&amp; b)) { a = f; b = ''; hover = ''; pintar(); return; }
+      if (f &lt; a) { b = a; a = f; } else b = f;
+      aplicar(a, b); pintar(); setTimeout(cerrar, 160); return;
+    }
+    if (at) {
+      const t = H.ahora(), k = at.dataset.atajo;
+      if (k === 'borrar') { a = b = ''; aplicar('', ''); pintar(); return; }
+      if (k === 'hoy') { a = b = hoy; }
+      if (k === 'semana') { const s = H.semanaISO(t); [a, b] = H.rangoSemana(s.anio, s.semana); }
+      if (k === 'mes') { a = H.iso(new Date(t.getFullYear(), t.getMonth(), 1)); b = H.iso(new Date(t.getFullYear(), t.getMonth() + 1, 0)); }
+      aplicar(a, b); pintar(); setTimeout(cerrar, 160);
+    }
+  });
+  /** El formulario puede pedir repintar el texto (rango:sync) después de limpiar los filtros por código. */
+  form.addEventListener('rango:sync', pintarTexto);
+  pintarTexto();
+})();
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+    </main>
+    <footer>
+      Generado con <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+    </footer>
+  </div>
+</div>
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+<script src="scripts/indice.js"> </script>
+</body>
+</html>

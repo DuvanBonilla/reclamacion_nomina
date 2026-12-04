@@ -1,0 +1,256 @@
+BASE DE DATOS · NOVEDADES DE NÓMINA (PostgreSQL)
+=================================================
+
+Este documento describe el estado final de la base de datos después de las
+migraciones 001, 002 y 003 (carpeta db/migrations). Para aplicarlas se usa
+"npm run migrate" (o simplemente "npm start", que las ejecuta antes de arrancar).
+
+-------------------------------------------------------------------------------
+1. IDEA GENERAL
+-------------------------------------------------------------------------------
+
+Una NOVEDAD es el registro completo que se aprueba (primero Costos, luego Nómina).
+Tiene datos generales (fecha, zona, coordinador, descripción) y uno o varios
+GRUPOS. Cada grupo tiene su propio tipo (cambio de personal, saldo faltante o saldo
+sobrante), sus servicios y su personal (los "detalles").
+
+   novedades ──< grupos ──< grupo_servicios
+        │           ├──< detalle_cambios   (si el grupo es "cambio")
+        │           └──< detalle_saldos    (si es "faltante" o "sobrante")
+        ├──< adjuntos
+        └──< novedad_eventos  (historial)
+
+Los servicios y los trabajadores NO se guardan en un catálogo propio: se consultan
+en Cargoplanner (solo lectura). Cuando se registra una novedad se guarda una COPIA
+del código y del nombre que devolvió Cargoplanner en ese momento. Así la novedad
+conserva lo que se vio al registrarla aunque después Cargoplanner cambie.
+
+Convenciones: los nombres de tablas y columnas van en minúscula y sin tildes.
+"id" es un número que la base genera sola. Las fechas con hora se guardan con zona
+horaria (timestamptz) y la app las muestra en hora de Bogotá.
+
+-------------------------------------------------------------------------------
+2. TABLAS
+-------------------------------------------------------------------------------
+
+2.1 zonas
+Qué es: las zonas operativas (Santa Marta, Uniban Zungo, Colonia).
+Para qué sirve: agrupar las zonas específicas y limitar lo que ve un coordinador.
+Importancia: media. Es un catálogo pequeño y fijo; se llena en la migración 001.
+  id       Número único de la zona.
+  nombre   Nombre de la zona. No se puede repetir.
+
+2.2 subzonas
+Qué es: la "zona específica" dentro de cada zona (Muelle 2, Patio Smitco, etc.).
+Para qué sirve: es lo que la persona elige al registrar; de ella se deduce la zona.
+Importancia: alta. Toda novedad apunta a una subzona.
+  id        Número único de la subzona.
+  zona_id   A qué zona pertenece (referencia a zonas).
+  nombre    Nombre de la subzona. No se repite dentro de la misma zona.
+Regla: la pareja (id, zona_id) es única; la novedad usa esa pareja para que su
+subzona siempre pertenezca a su zona (no se pueden cruzar).
+
+2.3 usuarios
+Qué es: las cuentas que entran a la aplicación.
+Para qué sirve: iniciar sesión, saber quién registró o aprobó cada cosa y qué puede hacer.
+Importancia: muy alta (seguridad y trazabilidad).
+  id                  Número único del usuario.
+  nombre              Nombre completo que se muestra en pantalla y en el historial.
+  usuario             Nombre de acceso para iniciar sesión (único sin distinguir mayúsculas).
+  correo              Correo del usuario (único sin distinguir mayúsculas).
+  clave_hash          Contraseña cifrada con bcrypt. NUNCA se guarda la clave en claro.
+                      El valor "!" significa cuenta sin acceso (nadie puede entrar con ella).
+  rol                 Plantilla de permisos: administrador, coordinador, costos o nomina.
+  zona_id             Zona del usuario. Solo la tiene el rol coordinador (la base lo exige:
+                      coordinador = con zona; los demás roles = sin zona).
+  activo              Si está desactivado no puede ingresar, pero su historial se conserva.
+  debe_cambiar_clave  true = en el próximo ingreso debe elegir una clave nueva
+                      (se activa al crear la cuenta o restablecer la clave).
+
+2.4 usuario_permisos
+Qué es: los permisos que tiene cada usuario, uno por fila.
+Para qué sirve: el rol da una plantilla inicial, pero aquí queda lo que cada persona
+realmente puede hacer, y se edita por usuario en la pantalla Usuarios.
+Importancia: muy alta. Cada acción del servidor revisa estos permisos.
+  usuario_id  Usuario dueño del permiso (si se borra el usuario, se borran sus permisos).
+  permiso     Uno de: registrar_cambio, registrar_faltante, registrar_sobrante,
+              aprobar_costos, aprobar_nomina, editar, eliminar (anular), reabrir,
+              exportar, gestionar_usuarios.
+Regla: la pareja (usuario_id, permiso) es única.
+
+2.5 sesiones
+Qué es: las sesiones abiertas (formato de la librería connect-pg-simple).
+Para qué sirve: mantener a la persona dentro de la aplicación y poder cerrar sesiones
+(por ejemplo, al restablecer una clave).
+Importancia: media. Se puede vaciar sin perder datos de negocio (todos tendrían que volver a ingresar).
+  sid      Identificador de la sesión (el que viaja en la cookie).
+  sess     Datos de la sesión en JSON (incluye uid, el id del usuario).
+  expire   Fecha en que la sesión caduca; se limpia sola.
+
+2.6 coordinadores
+Qué es: la lista de nombres de coordinadores que se elige al registrar una novedad.
+Para qué sirve: poder registrar sin que cada coordinador tenga cuenta. Se administra en
+Usuarios > Lista de coordinadores. Es independiente de la tabla usuarios y de la zona
+(el rol Coordinador queda listo para usarse más adelante).
+Importancia: alta. Toda novedad tiene un coordinador de esta lista.
+  id       Número único del coordinador.
+  nombre   Nombre (único sin distinguir mayúsculas).
+  activo   Si está inactivo ya no aparece para nuevas novedades, pero las antiguas lo conservan.
+
+2.7 novedades  (el encabezado de cada novedad)
+Qué es: una fila por novedad con sus datos generales y su estado.
+Para qué sirve: es la unidad que se registra, se filtra, se aprueba y se exporta.
+Importancia: la más importante del sistema.
+  id              Número de la novedad (el "ID" que ve el usuario, ej. #20).
+  estado          En qué punto del flujo está: pendiente_costos, pendiente_nomina,
+                  completada, devuelta o anulada.
+  fecha_novedad   Fecha en que ocurrió la novedad. De aquí se calcula la semana (no se guarda).
+  zona_id         Zona de la novedad (se deduce de la subzona elegida).
+  subzona_id      Zona específica elegida.
+  coordinador_id  Coordinador (referencia a coordinadores).
+  registrado_por  Usuario que la registró (referencia a usuarios).
+  registrado_en   Fecha y hora de registro (la pone la base).
+  descripcion     Ya no se usa: la descripción general se quitó de la pantalla (queda vacía).
+  copia_de        Si se creó con "Copiar", el ID de la novedad original (para rastrear).
+Reglas: la subzona debe pertenecer a la zona; copia_de no puede apuntar a sí misma.
+Índices por estado, fecha, zona y coordinador para que los filtros sean rápidos.
+Nota: el "tipo" ya no está aquí; vive en cada grupo (migración 003).
+
+2.8 grupos
+Qué es: cada bloque de una novedad. Una novedad tiene de 1 a 20 grupos.
+Para qué sirve: permite meter varios tipos de novedad en un solo registro.
+Importancia: muy alta. Los servicios y el personal cuelgan de aquí.
+  id          Número único del grupo.
+  novedad_id  Novedad a la que pertenece (si se borra la novedad, se borran sus grupos).
+  numero      Posición del grupo dentro de la novedad (Grupo 1, Grupo 2...). No se repite.
+  tipo        cambio, faltante o sobrante.
+Regla: la pareja (id, tipo) es única; los detalles la usan para que un grupo de "cambio"
+solo pueda tener detalles de cambio y uno de "faltante/sobrante" solo detalles de saldo.
+
+2.9 grupo_servicios
+Qué es: los servicios (operaciones) seleccionados en cada grupo.
+Para qué sirve: un grupo puede tener varios servicios; cada trabajador se asocia a uno.
+Importancia: alta. Es el dato de Cargoplanner "congelado" al registrar.
+  grupo_id         Grupo al que pertenece.
+  servicio_codigo  Código del servicio en Cargoplanner (ej. 4463).
+  servicio_nombre  Nombre del servicio tal como lo devolvió Cargoplanner.
+Regla: un servicio no se repite dentro de un grupo.
+
+2.10 detalle_cambios
+Qué es: cada trabajador que SALE o ENTRA en un grupo de tipo cambio de personal.
+Para qué sirve: registrar los movimientos del cambio. Quien sale y quien entra son
+independientes: puede salir 1 de 2 trabajadores sin reemplazo, o entrar alguien sin que
+salga nadie; no tienen que ser la misma cantidad (migración 004).
+Importancia: muy alta; es lo que Nómina revisa y lo que va a la hoja RDT del Excel.
+  id                 Número único del movimiento.
+  grupo_id           Grupo al que pertenece.
+  tipo               Siempre "cambio" (lo exige la base para no mezclar tipos).
+  sentido            "sale" o "entra".
+  servicio_codigo    Servicio de este trabajador (debe ser uno de los del grupo).
+  trabajador_codigo  Código del trabajador (Overlord).
+  trabajador_cedula  Cédula (5 a 12 dígitos). Se guarda desde Cargoplanner.
+  trabajador_nombre  Nombre del trabajador.
+Reglas: un trabajador no puede aparecer dos veces en el mismo grupo (ni saliendo y entrando).
+Antes de la migración 004 cada fila era una pareja saliente-entrante con una referencia
+(R01, R02...) y un valor a trasladar; esas columnas ya no existen.
+
+2.11 detalle_saldos
+Qué es: cada trabajador de un grupo de saldo faltante (a pagar) o sobrante (a descontar).
+Para qué sirve: registrar a quién se le paga o descuenta y cuánto.
+Importancia: muy alta; de aquí sale el valor total y la hoja RDT.
+  id                 Número único del movimiento.
+  grupo_id           Grupo al que pertenece.
+  tipo               faltante o sobrante.
+  servicio_codigo    Servicio de este trabajador (debe ser uno de los del grupo).
+  trabajador_codigo  Código del trabajador (Overlord).
+  trabajador_cedula  Cédula (5 a 12 dígitos), desde Cargoplanner.
+  trabajador_nombre  Nombre del trabajador.
+  unidad             Hoy la app siempre guarda "No aplica" (se quitó cantidad/unidad
+                     de la pantalla). La base aún admite Jornal, Hora o Caja.
+  cantidad           Hoy queda vacía. La base exige que esté vacía cuando la unidad
+                     es "No aplica" y mayor que cero en los otros casos.
+  valor              Valor en pesos (COP) digitado a mano, mayor que cero. El sistema solo suma.
+
+2.12 adjuntos
+Qué es: los archivos (PDF o Excel .xlsx) que respaldan un GRUPO de una novedad.
+Para qué sirve: que Costos verifique el soporte de cada grupo. Son opcionales.
+Importancia: media-alta. El archivo vive en el disco (carpeta uploads); aquí solo su registro.
+  id            Número único del adjunto.
+  novedad_id    Novedad a la que pertenece.
+  grupo_numero  Número del grupo (1, 2, 3...) al que pertenece el archivo. Se guarda el
+                número y no el id para conservar los archivos al editar la novedad (migración 006).
+  nombre        Nombre original del archivo (debe terminar en .pdf o .xlsx).
+  ruta          Ruta interna del archivo en el disco. Única. Nunca se publica directamente.
+  tamano_bytes  Tamaño, entre 1 byte y 1 MB (1.048.576).
+Regla de la app: máximo 5 adjuntos por grupo.
+IMPORTANTE para respaldos: hay que copiar la base de datos Y la carpeta uploads juntas.
+
+2.13 novedad_eventos  (historial)
+Qué es: el registro de todo lo que pasa con una novedad, en orden.
+Para qué sirve: saber quién registró, editó, aprobó, devolvió o anuló y cuándo. De aquí se
+calculan las fechas de aprobación de Costos y Nómina (no se guardan aparte).
+Importancia: muy alta (auditoría).
+  id           Número único del evento.
+  novedad_id   Novedad a la que pertenece.
+  accion       registrada, editada, aprobada_costos, aprobada_nomina, devuelta_costos,
+               devuelta_nomina, reenviada, anulada o reabierta.
+  usuario_id   Quién hizo la acción.
+  observacion  Comentario. Es OBLIGATORIO al devolver, anular o reabrir (la base lo exige).
+  creado_en    Fecha y hora del evento.
+
+-------------------------------------------------------------------------------
+3. VISTAS (para el Excel; no guardan datos, se calculan al consultar)
+-------------------------------------------------------------------------------
+
+v_novedad_fechas
+  Por cada novedad, la fecha de su última aprobación de Costos y de Nómina, tomadas
+  de novedad_eventos.
+
+v_excel_datos  (hoja "Datos" del Excel: UNA FILA POR GRUPO)
+  id_novedad, grupo, fecha_novedad, anio y semana (ISO, calculados de la fecha),
+  zona, zona_especifica, coordinador, tipo del grupo, servicios del grupo (código · nombre),
+  cantidad_servicios, cantidad_hombres (movimientos del grupo), personas_involucradas
+  (personas distintas), valor_total (suma de valores en saldos), estado,
+  registrado_en, aprobada_costos_en, aprobada_nomina_en, copia_de, descripcion.
+
+v_excel_rdt  (hoja "RDT" del Excel: UNA FILA POR TRABAJADOR)
+  id_novedad, grupo, tipo, movimiento (Sale, Entra, Pago o Descuento), servicio (código
+  y nombre), código, cédula y nombre del trabajador, y el valor (solo en saldos).
+  Se une con la hoja Datos por id_novedad y grupo.
+Nota: la exportación de la app arma las hojas con estas vistas y solo incluye lo que la
+persona tiene filtrado en pantalla y puede ver.
+
+-------------------------------------------------------------------------------
+4. DATOS QUE SE CARGAN SOLOS
+-------------------------------------------------------------------------------
+
+- Zonas: Santa Marta, Uniban Zungo, Colonia.
+- Subzonas: Patio Smitco, Patio Satelite, SPSM buque, Cuarto Frio, Smitco csf (Santa Marta);
+  Muelle 2, Patio Contenedores, Zona Aduanera, Carton Uniban (Uniban Zungo);
+  Banacol N1, Banacol N2 (Colonia).
+- Coordinadores: Hector Marino Mosquera, Andres Sierra, Rosalino Rodriguez, Yordi Jimenez,
+  Jader Naranjo, Costos Logistica, Nomina.
+- El primer administrador se crea con "npm run crear-admin".
+
+-------------------------------------------------------------------------------
+5. LO QUE NO SE GUARDA A PROPÓSITO
+-------------------------------------------------------------------------------
+
+- Semana y año: se calculan de fecha_novedad.
+- Quién y cuándo aprobó: sale de novedad_eventos.
+- Catálogo de servicios y trabajadores: viene de Cargoplanner; solo se guarda la copia
+  usada en cada novedad.
+- Contraseñas en claro: nunca; solo el cifrado (bcrypt).
+- Plantillas de permisos por rol: viven en el código (src/config/permisos.js); en la base
+  queda el resultado final por usuario (usuario_permisos).
+
+-------------------------------------------------------------------------------
+6. RELACIONES Y REGLAS QUE PROTEGEN LOS DATOS
+-------------------------------------------------------------------------------
+
+- Borrar una novedad borra en cascada sus grupos, servicios, detalles, adjuntos y eventos.
+  (En la app no se borra: las novedades se ANULAN y quedan en el historial.)
+- Un detalle solo puede usar un servicio que esté en su propio grupo.
+- Un grupo de cambio solo admite detalles de cambio; uno de saldo, solo detalles de saldo.
+- Usuario y correo no se repiten (sin distinguir mayúsculas); el coordinador de la lista tampoco.
+- Un coordinador de la lista inactivo conserva sus novedades antiguas.

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Source: src/server.js · Documentación del código</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+<div class="shell">
+  <nav class="sidebar">
+    <a class="marca" href="index.html"><img src="img/logo-cargoban-icono-blanco.png" alt=""><span><strong>Novedades</strong><small>Documentación del código</small></span></a>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="ErrorApp.html">ErrorApp</a></li></ul><h3>Global</h3><ul><li><a href="global.html#ACCIONES">ACCIONES</a></li><li><a href="global.html#CODIGOS">CODIGOS</a></li><li><a href="global.html#COP">COP</a></li><li><a href="global.html#DOCS">DOCS</a></li><li><a href="global.html#ESTADOS">ESTADOS</a></li><li><a href="global.html#EVENTOS">EVENTOS</a></li><li><a href="global.html#FECHA_MINIMA">FECHA_MINIMA</a></li><li><a href="global.html#FH">FH</a></li><li><a href="global.html#FIJOS">FIJOS</a></li><li><a href="global.html#FIRMAS">FIRMAS</a></li><li><a href="global.html#FMT">FMT</a></li><li><a href="global.html#HASH_FALSO">HASH_FALSO</a></li><li><a href="global.html#ICONOS">ICONOS</a></li><li><a href="global.html#MARGEN_TOKEN_MIN">MARGEN_TOKEN_MIN</a></li><li><a href="global.html#MAX_ARCHIVOS">MAX_ARCHIVOS</a></li><li><a href="global.html#MAX_BYTES">MAX_BYTES</a></li><li><a href="global.html#MAX_IDS">MAX_IDS</a></li><li><a href="global.html#MAX_VALOR">MAX_VALOR</a></li><li><a href="global.html#PERMISOS">PERMISOS</a></li><li><a href="global.html#PERMISOS_VISIBLES">PERMISOS_VISIBLES</a></li><li><a href="global.html#REGISTRO">REGISTRO</a></li><li><a href="global.html#REINTENTO_MIN">REINTENTO_MIN</a></li><li><a href="global.html#ROLES">ROLES</a></li><li><a href="global.html#SECCIONES">SECCIONES</a></li><li><a href="global.html#SEDE_PERMISOS">SEDE_PERMISOS</a></li><li><a href="global.html#SELECT">SELECT</a></li><li><a href="global.html#SOLO_ADJ">SOLO_ADJ</a></li><li><a href="global.html#SPRITE">SPRITE</a></li><li><a href="global.html#TIPOS">TIPOS</a></li><li><a href="global.html#TIPOS_SIN_OFRECER">TIPOS_SIN_OFRECER</a></li><li><a href="global.html#TRANSICIONES">TRANSICIONES</a></li><li><a href="global.html#UNIDADES">UNIDADES</a></li><li><a href="global.html#aNumero">aNumero</a></li><li><a href="global.html#absoluta">absoluta</a></li><li><a href="global.html#ahoraBogota">ahoraBogota</a></li><li><a href="global.html#aplanarServicios">aplanarServicios</a></li><li><a href="global.html#aprobacion">aprobacion</a></li><li><a href="global.html#aprobacionesPorClave">aprobacionesPorClave</a></li><li><a href="global.html#archivosPorGrupo">archivosPorGrupo</a></li><li><a href="global.html#asyncH">asyncH</a></li><li><a href="global.html#bad">bad</a></li><li><a href="global.html#bloqueado">bloqueado</a></li><li><a href="global.html#borrar">borrar</a></li><li><a href="global.html#cache">cache</a></li><li><a href="global.html#cantidad">cantidad</a></li><li><a href="global.html#cargar">cargar</a></li><li><a href="global.html#cargarUsuario">cargarUsuario</a></li><li><a href="global.html#catalogos">catalogos</a></li><li><a href="global.html#cerrar">cerrar</a></li><li><a href="global.html#clave">clave</a></li><li><a href="global.html#claveNombre">claveNombre</a></li><li><a href="global.html#claveTemporal">claveTemporal</a></li><li><a href="global.html#clavesUnidades">clavesUnidades</a></li><li><a href="global.html#cmp">cmp</a></li><li><a href="global.html#coincideTexto">coincideTexto</a></li><li><a href="global.html#conservarAprobaciones">conservarAprobaciones</a></li><li><a href="global.html#correo">correo</a></li><li><a href="global.html#crear">crear</a></li><li><a href="global.html#datosApp">datosApp</a></li><li><a href="global.html#describir">describir</a></li><li><a href="global.html#dinero">dinero</a></li><li><a href="global.html#duplicado">duplicado</a></li><li><a href="global.html#editar">editar</a></li><li><a href="global.html#enCurso">enCurso</a></li><li><a href="global.html#errorHandler">errorHandler</a></li><li><a href="global.html#escribir">escribir</a></li><li><a href="global.html#escribirPorGrupo">escribirPorGrupo</a></li><li><a href="global.html#evento">evento</a></li><li><a href="global.html#fallo">fallo</a></li><li><a href="global.html#fecha">fecha</a></li><li><a href="global.html#fechaISO">fechaISO</a></li><li><a href="global.html#filtrarTrabajadores">filtrarTrabajadores</a></li><li><a href="global.html#filtroVisible">filtroVisible</a></li><li><a href="global.html#formulario">formulario</a></li><li><a href="global.html#guardarGrupos">guardarGrupos</a></li><li><a href="global.html#guardarPermisos">guardarPermisos</a></li><li><a href="global.html#hashear">hashear</a></li><li><a href="global.html#hoja">hoja</a></li><li><a href="global.html#hoyBogota">hoyBogota</a></li><li><a href="global.html#icon">icon</a></li><li><a href="global.html#id">id</a></li><li><a href="global.html#idUrl">idUrl</a></li><li><a href="global.html#idValido">idValido</a></li><li><a href="global.html#iniciales">iniciales</a></li><li><a href="global.html#iniciarSesion">iniciarSesion</a></li><li><a href="global.html#inicioSemestre">inicioSemestre</a></li><li><a href="global.html#intentos">intentos</a></li><li><a href="global.html#leer">leer</a></li><li><a href="global.html#leerDatos">leerDatos</a></li><li><a href="global.html#limpiar">limpiar</a></li><li><a href="global.html#limpiarNombre">limpiarNombre</a></li><li><a href="global.html#lista">lista</a></li><li><a href="global.html#listar">listar</a></li><li><a href="global.html#llamar">llamar</a></li><li><a href="global.html#main">main</a></li><li><a href="global.html#mismoOrigen">mismoOrigen</a></li><li><a href="global.html#mostrar">mostrar</a></li><li><a href="global.html#mostrarInicio">mostrarInicio</a></li><li><a href="global.html#n2">n2</a></li><li><a href="global.html#nombrePersona">nombrePersona</a></li><li><a href="global.html#nombreUnico">nombreUnico</a></li><li><a href="global.html#normalizar">normalizar</a></li><li><a href="global.html#notFound">notFound</a></li><li><a href="global.html#num">num</a></li><li><a href="global.html#objeto">objeto</a></li><li><a href="global.html#obtener">obtener</a></li><li><a href="global.html#pedir">pedir</a></li><li><a href="global.html#permisoDeSede">permisoDeSede</a></li><li><a href="global.html#pool">pool</a></li><li><a href="global.html#prueba">prueba</a></li><li><a href="global.html#query">query</a></li><li><a href="global.html#quiereJson">quiereJson</a></li><li><a href="global.html#recalcular">recalcular</a></li><li><a href="global.html#recibir">recibir</a></li><li><a href="global.html#refrescar">refrescar</a></li><li><a href="global.html#registrar">registrar</a></li><li><a href="global.html#requerirLogin">requerirLogin</a></li><li><a href="global.html#requerirPermiso">requerirPermiso</a></li><li><a href="global.html#rolDe">rolDe</a></li><li><a href="global.html#servicios">servicios</a></li><li><a href="global.html#sesion">sesion</a></li><li><a href="global.html#sinTilde">sinTilde</a></li><li><a href="global.html#sirve">sirve</a></li><li><a href="global.html#siteDe">siteDe</a></li><li><a href="global.html#siteOError">siteOError</a></li><li><a href="global.html#soloFecha">soloFecha</a></li><li><a href="global.html#subida">subida</a></li><li><a href="global.html#texto">texto</a></li><li><a href="global.html#textoError">textoError</a></li><li><a href="global.html#tiene">tiene</a></li><li><a href="global.html#tokenDeSede">tokenDeSede</a></li><li><a href="global.html#tokenEnCurso">tokenEnCurso</a></li><li><a href="global.html#totalesPorTipo">totalesPorTipo</a></li><li><a href="global.html#trabajadores">trabajadores</a></li><li><a href="global.html#transicion">transicion</a></li><li><a href="global.html#ubicacion">ubicacion</a></li><li><a href="global.html#unidades">unidades</a></li><li><a href="global.html#usuario">usuario</a></li><li><a href="global.html#validarClave">validarClave</a></li><li><a href="global.html#validarPersonas">validarPersonas</a></li><li><a href="global.html#venceEn">venceEn</a></li><li><a href="global.html#verificar">verificar</a></li><li><a href="global.html#versionVigente">versionVigente</a></li><li><a href="global.html#vigente">vigente</a></li><li><a href="global.html#vistaDatos">vistaDatos</a></li><li><a href="global.html#vistaLogin">vistaLogin</a></li><li><a href="global.html#volverA">volverA</a></li><li><a href="global.html#withTransaction">withTransaction</a></li></ul>
+  </nav>
+  <div class="principal">
+    <header class="topbar"><h1 class="page-title">Source: src/server.js</h1></header>
+    <main id="contenido-principal" class="contenido">
+      
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @fileoverview Punto de entrada: valida la configuración mínima y levanta el servidor HTTP.
+ * Se ejecuta con `npm start` (que antes corre las migraciones pendientes).
+ */
+const env = require('./config/env');
+
+// La firma de sesiones solo hace falta al arrancar el servidor (no para migrate ni crear-admin).
+if (env.sessionSecret.length &lt; 32) {
+  throw new Error('Falta SESSION_SECRET en .env (mínimo 32 caracteres). Ver .env.example.');
+}
+const app = require('./app');
+
+const servidor = app.listen(env.port, (err) => {
+  // Si no se pudo abrir el puerto (p. ej. ya está en uso) se avisa y se sale con código de falla, para que el supervisor lo note.
+  if (err) { console.error(`No se pudo iniciar el servidor en el puerto ${env.port}:`, err.message); process.exit(1); }
+  console.log(`Servidor en http://localhost:${env.port}`);
+});
+
+// Cierre ordenado: deja de aceptar conexiones, espera las que están en curso y cierra el pool de la base de datos.
+let cerrando = false;
+/**
+ * Cierre ordenado: lo llaman las señales del sistema y los errores no capturados. Una sola vez; si algo no termina en 10 segundos, fuerza la salida.
+ * @param {string} senal Nombre de la señal (SIGTERM, SIGINT…).
+ */
+function cerrar(senal) {
+  if (cerrando) return;
+  cerrando = true;
+  console.log(`${senal} recibido: cerrando…`);
+  setTimeout(() => process.exit(1), 10000).unref(); // si algo no termina en 10 s, se fuerza la salida
+  // Un cierre por señal es normal (código 0); uno por error no capturado sale con código 1 para que el supervisor lo reconozca como falla.
+  servidor.close(() => require('./config/db').pool.end().finally(() => process.exit(senal === 'uncaughtException' ? 1 : 0)));
+}
+process.on('SIGTERM', () => cerrar('SIGTERM'));
+process.on('SIGINT', () => cerrar('SIGINT'));
+// Una promesa sin capturar se registra y el servidor sigue; un error síncrono sin capturar deja el proceso en estado dudoso: se registra y se reinicia (el supervisor lo levanta).
+process.on('unhandledRejection', (err) => console.error('Promesa rechazada sin capturar:', err));
+process.on('uncaughtException', (err) => { console.error('ERROR GRAVE, el servidor se detiene (error no capturado):', err); cerrar('uncaughtException'); });
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+    </main>
+    <footer>
+      Generado con <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+    </footer>
+  </div>
+</div>
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+<script src="scripts/indice.js"> </script>
+</body>
+</html>

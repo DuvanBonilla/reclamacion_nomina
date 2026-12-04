@@ -1,0 +1,27 @@
+<dialog class="modal" id="modal-detalle" aria-labelledby="det-titulo">
+  <div class="modal-panel modal-panel--lg">
+    <header class="modal-head">
+      <div>
+        <p class="eyebrow" id="det-tipo"></p>
+        <h2 id="det-titulo"></h2>
+      </div>
+      <button class="icon-btn" type="button" data-cerrar aria-label="Cerrar"><%- icon('x') %></button>
+    </header>
+    <div class="modal-body" id="det-cuerpo"></div>
+    <footer class="modal-foot" id="det-acciones"></footer>
+  </div>
+</dialog>
+<dialog class="modal" id="modal-confirmar" aria-labelledby="conf-titulo">
+  <div class="modal-panel modal-panel--sm">
+    <form method="dialog" id="conf-form" class="conf">
+      <span class="conf-icono" id="conf-icono"></span>
+      <h2 id="conf-titulo"></h2>
+      <p id="conf-texto"></p>
+      <label class="field" id="conf-obs-wrap"><span id="conf-obs-label">Observación</span><textarea id="conf-obs" rows="3" placeholder="Escribe el motivo"></textarea><em class="field-error">La observación es obligatoria.</em></label>
+      <div class="conf-acciones">
+        <button class="btn btn-light" type="button" data-cerrar>Cancelar</button>
+        <button class="btn btn-primary" type="submit" id="conf-ok">Confirmar</button>
+      </div>
+    </form>
+  </div>
+</dialog>

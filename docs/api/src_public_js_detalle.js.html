@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Source: src/public/js/detalle.js · Documentación del código</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+<div class="shell">
+  <nav class="sidebar">
+    <a class="marca" href="index.html"><img src="img/logo-cargoban-icono-blanco.png" alt=""><span><strong>Novedades</strong><small>Documentación del código</small></span></a>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="ErrorApp.html">ErrorApp</a></li></ul><h3>Global</h3><ul><li><a href="global.html#ACCIONES">ACCIONES</a></li><li><a href="global.html#CODIGOS">CODIGOS</a></li><li><a href="global.html#COP">COP</a></li><li><a href="global.html#DOCS">DOCS</a></li><li><a href="global.html#ESTADOS">ESTADOS</a></li><li><a href="global.html#EVENTOS">EVENTOS</a></li><li><a href="global.html#FECHA_MINIMA">FECHA_MINIMA</a></li><li><a href="global.html#FH">FH</a></li><li><a href="global.html#FIJOS">FIJOS</a></li><li><a href="global.html#FIRMAS">FIRMAS</a></li><li><a href="global.html#FMT">FMT</a></li><li><a href="global.html#HASH_FALSO">HASH_FALSO</a></li><li><a href="global.html#ICONOS">ICONOS</a></li><li><a href="global.html#MARGEN_TOKEN_MIN">MARGEN_TOKEN_MIN</a></li><li><a href="global.html#MAX_ARCHIVOS">MAX_ARCHIVOS</a></li><li><a href="global.html#MAX_BYTES">MAX_BYTES</a></li><li><a href="global.html#MAX_IDS">MAX_IDS</a></li><li><a href="global.html#MAX_VALOR">MAX_VALOR</a></li><li><a href="global.html#PERMISOS">PERMISOS</a></li><li><a href="global.html#PERMISOS_VISIBLES">PERMISOS_VISIBLES</a></li><li><a href="global.html#REGISTRO">REGISTRO</a></li><li><a href="global.html#REINTENTO_MIN">REINTENTO_MIN</a></li><li><a href="global.html#ROLES">ROLES</a></li><li><a href="global.html#SECCIONES">SECCIONES</a></li><li><a href="global.html#SEDE_PERMISOS">SEDE_PERMISOS</a></li><li><a href="global.html#SELECT">SELECT</a></li><li><a href="global.html#SOLO_ADJ">SOLO_ADJ</a></li><li><a href="global.html#SPRITE">SPRITE</a></li><li><a href="global.html#TIPOS">TIPOS</a></li><li><a href="global.html#TIPOS_SIN_OFRECER">TIPOS_SIN_OFRECER</a></li><li><a href="global.html#TRANSICIONES">TRANSICIONES</a></li><li><a href="global.html#UNIDADES">UNIDADES</a></li><li><a href="global.html#aNumero">aNumero</a></li><li><a href="global.html#absoluta">absoluta</a></li><li><a href="global.html#ahoraBogota">ahoraBogota</a></li><li><a href="global.html#aplanarServicios">aplanarServicios</a></li><li><a href="global.html#aprobacion">aprobacion</a></li><li><a href="global.html#aprobacionesPorClave">aprobacionesPorClave</a></li><li><a href="global.html#archivosPorGrupo">archivosPorGrupo</a></li><li><a href="global.html#asyncH">asyncH</a></li><li><a href="global.html#bad">bad</a></li><li><a href="global.html#bloqueado">bloqueado</a></li><li><a href="global.html#borrar">borrar</a></li><li><a href="global.html#cache">cache</a></li><li><a href="global.html#cantidad">cantidad</a></li><li><a href="global.html#cargar">cargar</a></li><li><a href="global.html#cargarUsuario">cargarUsuario</a></li><li><a href="global.html#catalogos">catalogos</a></li><li><a href="global.html#cerrar">cerrar</a></li><li><a href="global.html#clave">clave</a></li><li><a href="global.html#claveNombre">claveNombre</a></li><li><a href="global.html#claveTemporal">claveTemporal</a></li><li><a href="global.html#clavesUnidades">clavesUnidades</a></li><li><a href="global.html#cmp">cmp</a></li><li><a href="global.html#coincideTexto">coincideTexto</a></li><li><a href="global.html#conservarAprobaciones">conservarAprobaciones</a></li><li><a href="global.html#correo">correo</a></li><li><a href="global.html#crear">crear</a></li><li><a href="global.html#datosApp">datosApp</a></li><li><a href="global.html#describir">describir</a></li><li><a href="global.html#dinero">dinero</a></li><li><a href="global.html#duplicado">duplicado</a></li><li><a href="global.html#editar">editar</a></li><li><a href="global.html#enCurso">enCurso</a></li><li><a href="global.html#errorHandler">errorHandler</a></li><li><a href="global.html#escribir">escribir</a></li><li><a href="global.html#escribirPorGrupo">escribirPorGrupo</a></li><li><a href="global.html#evento">evento</a></li><li><a href="global.html#fallo">fallo</a></li><li><a href="global.html#fecha">fecha</a></li><li><a href="global.html#fechaISO">fechaISO</a></li><li><a href="global.html#filtrarTrabajadores">filtrarTrabajadores</a></li><li><a href="global.html#filtroVisible">filtroVisible</a></li><li><a href="global.html#formulario">formulario</a></li><li><a href="global.html#guardarGrupos">guardarGrupos</a></li><li><a href="global.html#guardarPermisos">guardarPermisos</a></li><li><a href="global.html#hashear">hashear</a></li><li><a href="global.html#hoja">hoja</a></li><li><a href="global.html#hoyBogota">hoyBogota</a></li><li><a href="global.html#icon">icon</a></li><li><a href="global.html#id">id</a></li><li><a href="global.html#idUrl">idUrl</a></li><li><a href="global.html#idValido">idValido</a></li><li><a href="global.html#iniciales">iniciales</a></li><li><a href="global.html#iniciarSesion">iniciarSesion</a></li><li><a href="global.html#inicioSemestre">inicioSemestre</a></li><li><a href="global.html#intentos">intentos</a></li><li><a href="global.html#leer">leer</a></li><li><a href="global.html#leerDatos">leerDatos</a></li><li><a href="global.html#limpiar">limpiar</a></li><li><a href="global.html#limpiarNombre">limpiarNombre</a></li><li><a href="global.html#lista">lista</a></li><li><a href="global.html#listar">listar</a></li><li><a href="global.html#llamar">llamar</a></li><li><a href="global.html#main">main</a></li><li><a href="global.html#mismoOrigen">mismoOrigen</a></li><li><a href="global.html#mostrar">mostrar</a></li><li><a href="global.html#mostrarInicio">mostrarInicio</a></li><li><a href="global.html#n2">n2</a></li><li><a href="global.html#nombrePersona">nombrePersona</a></li><li><a href="global.html#nombreUnico">nombreUnico</a></li><li><a href="global.html#normalizar">normalizar</a></li><li><a href="global.html#notFound">notFound</a></li><li><a href="global.html#num">num</a></li><li><a href="global.html#objeto">objeto</a></li><li><a href="global.html#obtener">obtener</a></li><li><a href="global.html#pedir">pedir</a></li><li><a href="global.html#permisoDeSede">permisoDeSede</a></li><li><a href="global.html#pool">pool</a></li><li><a href="global.html#prueba">prueba</a></li><li><a href="global.html#query">query</a></li><li><a href="global.html#quiereJson">quiereJson</a></li><li><a href="global.html#recalcular">recalcular</a></li><li><a href="global.html#recibir">recibir</a></li><li><a href="global.html#refrescar">refrescar</a></li><li><a href="global.html#registrar">registrar</a></li><li><a href="global.html#requerirLogin">requerirLogin</a></li><li><a href="global.html#requerirPermiso">requerirPermiso</a></li><li><a href="global.html#rolDe">rolDe</a></li><li><a href="global.html#servicios">servicios</a></li><li><a href="global.html#sesion">sesion</a></li><li><a href="global.html#sinTilde">sinTilde</a></li><li><a href="global.html#sirve">sirve</a></li><li><a href="global.html#siteDe">siteDe</a></li><li><a href="global.html#siteOError">siteOError</a></li><li><a href="global.html#soloFecha">soloFecha</a></li><li><a href="global.html#subida">subida</a></li><li><a href="global.html#texto">texto</a></li><li><a href="global.html#textoError">textoError</a></li><li><a href="global.html#tiene">tiene</a></li><li><a href="global.html#tokenDeSede">tokenDeSede</a></li><li><a href="global.html#tokenEnCurso">tokenEnCurso</a></li><li><a href="global.html#totalesPorTipo">totalesPorTipo</a></li><li><a href="global.html#trabajadores">trabajadores</a></li><li><a href="global.html#transicion">transicion</a></li><li><a href="global.html#ubicacion">ubicacion</a></li><li><a href="global.html#unidades">unidades</a></li><li><a href="global.html#usuario">usuario</a></li><li><a href="global.html#validarClave">validarClave</a></li><li><a href="global.html#validarPersonas">validarPersonas</a></li><li><a href="global.html#venceEn">venceEn</a></li><li><a href="global.html#verificar">verificar</a></li><li><a href="global.html#versionVigente">versionVigente</a></li><li><a href="global.html#vigente">vigente</a></li><li><a href="global.html#vistaDatos">vistaDatos</a></li><li><a href="global.html#vistaLogin">vistaLogin</a></li><li><a href="global.html#volverA">volverA</a></li><li><a href="global.html#withTransaction">withTransaction</a></li></ul>
+  </nav>
+  <div class="principal">
+    <header class="topbar"><h1 class="page-title">Source: src/public/js/detalle.js</h1></header>
+    <main id="contenido-principal" class="contenido">
+      
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @fileoverview Modal de detalle de una novedad: resumen, detalle, aprobaciones, historial y acciones.
+ */
+(function () {
+  const dlg = document.getElementById('modal-detalle');
+  if (!dlg) return;
+  const H = window.Datos, { escapar: e, icon } = H;
+  /** cuerpo = contenido desplazable del modal; pie = botones de acción según permisos y estado. */
+  const cuerpo = document.getElementById('det-cuerpo'), pie = document.getElementById('det-acciones');
+  /** Novedad abierta en el modal (objeto de Datos.novedades). */
+  let actual = null;
+  /** Si viene de la vista «Por trabajador»: { grupo, cod } del trabajador cuyo resumen se muestra primero (null = detalle completo). */
+  let enfoque = null;
+
+  /**
+   * Tarjeta de una etapa de aprobación.
+   * @param {object} n Novedad.
+   * @param {'Costos'|'Nómina'} area
+   * @returns {string} HTML con estado Aprobada, Pendiente, Devuelta o En espera.
+   */
+  const paso = (n, area) => {
+    const est = H.aprobacion(n, area);
+    const info = { ok: ['ok', 'Aprobada', 'check'], wait: ['wait', 'Pendiente', 'clock'], back: ['back', 'Devuelta', 'undo'], lock: ['', 'En espera', 'lock'] }[est];
+    const hechas = area === 'Costos' ? n.avance.costos : n.avance.nomina;
+    const cuenta = n.avance.total &amp;&amp; hechas &amp;&amp; est !== 'ok' ? ` · ${hechas} de ${n.avance.total}` : '';
+    return `&lt;div class="paso-tarjeta ${info[0] ? 'paso-tarjeta--' + info[0] : ''}">&lt;span class="icono">${icon(info[2])}&lt;/span>&lt;div>&lt;strong>${area}&lt;/strong>&lt;small>${info[1]}${cuenta}&lt;/small>&lt;/div>&lt;/div>`;
+  };
+
+  /** Estado de aprobación de una unidad (trabajador o grupo sin trabajadores): [clase, texto]. */
+  const estadoUnidad = (x) => (x.an ? ['ok', 'Aprobada'] : x.ac ? ['info', 'Pend. Nómina'] : ['wait', 'Pend. Costos']);
+  const ETAPA = { costos: 'Costos', nomina: 'Nómina' };
+  /**
+   * Botones de aprobar y devolver para unos datos de alcance. `attrs` = atributos data-* que dicen qué se aprueba (alcance, grupo, trabajador).
+   * @param {'costos'|'nomina'} et Etapa en la que el usuario puede actuar.
+   * @param {string} attrs
+   * @param {string} que Texto para etiquetas, p. ej. «a Ana» o «el grupo 2».
+   * @param {boolean} [texto] true = botones con texto (para grupos); false = solo icono (para filas).
+   */
+  const botonesAprobar = (et, attrs, que, texto) => { const q = e(que), c = `data-ap data-et="${et}" data-que="${q}" ${attrs}`; return `&lt;button type="button" class="ap-b ap-b--ok${texto ? ' ap-b--txt' : ''}" ${c} data-op="aprobar" title="Aprobar ${q} (${ETAPA[et]})" aria-label="Aprobar ${q} (${ETAPA[et]})">${icon('check')}${texto ? `&lt;span>Aprobar ${q} · ${ETAPA[et]}&lt;/span>` : ''}&lt;/button>&lt;button type="button" class="ap-b ap-b--dev${texto ? ' ap-b--txt' : ''}" ${c} data-op="devolver" title="Devolver ${q} (${ETAPA[et]})" aria-label="Devolver ${q} (${ETAPA[et]})">${icon('undo')}${texto ? '&lt;span>Devolver&lt;/span>' : ''}&lt;/button>`; };
+  /** Celda de aprobación de un trabajador: su estado y, si el usuario puede actuar en su etapa, los botones aprobar y devolver. */
+  function celdaAprob(n, g, d) {
+    const [cl, txt] = estadoUnidad(d), et = H.etapaUnidad(n, d);
+    return `&lt;td class="col-ap" data-lbl="Aprobación">&lt;div class="ap-celda">&lt;span class="pill-ap pill-ap--${cl}">${txt}&lt;/span>${et ? `&lt;span class="ap-bs">${botonesAprobar(et, `data-alc="filas" data-g="${g.numero}" data-t="${d.t}" data-id="${d.id}"`, `a ${d.trabajador}`, false)}&lt;/span>` : ''}&lt;/div>&lt;/td>`;
+  }
+  /** Avance del grupo («Costos 2/3 · Nómina 0/3») con barra, y botones para aprobar o devolver todo lo pendiente del grupo. */
+  function avanceGrupo(n, g) {
+    const u = H.unidadesDe(n).filter((x) => x.g === g), total = u.length;
+    if (!total) return '';
+    const ac = u.filter((x) => x.x.ac).length, an = u.filter((x) => x.x.an).length;
+    const botones = H.etapasDe(n, u).map((et) => botonesAprobar(et, `data-alc="grupo" data-g="${g.numero}"`, `grupo ${g.numero}`, true)).join('');
+    return `&lt;div class="grupo-avance">&lt;div class="avance-barras">&lt;span class="avance-fila">Costos &lt;b>${ac}/${total}&lt;/b>&lt;i class="barra">&lt;i style="width:${Math.round(ac * 100 / total)}%">&lt;/i>&lt;/i>&lt;/span>
+      &lt;span class="avance-fila">Nómina &lt;b>${an}/${total}&lt;/b>&lt;i class="barra barra--nom">&lt;i style="width:${Math.round(an * 100 / total)}%">&lt;/i>&lt;/i>&lt;/span>&lt;/div>${botones ? `&lt;div class="avance-acc">${botones}&lt;/div>` : ''}&lt;/div>`;
+  }
+
+  /** Tarjeta de etapa para el movimiento (o movimientos) del resumen individual: aprobado o pendiente según su propia aprobación. */
+  const pasoFila = (filas, area) => {
+    const ok = filas.every((d) => (area === 'Costos' ? d.ac : d.an)), espera = area === 'Nómina' &amp;&amp; !ok &amp;&amp; !filas.some((d) => d.ac);
+    const info = ok ? ['ok', 'Aprobada', 'check'] : espera ? ['', 'En espera', 'lock'] : ['wait', 'Pendiente', 'clock'];
+    return `&lt;div class="paso-tarjeta ${info[0] ? 'paso-tarjeta--' + info[0] : ''}">&lt;span class="icono">${icon(info[2])}&lt;/span>&lt;div>&lt;strong>${area}&lt;/strong>&lt;small>${info[1]}&lt;/small>&lt;/div>&lt;/div>`;
+  };
+  /** 'código · nombre' del servicio; solo el código si el catálogo no lo conoce. */
+  const nombreServ = (id) => { const nm = H.nombreServicio(id); return nm ? `${id} · ${nm}` : id; };
+  /**
+   * Tabla de personal de un grupo. Cambio de personal: movimiento (Sale/Entra), servicio y trabajador.
+   * Demás tipos: servicio, trabajador, unidad, cantidad, valor y comentario, con fila de total.
+   * @param {object} g Grupo (tipo, detalles).
+   * @returns {string} HTML.
+   */
+  function tablaGrupo(g, n) {
+    if (g.tipo === 'cambio') {
+      return `&lt;div class="tabla-wrap tabla-wrap--mini">&lt;table class="tabla">&lt;thead>&lt;tr>&lt;th>Movimiento&lt;/th>&lt;th>Servicio&lt;/th>&lt;th>Trabajador&lt;/th>&lt;th>Comentario&lt;/th>&lt;th>Aprobación&lt;/th>&lt;/tr>&lt;/thead>&lt;tbody>${
+        g.detalles.map((d) => `&lt;tr>&lt;td data-lbl="Movimiento">&lt;span class="pill-mov pill-mov--${d.sentido}">${d.sentido === 'sale' ? 'Sale' : 'Entra'}&lt;/span>&lt;/td>&lt;td data-lbl="Servicio">${e(d.servicio)}&lt;/td>&lt;td data-lbl="Trabajador">${e(d.trabajador)} &lt;small>${e(d.cod)}&lt;/small>&lt;/td>&lt;td data-lbl="Comentario">${e(d.comentario) || '—'}&lt;/td>${celdaAprob(n, g, d)}&lt;/tr>`).join('')}&lt;/tbody>&lt;/table>&lt;/div>`;
+    }
+    const total = g.detalles.reduce((s, d) => s + (Number(d.valor) || 0), 0);
+    const sinCant = false, porServ = g.tipo === 'servicios_pagar';
+    return `&lt;div class="tabla-wrap tabla-wrap--mini">&lt;table class="tabla">&lt;thead>&lt;tr>&lt;th>Servicio&lt;/th>&lt;th>Trabajador&lt;/th>${sinCant ? '' : '&lt;th>Unidad de pago&lt;/th>&lt;th>Cantidad&lt;/th>'}&lt;th>${H.ETQ[g.tipo].valor}&lt;/th>&lt;th>Comentario&lt;/th>&lt;th>Aprobación&lt;/th>&lt;/tr>&lt;/thead>&lt;tbody>${
+      g.detalles.map((d) => `&lt;tr>&lt;td data-lbl="Servicio">${porServ ? e(nombreServ(d.servicio)) : e(d.servicio)}&lt;/td>&lt;td data-lbl="Trabajador">${e(d.trabajador)} &lt;small>${e(d.cod)}&lt;/small>&lt;/td>${sinCant ? '' : `&lt;td data-lbl="Unidad">${d.unidad === 'No aplica' ? '—' : e(d.unidad)}&lt;/td>&lt;td data-lbl="Cantidad">${H.fmtCant(d.cantidad)}&lt;/td>`}&lt;td data-lbl="${H.ETQ[g.tipo].valor}">${H.fmtCOP(d.valor)}&lt;/td>&lt;td data-lbl="Comentario">${e(d.comentario) || '—'}&lt;/td>${celdaAprob(n, g, d)}&lt;/tr>`).join('')}
+      &lt;tr class="fila-total">&lt;td colspan="${sinCant ? 2 : 4}" class="col-acc">&lt;b>Total&lt;/b>&lt;/td>&lt;td>&lt;b>${H.fmtCOP(total)}&lt;/b>&lt;/td>&lt;td>&lt;/td>&lt;td>&lt;/td>&lt;/tr>&lt;/tbody>&lt;/table>&lt;/div>`;
+  }
+  /** Enlaces a los adjuntos del grupo (vacío si no tiene); abren en otra pestaña. */
+  const adjuntosGrupo = (g) => (g.archivos &amp;&amp; g.archivos.length
+    ? `&lt;span class="grupo-adj-det">${g.archivos.map((a) => `&lt;a class="enlace-adj" href="/adjuntos/${a.id}" target="_blank" rel="noopener">${icon('paperclip')} ${e(a.nombre)}&lt;/a>`).join('')}&lt;/span>` : '');
+  /**
+   * Cada grupo se muestra con su tipo, sus servicios y su personal.
+   * Una sección por grupo con su título (número y tipo), sus servicios, su tabla de personal y sus adjuntos.
+   */
+  const gruposHTML = (n) => n.grupos.map((g) => `&lt;section class="grupo-det">&lt;div class="grupo-cab">&lt;div class="grupo-cab-txt">&lt;h3 class="seccion-titulo">${icon('users')} Grupo ${g.numero} · ${H.TIPOS[g.tipo]}&lt;/h3>
+      &lt;p class="grupo-serv">${g.servicios.map((id) => e(nombreServ(id))).join(' · ')}&lt;/p>&lt;/div>${adjuntosGrupo(g)}&lt;/div>${avanceGrupo(n, g)}${g.detalles.length ? tablaGrupo(g, n) : `&lt;p class="grupo-sin">Este grupo no tiene trabajadores: se aprueba completo${g.archivos.length ? ' con sus adjuntos' : ''}.&lt;/p>`}${g.observacion ? `&lt;p class="grupo-obs-det">&lt;b>Observación:&lt;/b> ${e(g.observacion)}&lt;/p>` : ''}&lt;/section>`).join('');
+
+  /**
+   * Historial de la novedad como línea de tiempo (más reciente primero); el punto se colorea según la acción.
+   * @param {object} n
+   * @returns {string} HTML.
+   */
+  function lineaTiempo(n) {
+    const clase = (a) => (a.startsWith('Aprobada') ? 'ok' : a.startsWith('Devuelta') ? 'back' : a === 'Anulada' ? 'muted' : '');
+    return `&lt;ol class="linea">${[...n.historial].reverse().map((h) => `&lt;li>&lt;span class="punto ${clase(h.accion) ? 'punto--' + clase(h.accion) : ''}">&lt;/span>&lt;div>&lt;strong>${e(h.accion)}&lt;/strong>&lt;small>${e(h.usuario)} · ${H.fmtFechaHora(h.fecha)}&lt;/small>${h.obs ? `&lt;p>${e(h.obs)}&lt;/p>` : ''}&lt;/div>&lt;/li>`).join('')}&lt;/ol>`;
+  }
+
+
+  /**
+   * Resumen de un solo trabajador dentro de una novedad (vista «Por trabajador»): sus movimientos en ese grupo, comentario,
+   * observación y adjuntos del grupo, y el contexto básico de la novedad. Incluye el botón para ver la novedad completa.
+   * @param {object} n Novedad.
+   * @param {{grupo:number,cod:string}} f Trabajador a mostrar.
+   * @returns {string} HTML ('' si no se encuentra).
+   */
+  function resumenTrabajador(n, f) {
+    const g = n.grupos.find((x) => x.numero === f.grupo);
+    // Solo el movimiento que se quiere inspeccionar: el del trabajador en ese servicio (si el trabajador tiene varios en el grupo).
+    const filas = g ? g.detalles.filter((d) => d.cod === f.cod &amp;&amp; (!f.servicio || (d.servicio || '') === f.servicio)) : [];
+    if (!filas.length) return '';
+    const saldo = g.tipo !== 'cambio';
+    const total = saldo ? filas.reduce((a, d) => a + (Number(d.valor) || 0), 0) : 0;
+    const linea = (d) => `&lt;li class="trab-res-fila">&lt;span class="trab-res-serv">${e(nombreServ(d.servicio || g.servicios[0]))}&lt;/span>
+      ${g.tipo === 'cambio' ? `&lt;span class="pill-mov pill-mov--${d.sentido}">${d.sentido === 'sale' ? 'Sale' : 'Entra'}&lt;/span>` : `&lt;span>${d.unidad === 'No aplica' ? 'Solo valor' : `${e(d.unidad)} · ${H.fmtCant(d.cantidad)}`}&lt;/span>&lt;strong>${H.fmtCOP(d.valor)}&lt;/strong>`}
+      ${d.comentario ? `&lt;em class="trab-res-com">${e(d.comentario)}&lt;/em>` : ''}&lt;span class="ap-celda">&lt;span class="pill-ap pill-ap--${estadoUnidad(d)[0]}">${estadoUnidad(d)[1]}&lt;/span>&lt;/span>&lt;/li>`;
+    const adj = (g.archivos || []).length ? g.archivos.map((a) => `&lt;a class="enlace-adj" href="/adjuntos/${a.id}" target="_blank" rel="noopener">${icon('paperclip')} ${e(a.nombre)}&lt;/a>`).join('') : 'Sin adjuntos';
+    return `&lt;section class="trab-res">&lt;div class="trab-res-cab">&lt;span class="avatar">${e(filas[0].trabajador.split(' ').filter(Boolean).slice(0, 2).map((x) => x[0]).join('').toUpperCase())}&lt;/span>
+        &lt;div>&lt;h3>${e(filas[0].trabajador)}&lt;/h3>&lt;small>Código ${e(f.cod)} · Grupo ${g.numero} · ${H.TIPOS[g.tipo]}&lt;/small>&lt;/div>
+        &lt;button type="button" class="btn btn-light" data-det-completa>${icon('file')} Ver novedad completa&lt;/button>&lt;/div>
+      &lt;ul class="trab-res-lista">${filas.map(linea).join('')}&lt;/ul>
+      ${saldo &amp;&amp; filas.length > 1 ? `&lt;p class="trab-res-total">Total del trabajador: &lt;strong>${H.fmtCOP(total)}&lt;/strong>&lt;/p>` : ''}
+      ${g.observacion ? `&lt;p class="grupo-obs-det">&lt;b>Observación del grupo:&lt;/b> ${e(g.observacion)}&lt;/p>` : ''}
+      &lt;dl class="det-resumen">
+        &lt;div class="dato">&lt;dt>Fecha&lt;/dt>&lt;dd>${H.fmtFecha(n.fechaNovedad)}&lt;/dd>&lt;/div>
+        &lt;div class="dato">&lt;dt>Coordinador&lt;/dt>&lt;dd>${e(n.coordinador)}&lt;/dd>&lt;/div>
+        &lt;div class="dato">&lt;dt>Zona&lt;/dt>&lt;dd>${e(n.zona)} · ${e(n.subzona)}&lt;/dd>&lt;/div>
+        &lt;div class="dato">&lt;dt>Adjuntos del grupo&lt;/dt>&lt;dd>${adj}&lt;/dd>&lt;/div>
+      &lt;/dl>
+      &lt;section>&lt;h3 class="seccion-titulo">${icon('shield')} Aprobaciones de este movimiento&lt;/h3>&lt;div class="pasos">${pasoFila(filas, 'Costos')}&lt;span class="paso-flecha">${icon('chevron')}&lt;/span>${pasoFila(filas, 'Nómina')}&lt;/div>&lt;/section>&lt;/section>`;
+  }
+
+  /**
+   * Rellena el modal con la novedad: nota de devolución, resumen, aprobaciones, grupos e historial, y arma los botones
+   * de acción que el usuario puede ejecutar (Datos.puede) en este estado.
+   * @param {object} n Novedad a mostrar.
+   */
+  function pintar(n) {
+    document.getElementById('det-tipo').textContent = n.tipos.map((t) => H.TIPOS[t]).join(' + ');
+    document.getElementById('det-titulo').innerHTML = `Novedad #${n.id} ${H.pill(n.estado)}`;
+    const devuelta = n.estado === 'devuelta' ? [...n.historial].reverse().find((h) => h.accion.startsWith('Devuelta')) : null;
+    const res = enfoque ? resumenTrabajador(n, enfoque) : '';
+    if (enfoque &amp;&amp; !res) enfoque = null;
+    cuerpo.innerHTML = res ? `${devuelta ? `&lt;div class="nota-caja nota-caja--back">&lt;strong>${e(devuelta.accion)}:&lt;/strong> ${e(devuelta.obs || 'Sin observación.')}&lt;/div>` : ''}${res}` : `
+      ${devuelta ? `&lt;div class="nota-caja nota-caja--back">&lt;strong>${e(devuelta.accion)}:&lt;/strong> ${e(devuelta.obs || 'Sin observación.')}&lt;/div>` : ''}
+      &lt;dl class="det-resumen">
+        &lt;div class="dato">&lt;dt>Fecha de la novedad&lt;/dt>&lt;dd>${H.fmtFecha(n.fechaNovedad)}&lt;/dd>&lt;/div>
+        &lt;div class="dato">&lt;dt>Semana&lt;/dt>&lt;dd>${(() => { const s = H.semanaISO(H.aFecha(n.fechaNovedad)); return `${s.anio}-S${s.semana}`; })()}&lt;/dd>&lt;/div>
+        &lt;div class="dato">&lt;dt>Coordinador&lt;/dt>&lt;dd>${e(n.coordinador)}&lt;/dd>&lt;/div>
+        &lt;div class="dato">&lt;dt>Zona&lt;/dt>&lt;dd>${e(n.zona)} · ${e(n.subzona)}&lt;/dd>&lt;/div>
+        &lt;div class="dato">&lt;dt>Registrada&lt;/dt>&lt;dd>${H.fmtFechaHora(n.fechaRegistro)}&lt;/dd>&lt;/div>
+        &lt;div class="dato dato--ancho">&lt;dt>Adjuntos&lt;/dt>&lt;dd>${n.archivos.length ? `&lt;span class="grupo-adj-det grupo-adj-det--resumen">${n.archivos.map((a) => `&lt;a class="enlace-adj" href="/adjuntos/${a.id}" target="_blank" rel="noopener">${icon('paperclip')} ${e(a.nombre)}&lt;/a>`).join('')}&lt;/span>` : 'Sin adjuntos'}&lt;/dd>&lt;/div>
+      &lt;/dl>
+      &lt;section>&lt;h3 class="seccion-titulo">${icon('shield')} Aprobaciones&lt;/h3>&lt;div class="pasos">${paso(n, 'Costos')}&lt;span class="paso-flecha">${icon('chevron')}&lt;/span>${paso(n, 'Nómina')}&lt;/div>&lt;/section>
+      ${gruposHTML(n)}
+      &lt;section>&lt;h3 class="seccion-titulo">${icon('history')} Historial&lt;/h3>${lineaTiempo(n)}&lt;/section>`;
+
+    const b = [];
+    // En el resumen de un movimiento, Aprobar/Devolver actúan solo sobre ese movimiento.
+    const gf = enfoque ? n.grupos.find((x) => x.numero === enfoque.grupo) : null;
+    const rf = gf ? gf.detalles.filter((d) => d.cod === enfoque.cod &amp;&amp; (!enfoque.servicio || (d.servicio || '') === enfoque.servicio)) : [];
+    const etF = rf.length ? H.etapaUnidad(n, rf[0]) : null;
+    if (H.puede(n, 'aprobarCostos') &amp;&amp; (!enfoque || etF === 'costos')) b.push(`&lt;button class="btn btn-ok" data-accion="aprobarCostos">${icon('check', 'btn-icon')} Aprobar (Costos)&lt;/button>`);
+    if (H.puede(n, 'aprobarNomina') &amp;&amp; (!enfoque || etF === 'nomina')) b.push(`&lt;button class="btn btn-ok" data-accion="aprobarNomina">${icon('check', 'btn-icon')} Aprobar (Nómina)&lt;/button>`);
+    if (H.puede(n, 'devolver') &amp;&amp; (!enfoque || etF)) b.unshift(`&lt;button class="btn btn-light" data-accion="devolver">${icon('undo', 'btn-icon')} Devolver&lt;/button>`);
+    if (H.puede(n, 'reenviar')) b.push(`&lt;button class="btn btn-primary" data-accion="reenviar">${icon('upload', 'btn-icon')} Corregir y reenviar&lt;/button>`);
+    if (H.puede(n, 'editar')) b.unshift(`&lt;button class="btn btn-light" data-accion="editar">${icon('edit', 'btn-icon')} Editar&lt;/button>`);
+    if (H.puede(n, 'reabrir')) b.push(`&lt;button class="btn btn-light" data-accion="reabrir">${icon('undo', 'btn-icon')} Reabrir&lt;/button>`);
+    if (H.puede(n, 'anular')) b.unshift(`&lt;button class="btn btn-light btn-acc--peligro" data-accion="anular">${icon('ban', 'btn-icon')} Anular&lt;/button>`);
+    pie.innerHTML = b.join('');
+  }
+
+  /**
+   * Abre el modal de detalle de una novedad cargada en Datos.novedades (no hace nada si el id no existe).
+   * @param {number} id
+   */
+  function abrir(id, foco) {
+    actual = H.novedades.find((n) => n.id === id);
+    if (!actual) return;
+    enfoque = foco || null;
+    pintar(actual);
+    UI.abrirModal(dlg);
+  }
+
+  // ── Confirmaciones (con observación obligatoria donde aplica) ──
+  // ── Confirmaciones (con observación obligatoria donde aplica): elementos del modal de confirmación ──
+  const conf = document.getElementById('modal-confirmar');
+  const confForm = document.getElementById('conf-form'), confObs = document.getElementById('conf-obs'), confWrap = document.getElementById('conf-obs-wrap');
+  /** Acción esperando confirmación (clave de CONF). */
+  let pendiente = null;
+  /** Qué aprobar o devolver cuando la confirmación es por trabajador o por grupo: { accion, etapa, alcance, grupo, filas }. */
+  let selAp = null;
+  /** Textos y estilo del modal de confirmación por acción; `obs` = etiqueta del campo de observación (si existe, es obligatorio) y `msg` = aviso al terminar. */
+  const CONF = {
+    aprobarCostos: { t: 'Aprobar por Costos', x: 'Se aprobará todo lo que falta por Costos; lo ya aprobado se conserva.', ic: 'check', cl: 'ok', ok: 'Aprobar', btn: 'btn-ok', msg: 'Aprobada por Costos' },
+    aprobarNomina: { t: 'Aprobar por Nómina', x: 'Se aprobará todo lo que Costos ya aprobó y falta por Nómina.', ic: 'check', cl: 'ok', ok: 'Aprobar', btn: 'btn-ok', msg: 'Novedad aprobada' },
+    devolver: { t: 'Devolver novedad', x: 'Se devuelve lo pendiente de tu etapa para corregirlo y reenviarlo; lo ya aprobado se conserva.', ic: 'undo', cl: 'wait', ok: 'Devolver', btn: 'btn-primary', obs: 'Motivo de la devolución', msg: 'Novedad devuelta' },
+    reenviar: { t: 'Reenviar a Costos', x: 'Se borran las aprobaciones previas y reinicia el trámite.', ic: 'upload', cl: 'ok', ok: 'Reenviar', btn: 'btn-primary', msg: 'Reenviada a Costos' },
+    anular: { t: 'Anular novedad', x: 'Dejará de contar en los indicadores. El historial se conserva.', ic: 'ban', cl: 'back', ok: 'Anular', btn: 'btn-danger', obs: 'Motivo de la anulación', msg: 'Novedad anulada' },
+    reabrir: { t: 'Reabrir novedad', x: 'Volverá a Pendiente Costos.', ic: 'undo', cl: 'wait', ok: 'Reabrir', btn: 'btn-primary', obs: 'Motivo de la reapertura', msg: 'Novedad reabierta' },
+  };
+  /**
+   * Prepara y abre el modal de confirmación de una acción.
+   * @param {'aprobarCostos'|'aprobarNomina'|'devolver'|'reenviar'|'anular'|'reabrir'} accion
+   */
+  function pedir(accion) {
+    const c = CONF[accion];
+    pendiente = accion;
+    document.getElementById('conf-titulo').textContent = c.t;
+    document.getElementById('conf-texto').textContent = c.x;
+    document.getElementById('conf-icono').className = `conf-icono conf-icono--${c.cl}`;
+    document.getElementById('conf-icono').innerHTML = icon(c.ic);
+    confWrap.hidden = !c.obs; confWrap.classList.remove('has-error'); confObs.value = '';
+    if (c.obs) document.getElementById('conf-obs-label').textContent = c.obs;
+    const ok = document.getElementById('conf-ok'); ok.textContent = c.ok; ok.className = `btn ${c.btn}`;
+    UI.abrirModal(conf);
+    if (c.obs) setTimeout(() => confObs.focus(), 60);
+  }
+  /** Confirmar: exige la observación si aplica, ejecuta la acción en el servidor (Datos.acciones) y repinta con la novedad actualizada; al anular cierra el detalle. */
+  confForm.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const c = CONF[pendiente], ok = document.getElementById('conf-ok');
+    if (c.obs &amp;&amp; !confObs.value.trim()) return confWrap.classList.add('has-error');
+    ok.disabled = true;
+    try {
+      const nueva = pendiente === 'sel' ? await H.acciones.aprobar(actual, { ...selAp, observacion: confObs.value.trim() }) : await H.acciones[pendiente](actual, confObs.value.trim());
+      UI.cerrarModal(conf);
+      UI.aviso(c.msg, 'ok');
+      if (pendiente === 'anular') UI.cerrarModal(dlg); else { actual = nueva; pintar(actual); }
+    } catch (err) {
+      UI.aviso(err.message, 'error', 4500);
+    } finally { ok.disabled = false; }
+  });
+
+  /** Clic en un botón de acción del pie: «editar» navega al formulario; las demás piden confirmación. */
+  pie.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-accion]');
+    if (!b) return;
+    const a = b.dataset.accion;
+    if (a === 'editar') { location.href = `/novedades/${actual.id}/editar`; return; }
+    if (enfoque &amp;&amp; ['aprobarCostos', 'aprobarNomina', 'devolver'].includes(a)) {
+      const g = actual.grupos.find((x) => x.numero === enfoque.grupo);
+      const fs = g ? g.detalles.filter((d) => d.cod === enfoque.cod &amp;&amp; (!enfoque.servicio || (d.servicio || '') === enfoque.servicio)) : [];
+      const et = fs.length ? H.etapaUnidad(actual, fs[0]) : null;
+      if (et) { pedirSel(a === 'devolver' ? 'devolver' : 'aprobar', et, 'filas', `a ${fs[0].trabajador}`, g.numero, fs.map((d) => ({ t: d.t, id: d.id }))); return; }
+    }
+    pedir(a);
+  });
+
+  /** API pública: Detalle.abrir(id) y Detalle.pedir(accion, novedad) (usado desde el menú de la tabla). */
+  /** Aprobar o devolver un trabajador o un grupo: arma la confirmación según el botón pulsado. */
+  function pedirSel(op, et, alc, que, grupo, filas) {
+    selAp = { accion: op, etapa: et, alcance: alc, grupo };
+    if (alc === 'filas') selAp.filas = filas;
+    CONF.sel = op === 'aprobar'
+      ? { t: `Aprobar ${que} (${ETAPA[et]})`, x: alc === 'grupo' ? 'Se aprobará todo lo pendiente de este grupo en esta etapa.' : 'Se aprobará solo lo seleccionado. Cuando todo esté aprobado, la novedad pasa a la siguiente etapa.', ic: 'check', cl: 'ok', ok: 'Aprobar', btn: 'btn-ok', msg: 'Aprobado' }
+      : { t: `Devolver ${que}`, x: 'La novedad queda devuelta para corregir esto. Lo ya aprobado de los demás se conserva.', ic: 'undo', cl: 'wait', ok: 'Devolver', btn: 'btn-primary', obs: 'Motivo de la devolución', msg: 'Devuelto' };
+    pedir('sel');
+  }
+  cuerpo.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-ap]');
+    if (!b || !actual) return;
+    pedirSel(b.dataset.op, b.dataset.et, b.dataset.alc, b.dataset.que, Number(b.dataset.g), b.dataset.filas ? JSON.parse(b.dataset.filas) : [{ t: b.dataset.t, id: Number(b.dataset.id) }]);
+  });
+  cuerpo.addEventListener('click', (ev) => { if (ev.target.closest('[data-det-completa]') &amp;&amp; actual) { enfoque = null; pintar(actual); cuerpo.scrollTop = 0; } });
+  window.Detalle = { abrir, pedir: (accion, n) => { actual = n; pedir(accion); }, pedirSel: (n, ...a) => { actual = n; pedirSel(...a); } };
+})();
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+    </main>
+    <footer>
+      Generado con <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+    </footer>
+  </div>
+</div>
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+<script src="scripts/indice.js"> </script>
+</body>
+</html>

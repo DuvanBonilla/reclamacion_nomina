@@ -1,0 +1,41 @@
+{
+  "name": "nomina-reclamo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Registro, consulta y aprobación de novedades de trabajadores",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prestart": "node scripts/migrate.js",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node scripts/migrate.js",
+    "test": "node --env-file-if-exists=.env --test",
+    "css:build": "tailwindcss -i src/public/css/input.css -o src/public/css/app.css --minify",
+    "css:watch": "tailwindcss -i src/public/css/input.css -o src/public/css/app.css --watch",
+    "crear-admin": "node scripts/crear-admin.js",
+    "docs": "jsdoc -c jsdoc.json"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^18.0.9",
+    "ejs": "^7.0.2",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.3.0",
+    "multer": "^2.0.2",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3",
+    "jsdoc": "^4.0.4"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  }
+}

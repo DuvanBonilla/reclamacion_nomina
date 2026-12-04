@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Source: src/modules/novedades/novedades.repo.js · Documentación del código</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+<div class="shell">
+  <nav class="sidebar">
+    <a class="marca" href="index.html"><img src="img/logo-cargoban-icono-blanco.png" alt=""><span><strong>Novedades</strong><small>Documentación del código</small></span></a>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="ErrorApp.html">ErrorApp</a></li></ul><h3>Global</h3><ul><li><a href="global.html#ACCIONES">ACCIONES</a></li><li><a href="global.html#CODIGOS">CODIGOS</a></li><li><a href="global.html#COP">COP</a></li><li><a href="global.html#DOCS">DOCS</a></li><li><a href="global.html#ESTADOS">ESTADOS</a></li><li><a href="global.html#EVENTOS">EVENTOS</a></li><li><a href="global.html#FECHA_MINIMA">FECHA_MINIMA</a></li><li><a href="global.html#FH">FH</a></li><li><a href="global.html#FIJOS">FIJOS</a></li><li><a href="global.html#FIRMAS">FIRMAS</a></li><li><a href="global.html#FMT">FMT</a></li><li><a href="global.html#HASH_FALSO">HASH_FALSO</a></li><li><a href="global.html#ICONOS">ICONOS</a></li><li><a href="global.html#MARGEN_TOKEN_MIN">MARGEN_TOKEN_MIN</a></li><li><a href="global.html#MAX_ARCHIVOS">MAX_ARCHIVOS</a></li><li><a href="global.html#MAX_BYTES">MAX_BYTES</a></li><li><a href="global.html#MAX_IDS">MAX_IDS</a></li><li><a href="global.html#MAX_VALOR">MAX_VALOR</a></li><li><a href="global.html#PERMISOS">PERMISOS</a></li><li><a href="global.html#PERMISOS_VISIBLES">PERMISOS_VISIBLES</a></li><li><a href="global.html#REGISTRO">REGISTRO</a></li><li><a href="global.html#REINTENTO_MIN">REINTENTO_MIN</a></li><li><a href="global.html#ROLES">ROLES</a></li><li><a href="global.html#SECCIONES">SECCIONES</a></li><li><a href="global.html#SEDE_PERMISOS">SEDE_PERMISOS</a></li><li><a href="global.html#SELECT">SELECT</a></li><li><a href="global.html#SOLO_ADJ">SOLO_ADJ</a></li><li><a href="global.html#SPRITE">SPRITE</a></li><li><a href="global.html#TIPOS">TIPOS</a></li><li><a href="global.html#TIPOS_SIN_OFRECER">TIPOS_SIN_OFRECER</a></li><li><a href="global.html#TRANSICIONES">TRANSICIONES</a></li><li><a href="global.html#UNIDADES">UNIDADES</a></li><li><a href="global.html#aNumero">aNumero</a></li><li><a href="global.html#absoluta">absoluta</a></li><li><a href="global.html#ahoraBogota">ahoraBogota</a></li><li><a href="global.html#aplanarServicios">aplanarServicios</a></li><li><a href="global.html#aprobacion">aprobacion</a></li><li><a href="global.html#aprobacionesPorClave">aprobacionesPorClave</a></li><li><a href="global.html#archivosPorGrupo">archivosPorGrupo</a></li><li><a href="global.html#asyncH">asyncH</a></li><li><a href="global.html#bad">bad</a></li><li><a href="global.html#bloqueado">bloqueado</a></li><li><a href="global.html#borrar">borrar</a></li><li><a href="global.html#cache">cache</a></li><li><a href="global.html#cantidad">cantidad</a></li><li><a href="global.html#cargar">cargar</a></li><li><a href="global.html#cargarUsuario">cargarUsuario</a></li><li><a href="global.html#catalogos">catalogos</a></li><li><a href="global.html#cerrar">cerrar</a></li><li><a href="global.html#clave">clave</a></li><li><a href="global.html#claveNombre">claveNombre</a></li><li><a href="global.html#claveTemporal">claveTemporal</a></li><li><a href="global.html#clavesUnidades">clavesUnidades</a></li><li><a href="global.html#cmp">cmp</a></li><li><a href="global.html#coincideTexto">coincideTexto</a></li><li><a href="global.html#conservarAprobaciones">conservarAprobaciones</a></li><li><a href="global.html#correo">correo</a></li><li><a href="global.html#crear">crear</a></li><li><a href="global.html#datosApp">datosApp</a></li><li><a href="global.html#describir">describir</a></li><li><a href="global.html#dinero">dinero</a></li><li><a href="global.html#duplicado">duplicado</a></li><li><a href="global.html#editar">editar</a></li><li><a href="global.html#enCurso">enCurso</a></li><li><a href="global.html#errorHandler">errorHandler</a></li><li><a href="global.html#escribir">escribir</a></li><li><a href="global.html#escribirPorGrupo">escribirPorGrupo</a></li><li><a href="global.html#evento">evento</a></li><li><a href="global.html#fallo">fallo</a></li><li><a href="global.html#fecha">fecha</a></li><li><a href="global.html#fechaISO">fechaISO</a></li><li><a href="global.html#filtrarTrabajadores">filtrarTrabajadores</a></li><li><a href="global.html#filtroVisible">filtroVisible</a></li><li><a href="global.html#formulario">formulario</a></li><li><a href="global.html#guardarGrupos">guardarGrupos</a></li><li><a href="global.html#guardarPermisos">guardarPermisos</a></li><li><a href="global.html#hashear">hashear</a></li><li><a href="global.html#hoja">hoja</a></li><li><a href="global.html#hoyBogota">hoyBogota</a></li><li><a href="global.html#icon">icon</a></li><li><a href="global.html#id">id</a></li><li><a href="global.html#idUrl">idUrl</a></li><li><a href="global.html#idValido">idValido</a></li><li><a href="global.html#iniciales">iniciales</a></li><li><a href="global.html#iniciarSesion">iniciarSesion</a></li><li><a href="global.html#inicioSemestre">inicioSemestre</a></li><li><a href="global.html#intentos">intentos</a></li><li><a href="global.html#leer">leer</a></li><li><a href="global.html#leerDatos">leerDatos</a></li><li><a href="global.html#limpiar">limpiar</a></li><li><a href="global.html#limpiarNombre">limpiarNombre</a></li><li><a href="global.html#lista">lista</a></li><li><a href="global.html#listar">listar</a></li><li><a href="global.html#llamar">llamar</a></li><li><a href="global.html#main">main</a></li><li><a href="global.html#mismoOrigen">mismoOrigen</a></li><li><a href="global.html#mostrar">mostrar</a></li><li><a href="global.html#mostrarInicio">mostrarInicio</a></li><li><a href="global.html#n2">n2</a></li><li><a href="global.html#nombrePersona">nombrePersona</a></li><li><a href="global.html#nombreUnico">nombreUnico</a></li><li><a href="global.html#normalizar">normalizar</a></li><li><a href="global.html#notFound">notFound</a></li><li><a href="global.html#num">num</a></li><li><a href="global.html#objeto">objeto</a></li><li><a href="global.html#obtener">obtener</a></li><li><a href="global.html#pedir">pedir</a></li><li><a href="global.html#permisoDeSede">permisoDeSede</a></li><li><a href="global.html#pool">pool</a></li><li><a href="global.html#prueba">prueba</a></li><li><a href="global.html#query">query</a></li><li><a href="global.html#quiereJson">quiereJson</a></li><li><a href="global.html#recalcular">recalcular</a></li><li><a href="global.html#recibir">recibir</a></li><li><a href="global.html#refrescar">refrescar</a></li><li><a href="global.html#registrar">registrar</a></li><li><a href="global.html#requerirLogin">requerirLogin</a></li><li><a href="global.html#requerirPermiso">requerirPermiso</a></li><li><a href="global.html#rolDe">rolDe</a></li><li><a href="global.html#servicios">servicios</a></li><li><a href="global.html#sesion">sesion</a></li><li><a href="global.html#sinTilde">sinTilde</a></li><li><a href="global.html#sirve">sirve</a></li><li><a href="global.html#siteDe">siteDe</a></li><li><a href="global.html#siteOError">siteOError</a></li><li><a href="global.html#soloFecha">soloFecha</a></li><li><a href="global.html#subida">subida</a></li><li><a href="global.html#texto">texto</a></li><li><a href="global.html#textoError">textoError</a></li><li><a href="global.html#tiene">tiene</a></li><li><a href="global.html#tokenDeSede">tokenDeSede</a></li><li><a href="global.html#tokenEnCurso">tokenEnCurso</a></li><li><a href="global.html#totalesPorTipo">totalesPorTipo</a></li><li><a href="global.html#trabajadores">trabajadores</a></li><li><a href="global.html#transicion">transicion</a></li><li><a href="global.html#ubicacion">ubicacion</a></li><li><a href="global.html#unidades">unidades</a></li><li><a href="global.html#usuario">usuario</a></li><li><a href="global.html#validarClave">validarClave</a></li><li><a href="global.html#validarPersonas">validarPersonas</a></li><li><a href="global.html#venceEn">venceEn</a></li><li><a href="global.html#verificar">verificar</a></li><li><a href="global.html#versionVigente">versionVigente</a></li><li><a href="global.html#vigente">vigente</a></li><li><a href="global.html#vistaDatos">vistaDatos</a></li><li><a href="global.html#vistaLogin">vistaLogin</a></li><li><a href="global.html#volverA">volverA</a></li><li><a href="global.html#withTransaction">withTransaction</a></li></ul>
+  </nav>
+  <div class="principal">
+    <header class="topbar"><h1 class="page-title">Source: src/modules/novedades/novedades.repo.js</h1></header>
+    <main id="contenido-principal" class="contenido">
+      
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @fileoverview Lectura de novedades con todos sus datos, en la forma que consume la interfaz.
+ */
+const db = require('../../config/db');
+
+/** Etiqueta visible de cada acción del historial (novedad_eventos.accion). */
+const ACCIONES = {
+  registrada: 'Registrada', editada: 'Editada', aprobada_costos: 'Aprobada por Costos', aprobada_nomina: 'Aprobada por Nómina',
+  devuelta_costos: 'Devuelta por Costos', devuelta_nomina: 'Devuelta por Nómina', reenviada: 'Reenviada a Costos',
+  anulada: 'Anulada', reabierta: 'Reabierta',
+  aprobada_parcial_costos: 'Aprobación parcial de Costos', aprobada_parcial_nomina: 'Aprobación parcial de Nómina',
+};
+/** Formato to_char de fecha y hora (hora de Bogotá) usado en las consultas: 'YYYY-MM-DDTHH:MI'. */
+const FMT = `'YYYY-MM-DD"T"HH24:MI'`;
+/**
+ * Convierte un numeric de Postgres (llega como texto) a número JS.
+ * @param {string|number|null|undefined} v
+ * @returns {?number} null si no hay valor.
+ */
+const n2 = (v) => (v === null || v === undefined ? null : Number(v));
+
+/**
+ * Todos ven solo las novedades de su sede (el administrador, las de la sede que eligió); el coordinador, además, solo las de su zona.
+ *
+ * Condición SQL de visibilidad según la sede y el rol. Agrega los parámetros necesarios a `params` (efecto secundario).
+ * @param {object} usuario req.usuario (rolCodigo, zonaId, sedeId).
+ * @param {Array} params Arreglo de parámetros de la consulta en construcción.
+ * @returns {string} Fragmento SQL para un WHERE (alias n = novedades), p. ej. 'n.zona_id IN (…) AND n.zona_id = $2'.
+ */
+function filtroVisible(usuario, params) {
+  params.push(usuario.sedeId);
+  const sede = `n.zona_id IN (SELECT id FROM zonas WHERE sede_id = $${params.length})`;
+  if (usuario.rolCodigo !== 'coordinador') return sede;
+  params.push(usuario.zonaId);
+  return `${sede} AND n.zona_id = $${params.length}`;
+}
+
+/**
+ * Devuelve las novedades visibles para el usuario con todo su detalle anidado:
+ * grupos (tipo, servicios, archivos, detalles), adjuntos, historial y resúmenes (tipos, servicios).
+ * Hace una consulta por la cabecera y seis en paralelo para el detalle (evita N+1).
+ * @param {object} usuario Usuario en sesión (define la visibilidad).
+ * @param {{ids: (number[]|undefined), desde: (string|undefined), hasta: (string|undefined), extraIds: (number[]|undefined)}} [filtro]
+ *   `ids` limita a esas novedades. `desde`/`hasta` (AAAA-MM-DD, por fecha de la novedad) limitan el periodo, pero siempre se incluyen las
+ *   pendientes o devueltas (aunque sean anteriores) y las de `extraIds` (la novedad que se abre o edita).
+ * @param {object} [cliente=db] Pool o conexión de transacción (para leer dentro de una transacción).
+ * @returns {Promise&lt;object[]>} Ordenadas de la más reciente a la más antigua. Cada una:
+ *   { id, estado, fechaNovedad, fechaRegistro, coordinador, coordinadorId, registradoPor, zona, subzona, observacion,
+ *     grupos[{numero,tipo,servicios[],archivos[],detalles[]}], tipos[], servicios[], nombresServicio{codigo:nombre},
+ *     archivos[], adjuntos, fechaCompletada, historial[{accion,usuario,fecha,obs}] }
+ */
+async function listar(usuario, { ids, desde, hasta, extraIds } = {}, cliente = db) {
+  const params = [];
+  const where = [filtroVisible(usuario, params)];
+  if (ids) { params.push(ids); where.push(`n.id = ANY($${params.length}::bigint[])`); }
+  if (desde || hasta) {
+    const enPeriodo = [];
+    if (desde) { params.push(desde); enPeriodo.push(`n.fecha_novedad >= $${params.length}::date`); }
+    if (hasta) { params.push(hasta); enPeriodo.push(`n.fecha_novedad &lt;= $${params.length}::date`); }
+    const o = [`(${enPeriodo.join(' AND ')})`, "n.estado IN ('pendiente_costos', 'pendiente_nomina', 'devuelta')"];
+    if (extraIds &amp;&amp; extraIds.length) { params.push(extraIds); o.push(`n.id = ANY($${params.length}::bigint[])`); }
+    where.push(`(${o.join(' OR ')})`);
+  }
+  const { rows } = await cliente.query(
+    `SELECT n.id, n.estado, to_char(n.fecha_novedad, 'YYYY-MM-DD') AS fecha_novedad,
+            to_char(n.registrado_en AT TIME ZONE 'America/Bogota', ${FMT}) AS registro,
+            z.nombre AS zona, s.nombre AS subzona, c.nombre AS coordinador, n.coordinador_id,
+            r.nombre AS registrado_por, n.descripcion, n.copia_de, n.version
+       FROM novedades n
+       JOIN zonas z ON z.id = n.zona_id JOIN subzonas s ON s.id = n.subzona_id
+       JOIN coordinadores c ON c.id = n.coordinador_id JOIN usuarios r ON r.id = n.registrado_por
+      WHERE ${where.join(' AND ')} ORDER BY n.id DESC`, params);
+  if (!rows.length) return [];
+
+  const idsN = rows.map((r) => r.id);
+  /** Ejecuta una consulta de detalle con el arreglo de ids de novedades como $1 y devuelve solo las filas. */
+  const q = (sql) => cliente.query(sql, [idsN]).then((x) => x.rows);
+  const [grupos, servicios, cambios, saldos, adjuntos, eventos, aprobs] = await Promise.all([
+    q('SELECT id, novedad_id, numero, tipo, observacion FROM grupos WHERE novedad_id = ANY($1::bigint[]) ORDER BY numero'),
+    q('SELECT gs.grupo_id, gs.servicio_codigo, gs.servicio_nombre FROM grupo_servicios gs JOIN grupos g ON g.id = gs.grupo_id WHERE g.novedad_id = ANY($1::bigint[]) ORDER BY gs.servicio_codigo'),
+    q('SELECT d.* FROM detalle_cambios d JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = ANY($1::bigint[]) ORDER BY d.sentido DESC, d.id'),
+    q('SELECT d.* FROM detalle_saldos d JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = ANY($1::bigint[]) ORDER BY d.id'),
+    q('SELECT id, novedad_id, grupo_numero, nombre, tamano_bytes FROM adjuntos WHERE novedad_id = ANY($1::bigint[]) ORDER BY id'),
+    q(`SELECT e.novedad_id, e.accion, u.nombre AS usuario, e.observacion, to_char(e.creado_en AT TIME ZONE 'America/Bogota', ${FMT}) AS fecha, e.creado_en
+         FROM novedad_eventos e JOIN usuarios u ON u.id = e.usuario_id WHERE e.novedad_id = ANY($1::bigint[]) ORDER BY e.creado_en, e.id`),
+    q('SELECT novedad_id, fila_tipo, fila_id, etapa FROM aprobaciones WHERE novedad_id = ANY($1::bigint[])'),
+  ]);
+  /** Agrupa filas por una llave numérica: Map&lt;llave, fila[]>. Por defecto agrupa por novedad_id (usar 'grupo_id' para detalles de grupo). */
+  const por = (arr, k = 'novedad_id') => { const m = new Map(); arr.forEach((x) => { const key = Number(x[k]); (m.get(key) || m.set(key, []).get(key)).push(x); }); return m; };
+  const mAp = por(aprobs), mG = por(grupos), mS = por(servicios, 'grupo_id'), mC = por(cambios, 'grupo_id'), mA = por(saldos, 'grupo_id'), mAd = por(adjuntos), mE = por(eventos);
+  /** Fila de detalle_cambios -> { servicio, sentido ('sale'|'entra'), trabajador, cod } (cambio de personal). */
+  const detalleCambio = (d) => ({
+    id: Number(d.id), t: 'c', servicio: d.servicio_codigo, sentido: d.sentido, trabajador: d.trabajador_nombre, cod: d.trabajador_codigo, comentario: d.comentario || '',
+  });
+  /** Fila de detalle_saldos -> { servicio, trabajador, doc, cod, cantidad, unidad, valor, comentario } (faltante, sobrante, cambio/pagar valor, servicios a pagar). */
+  const detalleSaldo = (d) => ({
+    id: Number(d.id), t: 's', servicio: d.servicio_codigo, trabajador: d.trabajador_nombre, cod: d.trabajador_codigo,
+    cantidad: n2(d.cantidad), unidad: d.unidad, valor: n2(d.valor), comentario: d.comentario || '',
+  });
+
+  return rows.map((r) => {
+    const id = Number(r.id);
+    const ev = mE.get(id) || [];
+    const hechas = new Set((mAp.get(id) || []).map((a) => `${a.fila_tipo}${a.fila_id}|${a.etapa}`));
+    /** Marca cada unidad (trabajador, o el grupo si no tiene trabajadores) con sus aprobaciones: ac = Costos, an = Nómina. */
+    const marcar = (x, t, fid) => ({ ...x, ac: hechas.has(`${t}${fid}|costos`), an: hechas.has(`${t}${fid}|nomina`) });
+    const gs = (mG.get(id) || []).map((g) => ({
+      id: Number(g.id), numero: g.numero, tipo: g.tipo, observacion: g.observacion || '', servicios: (mS.get(Number(g.id)) || []).map((x) => x.servicio_codigo),
+      nombres: (mS.get(Number(g.id)) || []).map((x) => [x.servicio_codigo, x.servicio_nombre]),
+      archivos: (mAd.get(id) || []).filter((a) => a.grupo_numero === g.numero).map((a) => ({ id: Number(a.id), nombre: a.nombre, tamano: a.tamano_bytes })),
+      detalles: (g.tipo === 'cambio' ? (mC.get(Number(g.id)) || []).map((d) => marcar(detalleCambio(d), 'c', d.id)) : (mA.get(Number(g.id)) || []).map((d) => marcar(detalleSaldo(d), 's', d.id))),
+    })).map((g) => (g.detalles.length ? g : { ...g, ...marcar({}, 'g', g.id) }));
+    // Avance de aprobación: unidades = trabajadores (o el grupo si no tiene trabajadores) aprobadas por Costos y por Nómina.
+    const unid = gs.flatMap((g) => (g.detalles.length ? g.detalles : [g]));
+    const avance = { total: unid.length, costos: unid.filter((x) => x.ac).length, nomina: unid.filter((x) => x.an).length };
+    const ultimaNomina = [...ev].reverse().find((e) => e.accion === 'aprobada_nomina');
+    return {
+      id, version: r.version, estado: r.estado, fechaNovedad: r.fecha_novedad, fechaRegistro: r.registro,
+      coordinador: r.coordinador, coordinadorId: r.coordinador_id, registradoPor: r.registrado_por,
+      zona: r.zona, subzona: r.subzona, observacion: r.descripcion || '', copiaDe: r.copia_de ? Number(r.copia_de) : null,
+      avance, grupos: gs.map(({ nombres, ...g }) => g),
+      // Resúmenes de todos los grupos, para filtros, tablas y gráficas.
+      tipos: [...new Set(gs.map((g) => g.tipo))],
+      servicios: [...new Set(gs.flatMap((g) => g.servicios))],
+      nombresServicio: Object.fromEntries(gs.flatMap((g) => g.nombres)),
+      archivos: (mAd.get(id) || []).map((a) => ({ id: Number(a.id), nombre: a.nombre, tamano: a.tamano_bytes })),
+      adjuntos: (mAd.get(id) || []).length,
+      fechaCompletada: r.estado === 'completada' &amp;&amp; ultimaNomina ? ultimaNomina.fecha : null,
+      historial: ev.map((e) => ({
+        accion: e.accion === 'registrada' &amp;&amp; r.copia_de ? `Registrada como copia de #${r.copia_de}` : ACCIONES[e.accion],
+        usuario: e.usuario, fecha: e.fecha, obs: e.observacion || '',
+      })),
+    };
+  });
+}
+
+/**
+ * Obtiene una sola novedad con el mismo formato de listar().
+ * @param {object} usuario Usuario en sesión (si no puede verla devuelve null).
+ * @param {number} id Id de la novedad.
+ * @param {object} [cliente=db]
+ * @returns {Promise&lt;?object>} La novedad o null si no existe o no es visible.
+ */
+const obtener = async (usuario, id, cliente = db) => (await listar(usuario, { ids: [id] }, cliente))[0] || null;
+
+module.exports = { listar, obtener, filtroVisible };
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+    </main>
+    <footer>
+      Generado con <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+    </footer>
+  </div>
+</div>
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+<script src="scripts/indice.js"> </script>
+</body>
+</html>

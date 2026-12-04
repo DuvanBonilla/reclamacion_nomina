@@ -1,0 +1,41 @@
+<%- include('../partials/head') %>
+
+<section class="card reveal" style="--i:1">
+  <form class="tabla-head tabla-head--filtros" method="get" action="/actividad" autocomplete="off">
+    <div class="buscador buscador--ancho"><%- icon('search', 'buscador-icono') %><input type="search" name="usuario" value="<%= f.usuario %>" maxlength="60" placeholder="Buscar por usuario o detalle" aria-label="Buscar por usuario o detalle"></div>
+    <select name="tipo" class="select-corto" aria-label="Tipo de evento">
+      <option value="">Todos los eventos</option>
+      <option value="acceso" <%= f.tipo === 'acceso' ? 'selected' : '' %>>Solo accesos</option>
+      <option value="cambio" <%= f.tipo === 'cambio' ? 'selected' : '' %>>Solo cambios</option>
+      <% Object.keys(EVENTOS).forEach((k) => { %><option value="<%= k %>" <%= f.tipo === k ? 'selected' : '' %>><%= EVENTOS[k].texto %></option><% }) %>
+    </select>
+    <div class="rango-wrap" id="rango">
+      <button type="button" class="rango-btn" aria-haspopup="dialog" aria-expanded="false"><%- icon('calendar', 'rango-icono') %><span data-txt>Selecciona inicio y fin</span><%- icon('chevdown', 'chev') %></button>
+      <input type="hidden" name="desde" value="<%= f.desde %>"><input type="hidden" name="hasta" value="<%= f.hasta %>">
+      <div class="cal" role="dialog" aria-label="Calendario de rango" hidden></div>
+    </div>
+    <div class="filtros-acciones">
+      <button class="btn-limpiar" type="button" id="limpiar-filtros" aria-label="Limpiar filtros" title="Limpiar filtros"><%- icon('reset', 'btn-icon') %></button>
+    </div>
+  </form>
+  <p class="permisos-ayuda">Se muestran los 300 eventos más recientes (hora de Bogotá). Registra accesos, intentos fallidos y cambios en usuarios y coordinadores.</p>
+  <div class="tabla-wrap">
+    <table class="tabla">
+      <thead><tr><th>Fecha</th><th>Usuario</th><th>Evento</th><th>Detalle</th><th>IP</th></tr></thead>
+      <tbody>
+        <% filas.forEach((a) => { const e = EVENTOS[a.evento] || { texto: a.evento, grupo: '' }; %>
+        <tr>
+          <td><%= a.fecha %></td>
+          <td><strong><%= a.usuario_texto %></strong><% if (a.nombre) { %><small><%= a.nombre %></small><% } %></td>
+          <td><span class="pill <%= a.evento === 'ingreso_fallido' || a.evento === 'bloqueo' ? 'pill--muted' : e.grupo === 'cambio' ? 'pill--rol' : 'pill--ok' %>"><%= e.texto %></span></td>
+          <td><%= a.detalle %></td>
+          <td><%= a.ip %></td>
+        </tr>
+        <% }) %>
+        <% if (!filas.length) { %><tr><td colspan="5">No hay eventos con esos filtros.</td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('../partials/foot') %>

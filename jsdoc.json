@@ -1,0 +1,24 @@
+{
+  "source": {
+    "include": [
+      "src",
+      "scripts"
+    ],
+    "includePattern": "\\.js$",
+    "excludePattern": "(node_modules|src/public/js/vendor)"
+  },
+  "opts": {
+    "destination": "docs/api",
+    "recurse": true,
+    "template": "docs-tema"
+  },
+  "plugins": [
+    "plugins/markdown"
+  ],
+  "templates": {
+    "default": {
+      "includeDate": false,
+      "useLongnameInNav": false
+    }
+  }
+}

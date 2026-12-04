@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Source: src/public/js/graficos.js · Documentación del código</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+<div class="shell">
+  <nav class="sidebar">
+    <a class="marca" href="index.html"><img src="img/logo-cargoban-icono-blanco.png" alt=""><span><strong>Novedades</strong><small>Documentación del código</small></span></a>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="ErrorApp.html">ErrorApp</a></li></ul><h3>Global</h3><ul><li><a href="global.html#ACCIONES">ACCIONES</a></li><li><a href="global.html#CODIGOS">CODIGOS</a></li><li><a href="global.html#COP">COP</a></li><li><a href="global.html#DOCS">DOCS</a></li><li><a href="global.html#ESTADOS">ESTADOS</a></li><li><a href="global.html#EVENTOS">EVENTOS</a></li><li><a href="global.html#FECHA_MINIMA">FECHA_MINIMA</a></li><li><a href="global.html#FH">FH</a></li><li><a href="global.html#FIJOS">FIJOS</a></li><li><a href="global.html#FIRMAS">FIRMAS</a></li><li><a href="global.html#FMT">FMT</a></li><li><a href="global.html#HASH_FALSO">HASH_FALSO</a></li><li><a href="global.html#ICONOS">ICONOS</a></li><li><a href="global.html#MARGEN_TOKEN_MIN">MARGEN_TOKEN_MIN</a></li><li><a href="global.html#MAX_ARCHIVOS">MAX_ARCHIVOS</a></li><li><a href="global.html#MAX_BYTES">MAX_BYTES</a></li><li><a href="global.html#MAX_IDS">MAX_IDS</a></li><li><a href="global.html#MAX_VALOR">MAX_VALOR</a></li><li><a href="global.html#PERMISOS">PERMISOS</a></li><li><a href="global.html#PERMISOS_VISIBLES">PERMISOS_VISIBLES</a></li><li><a href="global.html#REGISTRO">REGISTRO</a></li><li><a href="global.html#REINTENTO_MIN">REINTENTO_MIN</a></li><li><a href="global.html#ROLES">ROLES</a></li><li><a href="global.html#SECCIONES">SECCIONES</a></li><li><a href="global.html#SEDE_PERMISOS">SEDE_PERMISOS</a></li><li><a href="global.html#SELECT">SELECT</a></li><li><a href="global.html#SOLO_ADJ">SOLO_ADJ</a></li><li><a href="global.html#SPRITE">SPRITE</a></li><li><a href="global.html#TIPOS">TIPOS</a></li><li><a href="global.html#TIPOS_SIN_OFRECER">TIPOS_SIN_OFRECER</a></li><li><a href="global.html#TRANSICIONES">TRANSICIONES</a></li><li><a href="global.html#UNIDADES">UNIDADES</a></li><li><a href="global.html#aNumero">aNumero</a></li><li><a href="global.html#absoluta">absoluta</a></li><li><a href="global.html#ahoraBogota">ahoraBogota</a></li><li><a href="global.html#aplanarServicios">aplanarServicios</a></li><li><a href="global.html#aprobacion">aprobacion</a></li><li><a href="global.html#aprobacionesPorClave">aprobacionesPorClave</a></li><li><a href="global.html#archivosPorGrupo">archivosPorGrupo</a></li><li><a href="global.html#asyncH">asyncH</a></li><li><a href="global.html#bad">bad</a></li><li><a href="global.html#bloqueado">bloqueado</a></li><li><a href="global.html#borrar">borrar</a></li><li><a href="global.html#cache">cache</a></li><li><a href="global.html#cantidad">cantidad</a></li><li><a href="global.html#cargar">cargar</a></li><li><a href="global.html#cargarUsuario">cargarUsuario</a></li><li><a href="global.html#catalogos">catalogos</a></li><li><a href="global.html#cerrar">cerrar</a></li><li><a href="global.html#clave">clave</a></li><li><a href="global.html#claveNombre">claveNombre</a></li><li><a href="global.html#claveTemporal">claveTemporal</a></li><li><a href="global.html#clavesUnidades">clavesUnidades</a></li><li><a href="global.html#cmp">cmp</a></li><li><a href="global.html#coincideTexto">coincideTexto</a></li><li><a href="global.html#conservarAprobaciones">conservarAprobaciones</a></li><li><a href="global.html#correo">correo</a></li><li><a href="global.html#crear">crear</a></li><li><a href="global.html#datosApp">datosApp</a></li><li><a href="global.html#describir">describir</a></li><li><a href="global.html#dinero">dinero</a></li><li><a href="global.html#duplicado">duplicado</a></li><li><a href="global.html#editar">editar</a></li><li><a href="global.html#enCurso">enCurso</a></li><li><a href="global.html#errorHandler">errorHandler</a></li><li><a href="global.html#escribir">escribir</a></li><li><a href="global.html#escribirPorGrupo">escribirPorGrupo</a></li><li><a href="global.html#evento">evento</a></li><li><a href="global.html#fallo">fallo</a></li><li><a href="global.html#fecha">fecha</a></li><li><a href="global.html#fechaISO">fechaISO</a></li><li><a href="global.html#filtrarTrabajadores">filtrarTrabajadores</a></li><li><a href="global.html#filtroVisible">filtroVisible</a></li><li><a href="global.html#formulario">formulario</a></li><li><a href="global.html#guardarGrupos">guardarGrupos</a></li><li><a href="global.html#guardarPermisos">guardarPermisos</a></li><li><a href="global.html#hashear">hashear</a></li><li><a href="global.html#hoja">hoja</a></li><li><a href="global.html#hoyBogota">hoyBogota</a></li><li><a href="global.html#icon">icon</a></li><li><a href="global.html#id">id</a></li><li><a href="global.html#idUrl">idUrl</a></li><li><a href="global.html#idValido">idValido</a></li><li><a href="global.html#iniciales">iniciales</a></li><li><a href="global.html#iniciarSesion">iniciarSesion</a></li><li><a href="global.html#inicioSemestre">inicioSemestre</a></li><li><a href="global.html#intentos">intentos</a></li><li><a href="global.html#leer">leer</a></li><li><a href="global.html#leerDatos">leerDatos</a></li><li><a href="global.html#limpiar">limpiar</a></li><li><a href="global.html#limpiarNombre">limpiarNombre</a></li><li><a href="global.html#lista">lista</a></li><li><a href="global.html#listar">listar</a></li><li><a href="global.html#llamar">llamar</a></li><li><a href="global.html#main">main</a></li><li><a href="global.html#mismoOrigen">mismoOrigen</a></li><li><a href="global.html#mostrar">mostrar</a></li><li><a href="global.html#mostrarInicio">mostrarInicio</a></li><li><a href="global.html#n2">n2</a></li><li><a href="global.html#nombrePersona">nombrePersona</a></li><li><a href="global.html#nombreUnico">nombreUnico</a></li><li><a href="global.html#normalizar">normalizar</a></li><li><a href="global.html#notFound">notFound</a></li><li><a href="global.html#num">num</a></li><li><a href="global.html#objeto">objeto</a></li><li><a href="global.html#obtener">obtener</a></li><li><a href="global.html#pedir">pedir</a></li><li><a href="global.html#permisoDeSede">permisoDeSede</a></li><li><a href="global.html#pool">pool</a></li><li><a href="global.html#prueba">prueba</a></li><li><a href="global.html#query">query</a></li><li><a href="global.html#quiereJson">quiereJson</a></li><li><a href="global.html#recalcular">recalcular</a></li><li><a href="global.html#recibir">recibir</a></li><li><a href="global.html#refrescar">refrescar</a></li><li><a href="global.html#registrar">registrar</a></li><li><a href="global.html#requerirLogin">requerirLogin</a></li><li><a href="global.html#requerirPermiso">requerirPermiso</a></li><li><a href="global.html#rolDe">rolDe</a></li><li><a href="global.html#servicios">servicios</a></li><li><a href="global.html#sesion">sesion</a></li><li><a href="global.html#sinTilde">sinTilde</a></li><li><a href="global.html#sirve">sirve</a></li><li><a href="global.html#siteDe">siteDe</a></li><li><a href="global.html#siteOError">siteOError</a></li><li><a href="global.html#soloFecha">soloFecha</a></li><li><a href="global.html#subida">subida</a></li><li><a href="global.html#texto">texto</a></li><li><a href="global.html#textoError">textoError</a></li><li><a href="global.html#tiene">tiene</a></li><li><a href="global.html#tokenDeSede">tokenDeSede</a></li><li><a href="global.html#tokenEnCurso">tokenEnCurso</a></li><li><a href="global.html#totalesPorTipo">totalesPorTipo</a></li><li><a href="global.html#trabajadores">trabajadores</a></li><li><a href="global.html#transicion">transicion</a></li><li><a href="global.html#ubicacion">ubicacion</a></li><li><a href="global.html#unidades">unidades</a></li><li><a href="global.html#usuario">usuario</a></li><li><a href="global.html#validarClave">validarClave</a></li><li><a href="global.html#validarPersonas">validarPersonas</a></li><li><a href="global.html#venceEn">venceEn</a></li><li><a href="global.html#verificar">verificar</a></li><li><a href="global.html#versionVigente">versionVigente</a></li><li><a href="global.html#vigente">vigente</a></li><li><a href="global.html#vistaDatos">vistaDatos</a></li><li><a href="global.html#vistaLogin">vistaLogin</a></li><li><a href="global.html#volverA">volverA</a></li><li><a href="global.html#withTransaction">withTransaction</a></li></ul>
+  </nav>
+  <div class="principal">
+    <header class="topbar"><h1 class="page-title">Source: src/public/js/graficos.js</h1></header>
+    <main id="contenido-principal" class="contenido">
+      
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @fileoverview Gráficos del Inicio: barras CSS y SVG sin librerías. Todo se calcula con la lista ya filtrada.
+ */
+(function () {
+  const H = window.Datos;
+  if (!H) return;
+  const e = H.escapar;
+  /** Paleta de los gráficos: un color por tipo de novedad y por estado (ok=completada, wait=pendiente Costos, info=pendiente Nómina, back=rojo/alerta, muted=neutro). */
+  const COL = { cambio: '#7c3aed', faltante: '#2563eb', sobrante: '#059669', cambio_valor: '#db2777', pagar_valor: '#0891b2', servicios_pagar: '#ea580c', ok: '#15803d', wait: '#d97706', info: '#0369a1', back: '#dc2626', muted: '#94a3b8' };
+  const fmtDias = H.fmtDias;
+  /** Número -> texto abreviado para ejes: 1.200.000 -> '1,2 M', 45.000 -> '45 mil'. */
+  const corto = (n) => (n >= 1e6 ? `${(n / 1e6).toLocaleString('es-CO', { maximumFractionDigits: 1 })} M` : n >= 1e3 ? `${Math.round(n / 1e3)} mil` : String(Math.round(n)));
+  /** HTML del mensaje que se muestra cuando un gráfico no tiene datos. */
+  const vacio = (t = 'Sin datos con estos filtros.') => `&lt;p class="vacio-bloque">${t}&lt;/p>`;
+  /** Inserta HTML en el contenedor con ese id (si existe en la página). */
+  /** Tipos ocultos en la gráfica de valores y última lista pintada (para repintarla al pulsar la leyenda). */
+  const ocultosValores = new Set();
+  const ocultosSemanas = new Set();
+  let ultimaLista = [];
+  /**
+   * Reemplaza el contenido de un elemento por HTML (no hace nada si el elemento no existe).
+   * @param {string} id
+   * @param {string} html
+   */
+  const poner = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+
+  /**
+   * Barras horizontales con etiqueta, valor y porcentaje.
+   * @param {Array&lt;{label:string, valor:number, color:string}>} items
+   * @param {number} total Base del porcentaje (0 = no mostrar porcentaje).
+   * @param {string} [sufijo=''] Texto tras el valor.
+   * @returns {string} HTML.
+   */
+  function barrasH(items, total, sufijo = '') {
+    const max = Math.max(1, ...items.map((i) => i.valor));
+    return `&lt;div class="barras">${items.map((i) => `&lt;div class="barra-fila">&lt;div class="barra-info">&lt;span>${e(i.label)}&lt;/span>&lt;span>${i.valor}${sufijo}${total ? ` · ${Math.round((i.valor / total) * 100)}%` : ''}&lt;/span>&lt;/div>&lt;div class="barra-pista">&lt;div class="barra-relleno" style="background:${i.color};--p:${i.valor / max}">&lt;/div>&lt;/div>&lt;/div>`).join('')}&lt;/div>`;
+  }
+
+  /**
+   * Las últimas 8 semanas ISO (la actual al final), de la más antigua a la más reciente.
+   * @returns {Array&lt;{k:string, s:number}>} k = 'año-semana' (clave), s = número de semana.
+   */
+  function semanas() {
+    const out = [];
+    for (let i = 7; i >= 0; i--) { const s = H.semanaISO(new Date(H.ahora().getTime() - i * 7 * 864e5)); out.push({ k: `${s.anio}-${s.semana}`, s: s.semana }); }
+    return out;
+  }
+  /** Fecha ISO -> clave 'año-semana' ISO, la misma que usa semanas(). */
+  const claveSemana = (fecha) => { const s = H.semanaISO(H.aFecha(fecha)); return `${s.anio}-${s.semana}`; };
+
+  /**
+   * Dona de estados: Aprobadas, Pendiente Costos (incluye devueltas, que vuelven a esperar a Costos) y Pendiente Nómina.
+   * Las anuladas no se cuentan.
+   * @param {object[]} lista
+   * @returns {string} HTML/SVG.
+   */
+  function donut(lista) {
+    /** Una novedad devuelta vuelve a esperar la aprobación de Costos, así que cuenta como «Pendiente Costos». */
+    const items = [[['completada'], 'Aprobadas', COL.ok], [['pendiente_costos', 'devuelta'], 'Pendiente Costos', COL.wait], [['pendiente_nomina'], 'Pendiente Nómina', COL.info]]
+      .map(([ks, l, c]) => ({ l, c, v: lista.filter((n) => ks.includes(n.estado)).length }));
+    const total = items.reduce((s, i) => s + i.v, 0);
+    if (!total) return vacio();
+    const R = 38, C = 2 * Math.PI * R; let acum = 0;
+    const arcos = items.filter((i) => i.v).map((i) => { const largo = (i.v / total) * C, a = `&lt;circle class="arco" cx="50" cy="50" r="${R}" fill="none" stroke="${i.c}" stroke-width="14" stroke-dasharray="${largo} ${C - largo}" stroke-dashoffset="${-acum}" transform="rotate(-90 50 50)">&lt;title>${i.l}: ${i.v}&lt;/title>&lt;/circle>`; acum += largo; return a; }).join('');
+    return `&lt;div class="donut-caja">&lt;svg viewBox="0 0 100 100" class="donut" role="img" aria-label="Distribución por estado">&lt;circle cx="50" cy="50" r="${R}" fill="none" stroke="#f1f5f9" stroke-width="14"/>${arcos}&lt;text x="50" y="49" text-anchor="middle" class="donut-n">${total}&lt;/text>&lt;text x="50" y="61" text-anchor="middle" class="donut-t">novedades&lt;/text>&lt;/svg>
+      &lt;ul class="donut-leyenda">${items.map((i) => `&lt;li>&lt;i style="background:${i.c}">&lt;/i>&lt;span>${i.l}&lt;/span>&lt;b>${i.v}&lt;/b>&lt;em class="donut-pct">${total ? Math.round((i.v / total) * 100) : 0}%&lt;/em>&lt;/li>`).join('')}&lt;/ul>&lt;/div>`;
+  }
+
+  /**
+   * Líneas de valor total por semana (últimas 8) de los tipos que manejan dinero: saldo faltante, saldo sobrante, pagar valor y servicios a pagar,
+   * con ejes en pesos abreviados. «Cambiar valor» no se suma porque guarda tarifas, no montos a pagar.
+   * @param {object[]} lista
+   * @returns {string} HTML/SVG, o aviso si no hay valores.
+   */
+  function lineaValores(lista) {
+    ultimaLista = lista;
+    const ws = semanas(), tiposVal = ['faltante', 'sobrante', 'pagar_valor', 'servicios_pagar'], val = Object.fromEntries(tiposVal.map((t) => [t, {}]));
+    ws.forEach((w) => tiposVal.forEach((t) => { val[t][w.k] = 0; }));
+    lista.forEach((n) => { const k = claveSemana(n.fechaNovedad); n.grupos.forEach((g) => { if (val[g.tipo] &amp;&amp; k in val[g.tipo]) val[g.tipo][k] += g.detalles.reduce((s, d) => s + (Number(d.valor) || 0), 0); }); });
+    // La leyenda sirve de filtro: cada tipo se puede ocultar o mostrar, y el eje se ajusta a los que quedan visibles.
+    const visibles = tiposVal.filter((t) => !ocultosValores.has(t));
+    const leyenda = `&lt;div class="leyenda leyenda--filtro" role="group" aria-label="Tipos de novedad en la gráfica">${tiposVal.map((t) => `&lt;button type="button" class="ley-btn" data-serie="${t}" aria-pressed="${!ocultosValores.has(t)}" title="${ocultosValores.has(t) ? 'Mostrar' : 'Ocultar'} ${H.TIPOS[t]}">&lt;i style="background:${COL[t]}">&lt;/i>${H.TIPOS[t]}&lt;/button>`).join('')}&lt;/div>`;
+    const max = Math.max(1, ...ws.flatMap((w) => visibles.map((t) => val[t][w.k])));
+    if (max &lt;= 1) return `${leyenda}${vacio(visibles.length ? 'No hay valores de estos tipos en estas semanas.' : 'Activa al menos un tipo en la leyenda.')}`;
+    const W = 640, Hh = 210, L = 46, Rr = 14, T = 14, B = 26, x = (i) => L + (i * (W - L - Rr)) / (ws.length - 1), y = (v) => T + (1 - v / max) * (Hh - T - B);
+    const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => `&lt;line x1="${L}" x2="${W - Rr}" y1="${y(max * f)}" y2="${y(max * f)}" class="grid"/>&lt;text x="${L - 8}" y="${y(max * f) + 4}" text-anchor="end" class="eje">${corto(max * f)}&lt;/text>`).join('');
+    const serie = (t, c) => { const pts = ws.map((w, i) => `${x(i).toFixed(1)},${y(val[t][w.k]).toFixed(1)}`); return `&lt;polyline class="linea-g" pathLength="1" points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${ws.map((w, i) => `&lt;circle class="punto-g" cx="${x(i).toFixed(1)}" cy="${y(val[t][w.k]).toFixed(1)}" r="3.5" fill="#fff" stroke="${c}" stroke-width="2">&lt;title>${H.TIPOS[t]} · S${w.s}: ${H.fmtCOP(val[t][w.k])}&lt;/title>&lt;/circle>`).join('')}`; };
+    return `${leyenda}
+      &lt;svg viewBox="0 0 ${W} ${Hh}" class="linea-svg" role="img" aria-label="Valor de saldos por semana">${grid}${ws.map((w, i) => `&lt;text x="${x(i)}" y="${Hh - 6}" text-anchor="middle" class="eje">S${w.s}&lt;/text>`).join('')}${visibles.map((t) => serie(t, COL[t])).join('')}&lt;/svg>`;
+  }
+
+  /**
+   * Líneas: grupos registrados por semana (fecha de la novedad), una línea por tipo. Igual que la de valores: la leyenda oculta o muestra
+   * cada tipo y el eje se ajusta a los visibles. Cuenta grupos, no novedades.
+   * @param {object[]} lista Novedades filtradas.
+   * @returns {string} HTML/SVG.
+   */
+  function lineaSemanas(lista) {
+    ultimaLista = lista;
+    const ws = semanas(), tipos = Object.keys(H.TIPOS), cuenta = Object.fromEntries(tipos.map((t) => [t, Object.fromEntries(ws.map((w) => [w.k, 0]))]));
+    lista.forEach((n) => { const k = claveSemana(n.fechaNovedad); n.grupos.forEach((g) => { if (cuenta[g.tipo] &amp;&amp; k in cuenta[g.tipo]) cuenta[g.tipo][k]++; }); });
+    const visibles = tipos.filter((t) => !ocultosSemanas.has(t));
+    const leyenda = `&lt;div class="leyenda leyenda--filtro" role="group" aria-label="Tipos de novedad en la gráfica">${tipos.map((t) => `&lt;button type="button" class="ley-btn" data-serie="${t}" aria-pressed="${!ocultosSemanas.has(t)}" title="${ocultosSemanas.has(t) ? 'Mostrar' : 'Ocultar'} ${H.TIPOS[t]}">&lt;i style="background:${COL[t]}">&lt;/i>${H.TIPOS[t]}&lt;/button>`).join('')}&lt;/div>`;
+    const real = Math.max(0, ...ws.flatMap((w) => visibles.map((t) => cuenta[t][w.k])));
+    if (!real) return `${leyenda}${vacio(visibles.length ? 'No hay grupos de estos tipos en estas semanas.' : 'Activa al menos un tipo en la leyenda.')}`;
+    const max = Math.ceil(real / 4) * 4; // el eje sube de 4 en 4 para que las marcas sean números enteros
+    const W = 640, Hh = 210, L = 46, Rr = 14, T = 14, B = 26, x = (i) => L + (i * (W - L - Rr)) / (ws.length - 1), y = (v) => T + (1 - v / max) * (Hh - T - B);
+    const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => `&lt;line x1="${L}" x2="${W - Rr}" y1="${y(max * f)}" y2="${y(max * f)}" class="grid"/>&lt;text x="${L - 8}" y="${y(max * f) + 4}" text-anchor="end" class="eje">${max * f}&lt;/text>`).join('');
+    const serie = (t, c) => { const pts = ws.map((w, i) => `${x(i).toFixed(1)},${y(cuenta[t][w.k]).toFixed(1)}`); return `&lt;polyline class="linea-g" pathLength="1" points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${ws.map((w, i) => `&lt;circle class="punto-g" cx="${x(i).toFixed(1)}" cy="${y(cuenta[t][w.k]).toFixed(1)}" r="3.5" fill="#fff" stroke="${c}" stroke-width="2">&lt;title>${H.TIPOS[t]} · S${w.s}: ${cuenta[t][w.k]} ${cuenta[t][w.k] === 1 ? 'grupo' : 'grupos'}&lt;/title>&lt;/circle>`).join('')}`; };
+    return `${leyenda}
+      &lt;svg viewBox="0 0 ${W} ${Hh}" class="linea-svg" role="img" aria-label="Evolución semanal por tipo">${grid}${ws.map((w, i) => `&lt;text x="${x(i)}" y="${Hh - 6}" text-anchor="middle" class="eje">S${w.s}&lt;/text>`).join('')}${visibles.map((t) => serie(t, COL[t])).join('')}&lt;/svg>`;
+  }
+
+  /**
+   * Columnas con el tiempo promedio de aprobación (registro -> aprobación de Nómina) de las novedades completadas, por semana de cierre.
+   * @param {object[]} lista
+   * @returns {string} HTML.
+   */
+  function tiempos(lista) {
+    const ws = semanas(), g = Object.fromEntries(ws.map((w) => [w.k, []]));
+    lista.filter((n) => n.estado === 'completada' &amp;&amp; n.fechaCompletada).forEach((n) => { const k = claveSemana(n.fechaCompletada); if (g[k]) g[k].push(H.dias(n.fechaRegistro, new Date(n.fechaCompletada))); });
+    const prom = ws.map((w) => (g[w.k].length ? g[w.k].reduce((a, b) => a + b, 0) / g[w.k].length : null));
+    if (prom.every((p) => p === null)) return vacio('Aún no hay novedades aprobadas.');
+    const vals = prom.filter((p) => p !== null), max = Math.max(...vals), todos = ws.flatMap((w) => g[w.k]);
+    const media = todos.reduce((a, b) => a + b, 0) / todos.length;
+    const cols = ws.map((w, i) => `&lt;div class="col">&lt;div class="col-pista">&lt;span class="col-valor${prom[i] === null ? ' col-valor--vacio' : ''}">${prom[i] === null ? '—' : fmtDias(prom[i])}&lt;/span>&lt;div class="col-barra ${prom[i] === null ? 'vacia' : ''}" style="--p:${prom[i] === null ? 0 : prom[i] / max};${prom[i] === null ? '' : 'background:linear-gradient(180deg,#a78bfa,#7c3aed)'}" title="Semana ${w.s}: ${prom[i] === null ? 'sin completadas' : fmtDias(prom[i])}">&lt;/div>&lt;/div>&lt;span class="col-etq">S${w.s}&lt;/span>&lt;/div>`).join('');
+    return `&lt;div class="tiempos">&lt;div class="tiempos-resumen">&lt;div>&lt;small>Promedio general&lt;/small>&lt;strong>${fmtDias(media)}&lt;/strong>&lt;/div>&lt;div>&lt;small>Aprobadas&lt;/small>&lt;strong>${todos.length}&lt;/strong>&lt;/div>&lt;div>&lt;small>Más lenta&lt;/small>&lt;strong>${fmtDias(max)}&lt;/strong>&lt;/div>&lt;/div>&lt;div class="columnas columnas--llena">${cols}&lt;/div>&lt;/div>`;
+  }
+
+  /**
+   * Cuenta ocurrencias y las ordena de mayor a menor.
+   * @param {object[]} lista Novedades.
+   * @param {Function} f Devuelve las claves a contar de cada novedad.
+   * @returns {Array&lt;Array>}
+   */
+  const contar = (lista, f) => { const m = new Map(); lista.forEach((n) => f(n).forEach((k) => m.set(k, (m.get(k) || 0) + 1))); return [...m].sort((a, b) => b[1] - a[1]); };
+
+  /**
+   * Dibuja todos los gráficos del Inicio (tipos, semanas, estado, zona, antigüedad de pendientes, valores, tiempos,
+   * top 5 de coordinadores y servicios) en sus contenedores #g-*.
+   * @param {object[]} lista Novedades ya filtradas.
+   */
+  function pintar(lista) {
+    const total = lista.length;
+    poner('g-tipos', total ? barrasH(Object.keys(H.TIPOS).map((t) => ({ label: H.TIPOS[t], valor: lista.filter((n) => n.tipos.includes(t)).length, color: COL[t] })), total) : vacio());
+    poner('g-semanas', lineaSemanas(lista));
+    poner('g-estado', donut(lista));
+    poner('g-zona', total ? barrasH(contar(lista, (n) => [n.subzona]).map(([l, v]) => ({ label: l, valor: v, color: '#2563eb' })), total) : vacio());
+    const pend = lista.filter((n) => H.etapa(n)), b = [['0 a 2 días', 0, 2.99], ['3 a 5 días', 3, 5.99], ['6 días o más', 6, Infinity]];
+    poner('g-antig', pend.length ? barrasH(b.map(([l, a, z], i) => ({ label: l, valor: pend.filter((n) => { const d = H.dias(n.fechaRegistro); return d >= a &amp;&amp; d &lt;= z; }).length, color: [COL.ok, COL.wait, COL.back][i] })), pend.length) : vacio('No hay pendientes.'));
+    poner('g-valores', lineaValores(lista));
+    poner('g-tiempos', tiempos(lista));
+    poner('g-coord', total ? barrasH(contar(lista, (n) => [n.coordinador]).slice(0, 5).map(([l, v]) => ({ label: l, valor: v, color: '#7c3aed' })), total) : vacio());
+    poner('g-servicios', total ? barrasH(contar(lista, (n) => n.servicios).slice(0, 5).map(([l, v]) => ({ label: `${l} · ${H.nombreServicio(l)}`, valor: v, color: '#0891b2' })), 0) : vacio());
+  }
+  // Leyenda de la gráfica de valores: pulsar un tipo lo oculta o lo muestra (siempre queda al menos uno visible).
+  document.addEventListener('click', (ev) => {
+    const bs = ev.target.closest('#g-semanas .ley-btn');
+    if (bs) { const t = bs.dataset.serie; if (ocultosSemanas.has(t)) ocultosSemanas.delete(t); else if (ocultosSemanas.size &lt; Object.keys(H.TIPOS).length - 1) ocultosSemanas.add(t); poner('g-semanas', lineaSemanas(ultimaLista)); return; }
+    const b = ev.target.closest('#g-valores .ley-btn'); if (!b) return;
+    const t = b.dataset.serie;
+    if (ocultosValores.has(t)) ocultosValores.delete(t); else if (ocultosValores.size &lt; 3) ocultosValores.add(t);
+    poner('g-valores', lineaValores(ultimaLista));
+  });
+  /** API pública: Graficos.pintar(lista). */
+  window.Graficos = { pintar };
+})();
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+    </main>
+    <footer>
+      Generado con <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+    </footer>
+  </div>
+</div>
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+<script src="scripts/indice.js"> </script>
+</body>
+</html>

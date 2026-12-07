@@ -210,7 +210,7 @@ router.put('/api/usuarios/:id', asyncH(async (req, res) => {
 
 /**
  * POST /api/usuarios/:id/clave — Cambia la clave y cierra las sesiones abiertas de esa cuenta (salvo la propia). Solo un administrador puede hacerlo a otro administrador.
- * - Con `clave` en el cuerpo: fija esa contraseña (8 a 72 caracteres, letras y números, sin espacios). Solo obliga a cambiarla al ingresar si `cambiarAlIngresar` es true.
+ * - Con `clave` en el cuerpo: fija esa contraseña (8 a 72 caracteres, letras y números, sin espacios). Queda como definitiva: no se le pide a la persona cambiarla.
  *   Respuesta: { definida: true }.
  * - Sin `clave`: genera una temporal y obliga a cambiarla. Respuesta: { claveTemporal }.
  */
@@ -228,7 +228,7 @@ router.post('/api/usuarios/:id/clave', asyncH(async (req, res) => {
   // Quien no es administrador no puede restablecer la clave de una cuenta con permisos que él no tiene (así no se queda con ellos).
   if (req.usuario.rolCodigo !== 'administrador' && id !== req.usuario.id && actual.permisos.some((p) => !req.usuario.permisos.includes(p))) throw new ErrorApp(403, 'No puedes restablecer la clave de una cuenta con más permisos que los tuyos.');
   const clave = definida ? req.body.clave : auth.claveTemporal();
-  await db.query('UPDATE usuarios SET clave_hash = $2, debe_cambiar_clave = $3 WHERE id = $1', [id, await auth.hashear(clave), definida ? req.body.cambiarAlIngresar === true : true]);
+  await db.query('UPDATE usuarios SET clave_hash = $2, debe_cambiar_clave = $3 WHERE id = $1', [id, await auth.hashear(clave), !definida]);
   // Las sesiones abiertas de esa cuenta se cierran para que entre con la clave nueva.
   await db.query(`DELETE FROM sesiones WHERE (sess->>'uid')::int = $1 AND $1 <> $2`, [id, req.usuario.id]);
   res.json(definida ? { definida: true } : { claveTemporal: clave });

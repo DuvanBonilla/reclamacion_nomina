@@ -142,7 +142,7 @@
     const boton = modalClaveNueva.querySelector('[type="submit"]');
     boton.disabled = true;
     try {
-      await enviar(`/api/usuarios/${claveDe.dataset.id}/clave`, 'POST', { clave, cambiarAlIngresar: formClaveNueva.elements.cambiar.checked });
+      await enviar(`/api/usuarios/${claveDe.dataset.id}/clave`, 'POST', { clave });
       UI.cerrarModal(modalClaveNueva);
       UI.aviso(`Contraseña de ${claveDe.dataset.nombre} actualizada.`, 'ok', 3500);
     } catch (err) { UI.aviso(err.message, 'error', 4500); } finally { boton.disabled = false; }

@@ -130,7 +130,7 @@ const SECCIONES = [
   <li><strong>Roles:</strong> Administrador (acceso total); Costos (registra, edita, anula, exporta y aprueba en primer lugar; gestiona coordinadores); Nómina (consulta, exporta y aprueba después de Costos; no registra); y Coordinador (reservado para uso futuro).</li>
   <li><strong>Permisos:</strong> el rol funciona como plantilla; los permisos de Registro y Gestión pueden ajustarse por usuario. Los de Aprobación y Administración los define el rol.</li>
   <li><strong>Sedes:</strong> solo el administrador define a qué sedes accede cada usuario; si no se asigna ninguna, la persona verá el mensaje «Sin sede asignada».</li>
-  <li><strong>Cambiar la clave y desactivar:</strong> se realizan desde la lista de usuarios. Con el botón <em>Clave</em> el administrador escribe la contraseña nueva de la persona (opcionalmente le pide cambiarla al ingresar). El administrador no puede desactivarse a sí mismo ni retirarse el permiso de gestionar usuarios.</li>
+  <li><strong>Cambiar la clave y desactivar:</strong> se realizan desde la lista de usuarios. Con el botón <em>Clave</em> el administrador escribe la contraseña nueva de la persona y se la entrega; no se le pide cambiarla al ingresar. El administrador no puede desactivarse a sí mismo ni retirarse el permiso de gestionar usuarios.</li>
   <li><strong>Cambio de contraseña:</strong> las personas no la cambian por su cuenta: la define el administrador. Al cambiarla se cierran las sesiones abiertas de esa cuenta.</li>
 </ul>`,
   },

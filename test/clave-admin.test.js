@@ -21,8 +21,9 @@ test('el menú de usuario ya no tiene el enlace «Cambiar contraseña»', () => 
 
 test('la pantalla de Usuarios tiene el modal para escribir la contraseña y la ruta lo usa', () => {
   const vista = leer('views', 'usuarios', 'index.ejs');
-  assert.ok(vista.includes('id="form-clave-nueva"') && vista.includes('name="confirmar"') && vista.includes('name="cambiar"'));
-  assert.ok(leer('public', 'js', 'usuarios.js').includes('cambiarAlIngresar'), 'el JS envía la clave escrita');
+  assert.ok(vista.includes('id="form-clave-nueva"') && vista.includes('name="confirmar"'));
+  assert.ok(!vista.includes('name="cambiar"'), 'no hay interruptor para pedir el cambio: la clave escrita es la definitiva');
+  assert.ok(!leer('public', 'js', 'usuarios.js').includes('cambiarAlIngresar'), 'el JS ya no envía esa opción');
 });
 
 test('el formulario de crear usuario pide la contraseña (con confirmación) en vez de generar una temporal', () => {

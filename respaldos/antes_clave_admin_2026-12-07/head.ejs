@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es" data-base="<%= base %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= titulo %> · Novedades de nómina</title>
+  <link rel="icon" type="image/png" href="<%= base %>/static/img/favicon.png">
+  <link rel="stylesheet" href="<%= base %>/static/css/app.css">
+</head>
+<% const conNav = typeof sinNav === 'undefined' || !sinNav; %>
+<body class="<%= conNav ? '' : 'pagina-auth' %>">
+<%- sprite %>
+<% if (conNav) { %>
+<script type="application/json" id="datos-app"><%- datosJson %></script>
+<div class="shell">
+  <aside class="sidebar" aria-label="Navegación principal">
+    <a class="sb-logo" href="<%= base %>/" aria-label="Novedades de nómina, inicio"><img src="<%= base %>/static/img/logo-cargoban-icono-blanco.png" alt="Cargoban" width="228" height="240"></a>
+    <nav class="sb-nav" aria-label="Menú principal">
+      <a href="<%= base %>/" class="sb-item <%= activo === 'inicio' ? 'activo' : '' %>" aria-label="Inicio"><%- icon('home') %><span>Inicio</span></a>
+      <a href="<%= base %>/novedades" class="sb-item <%= activo === 'novedades' ? 'activo' : '' %>" aria-label="Novedades"><%- icon('file') %><span>Novedades</span></a>
+      <% if (tiene('gestionar_coordinadores')) { %>
+      <a href="<%= base %>/coordinadores" class="sb-item <%= activo === 'coordinadores' ? 'activo' : '' %>" aria-label="Coordinadores"><%- icon('user') %><span>Coordinadores</span></a>
+      <% } %>
+      <% if (tiene('gestionar_usuarios')) { %>
+      <div class="sb-grupo <%= activo === 'configuracion' || activo === 'ayuda' ? 'activo-grupo' : '' %>">
+        <button type="button" class="sb-item sb-grupo-btn <%= activo === 'configuracion' || activo === 'ayuda' ? 'activo' : '' %>" aria-haspopup="true" aria-expanded="false" aria-controls="sb-sub" aria-label="Configuración"><%- icon('settings') %><span>Configuración</span></button>
+        <div class="sb-sub" id="sb-sub" role="menu">
+          <a href="<%= base %>/configuracion" role="menuitem" class="sb-sub-item <%= activo === 'configuracion' ? 'activo' : '' %>"><%- icon('user') %><span>Usuarios</span></a>
+          <a href="<%= base %>/ayuda" role="menuitem" class="sb-sub-item <%= activo === 'ayuda' ? 'activo' : '' %>"><%- icon('info') %><span>Ayuda</span></a>
+        </div>
+      </div>
+      <% } else { %>
+      <a href="<%= base %>/ayuda" class="sb-item <%= activo === 'ayuda' ? 'activo' : '' %>" aria-label="Ayuda"><%- icon('info') %><span>Ayuda</span></a>
+      <% } %>
+    </nav>
+    <form action="<%= base %>/salir" method="post" class="sb-salir-form"><button class="sb-item sb-salir" type="submit" aria-label="Salir"><%- icon('logout') %><span>Salir</span></button></form>
+  </aside>
+
+  <div class="principal">
+    <header class="topbar">
+      <div class="topbar-titulo">
+        <h1><%= typeof encabezado !== 'undefined' && encabezado ? encabezado : titulo %></h1>
+        <% if (typeof subtitulo !== 'undefined' && subtitulo) { %><p id="subtitulo"><%= subtitulo %></p><% } %>
+      </div>
+      <div class="topbar-der">
+        <div class="menu-wrap" id="campana">
+          <button class="icon-btn icon-btn--lg" type="button" data-menu aria-haspopup="true" aria-expanded="false" aria-label="Notificaciones">
+            <%- icon('bell') %><span class="insignia" id="campana-n" hidden>0</span>
+          </button>
+          <div class="menu menu--notif" role="menu">
+            <p class="menu-titulo">Notificaciones</p>
+            <ul id="campana-lista"></ul>
+          </div>
+        </div>
+        <% if (sedes.length > 1) { %>
+        <div class="menu-wrap" id="sede-menu">
+          <button class="usuario-btn" type="button" data-menu aria-haspopup="true" aria-expanded="false" aria-label="Cambiar de sede">
+            <span class="avatar avatar--sm"><%- icon('shield') %></span>
+            <span class="usuario-btn-txt"><%= usuario.sede %></span>
+            <%- icon('chevdown', 'chev') %>
+          </button>
+          <div class="menu menu--sede" role="menu">
+            <p class="menu-titulo">Sede de trabajo</p>
+            <form action="<%= base %>/sede" method="post">
+              <input type="hidden" name="volver" value="<%= ruta.split('/').slice(0, 2).join('/') %>">
+              <% sedes.forEach((s) => { %><button class="menu-enlace<%= s.id === usuario.sedeId ? ' menu-enlace--activo' : '' %>" type="submit" name="sedeId" value="<%= s.id %>"><%- icon(s.id === usuario.sedeId ? 'check' : 'shield') %> <%= s.nombre %></button><% }) %>
+            </form>
+          </div>
+        </div>
+        <% } else { %>
+        <div class="usuario-btn usuario-btn--fijo" title="Sede de trabajo">
+          <span class="avatar avatar--sm"><%- icon('shield') %></span>
+          <span class="usuario-btn-txt"><%= usuario.sede %></span>
+        </div>
+        <% } %>
+        <div class="menu-wrap">
+          <button class="usuario-btn" type="button" data-menu aria-haspopup="true" aria-expanded="false" aria-label="Mi cuenta: <%= usuario.rol %>">
+            <span class="avatar avatar--sm"><%- icon('user') %></span>
+            <span class="usuario-btn-txt"><%= usuario.rol %></span>
+            <%- icon('chevdown', 'chev') %>
+          </button>
+          <div class="menu menu--usuario" role="menu">
+            <div class="menu-persona"><strong><%= usuario.nombre %></strong><span><%= usuario.correo %></span><span class="menu-zona"><%- icon('shield') %> Zona: <%= usuario.zona %></span></div>
+            <a class="menu-enlace" href="<%= base %>/cambiar-clave"><%- icon('key') %> Cambiar contraseña</a>
+            <form action="<%= base %>/salir" method="post"><button class="menu-salir" type="submit"><%- icon('logout') %> Cerrar sesión</button></form>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="contenido" tabindex="-1" class="contenido contenido--<%= typeof activo !== 'undefined' && activo ? activo : 'otra' %>">
+<% } else { %>
+<main>
+<% } %>

@@ -151,27 +151,31 @@ const duplicado = (err) => {
 };
 
 /**
- * POST /api/usuarios — Crea un usuario con clave temporal (debe cambiarla al ingresar).
- * Cuerpo: ver leer() + sinAcceso (solo coordinador: queda sin clave válida, solo para la lista).
- * Respuesta 201: { usuario: id, claveTemporal } (claveTemporal null si sinAcceso).
+ * POST /api/usuarios — Crea un usuario con la contraseña que escribe el administrador (8 a 72 caracteres, letras y números, sin espacios).
+ * No se le pide a la persona cambiarla al ingresar.
+ * Cuerpo: ver leer() + clave + sinAcceso (solo coordinador: queda sin clave válida, solo para la lista; en ese caso no lleva clave).
+ * Respuesta 201: { usuario: id }.
  */
 router.post('/api/usuarios', asyncH(async (req, res) => {
   V.objeto(req.body, 'Los datos');
-  const clave = auth.claveTemporal();
-  const hash = await auth.hashear(clave);
+  const hash = typeof req.body.clave === 'string' && req.body.clave.length <= 200 ? await auth.hashear(req.body.clave) : null;
   let sinAcceso = false;
   try {
     const id = await db.withTransaction(async (c) => {
       const d = await leer(c, req.usuario, req.body);
       // Coordinador sin acceso: solo figura en la lista de coordinadores. '!' no es un hash válido, así que nadie puede ingresar con esa cuenta.
       sinAcceso = d.rol === 'coordinador' && req.body.sinAcceso === true;
+      if (!sinAcceso) {
+        const problema = auth.validarClave(req.body.clave);
+        if (problema) throw new ErrorApp(400, problema);
+      }
       const { rows } = await c.query(
-        `INSERT INTO usuarios (nombre, usuario, correo, clave_hash, rol, zona_id, activo, debe_cambiar_clave) VALUES ($1,$2,$3,$4,$5,$6,$7,true) RETURNING id`,
+        `INSERT INTO usuarios (nombre, usuario, correo, clave_hash, rol, zona_id, activo, debe_cambiar_clave) VALUES ($1,$2,$3,$4,$5,$6,$7,false) RETURNING id`,
         [d.nombre, d.usuario, d.correo, sinAcceso ? '!' : hash, d.rol, d.zonaId, d.activo]);
       await guardarPermisos(c, rows[0].id, d.permisos);
       return rows[0].id;
     });
-    res.status(201).json({ usuario: id, claveTemporal: sinAcceso ? null : clave });
+    res.status(201).json({ usuario: id });
   } catch (err) { throw duplicado(err); }
 }));
 
@@ -205,23 +209,29 @@ router.put('/api/usuarios/:id', asyncH(async (req, res) => {
 }));
 
 /**
- * POST /api/usuarios/:id/clave — Restablece la clave: genera una temporal, obliga a cambiarla
- * y cierra las sesiones abiertas de esa cuenta (salvo la propia). Solo un administrador puede hacerlo a otro administrador.
- * Respuesta: { claveTemporal }.
+ * POST /api/usuarios/:id/clave — Cambia la clave y cierra las sesiones abiertas de esa cuenta (salvo la propia). Solo un administrador puede hacerlo a otro administrador.
+ * - Con `clave` en el cuerpo: fija esa contraseña (8 a 72 caracteres, letras y números, sin espacios). Solo obliga a cambiarla al ingresar si `cambiarAlIngresar` es true.
+ *   Respuesta: { definida: true }.
+ * - Sin `clave`: genera una temporal y obliga a cambiarla. Respuesta: { claveTemporal }.
  */
 router.post('/api/usuarios/:id/clave', asyncH(async (req, res) => {
   const id = idUrl(req);
+  const definida = req.body && req.body.clave !== undefined;
+  if (definida) {
+    const problema = auth.validarClave(req.body.clave);
+    if (problema) throw new ErrorApp(400, problema);
+  }
   const actual = (await db.query(`SELECT u.rol, COALESCE(array_agg(p.permiso) FILTER (WHERE p.permiso IS NOT NULL), '{}') AS permisos
                                     FROM usuarios u LEFT JOIN usuario_permisos p ON p.usuario_id = u.id WHERE u.id = $1 GROUP BY u.id`, [id])).rows[0];
   if (!actual) throw new ErrorApp(404, 'El usuario no existe.');
   if (actual.rol === 'administrador' && req.usuario.rolCodigo !== 'administrador') throw new ErrorApp(403, 'Solo un administrador puede restablecer esa clave.');
   // Quien no es administrador no puede restablecer la clave de una cuenta con permisos que él no tiene (así no se queda con ellos).
   if (req.usuario.rolCodigo !== 'administrador' && id !== req.usuario.id && actual.permisos.some((p) => !req.usuario.permisos.includes(p))) throw new ErrorApp(403, 'No puedes restablecer la clave de una cuenta con más permisos que los tuyos.');
-  const clave = auth.claveTemporal();
-  await db.query('UPDATE usuarios SET clave_hash = $2, debe_cambiar_clave = true WHERE id = $1', [id, await auth.hashear(clave)]);
+  const clave = definida ? req.body.clave : auth.claveTemporal();
+  await db.query('UPDATE usuarios SET clave_hash = $2, debe_cambiar_clave = $3 WHERE id = $1', [id, await auth.hashear(clave), definida ? req.body.cambiarAlIngresar === true : true]);
   // Las sesiones abiertas de esa cuenta se cierran para que entre con la clave nueva.
   await db.query(`DELETE FROM sesiones WHERE (sess->>'uid')::int = $1 AND $1 <> $2`, [id, req.usuario.id]);
-  res.json({ claveTemporal: clave });
+  res.json(definida ? { definida: true } : { claveTemporal: clave });
 }));
 
 /**

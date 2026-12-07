@@ -1,0 +1,93 @@
+<%- include('../partials/head') %>
+<div class="barra-acciones reveal">
+  <div class="acciones">
+    <button class="btn btn-primary" type="button" id="nuevo-usuario"><%- icon('plus', 'btn-icon') %> Nuevo usuario</button>
+  </div>
+</div>
+
+<section class="card reveal" style="--i:1">
+  <div class="tabla-head">
+    <div class="buscador buscador--ancho"><%- icon('search', 'buscador-icono') %><input type="search" id="buscar-usuario" placeholder="Buscar por nombre, usuario o correo" aria-label="Buscar usuario"></div>
+    <select id="filtro-rol" class="select-corto" aria-label="Filtrar por rol"><option value="">Todos los roles</option><option>Administrador</option><option>Coordinador</option><option>Costos</option><option>Nómina</option></select>
+  </div>
+  <div class="tabla-wrap">
+    <table class="tabla tabla--usuarios">
+      <thead><tr><th>Usuario</th><th>Rol</th><th>Zona</th><th>Permisos</th><th>Estado</th><th class="col-acc">Acciones</th></tr></thead>
+      <tbody id="tabla-usuarios">
+        <% usuarios.forEach((u) => { %>
+        <tr data-id="<%= u.id %>" data-nombre="<%= u.nombre %>" data-codigo="<%= u.codigo %>" data-correo="<%= u.correo %>" data-rol="<%= u.rol %>" data-zona="<%= u.zona %>" data-activo="<%= u.activo %>" data-permisos="<%= u.permisos.join(',') %>">
+          <td><div class="persona"><span class="avatar"><%= u.nombre.split(' ').slice(0,2).map((p) => p[0]).join('') %></span><div><strong><%= u.nombre %></strong><small><%= u.codigo %> · <%= u.correo %></small></div></div></td>
+          <td><span class="pill pill--rol"><%= u.rol %></span></td>
+          <td><%= u.zona %></td>
+          <td><span class="pill pill--muted" data-permisos-txt><%= u.permisos.filter((c) => PERMISOS.some((p) => p.codigo === c)).length %> de <%= PERMISOS.length %></span></td>
+          <td><span class="pill <%= u.activo ? 'pill--ok' : 'pill--muted' %>" data-estado><%= u.activo ? 'Activo' : 'Desactivado' %></span></td>
+          <td class="col-acc"><div class="acc">
+            <button class="btn-acc" type="button" data-editar><%- icon('edit') %><span>Editar</span></button>
+            <button class="btn-acc" type="button" data-clave><%- icon('key') %><span>Clave</span></button>
+            <button class="btn-acc" type="button" data-alternar><%- icon('ban') %><span><%= u.activo ? 'Desactivar' : 'Activar' %></span></button>
+          </div></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<script type="application/json" id="plantillas-roles"><%- JSON.stringify(Object.fromEntries(Object.values(ROLES).map((r) => [r.nombre, r.permisos]))) %></script>
+<dialog class="modal" id="modal-usuario" aria-labelledby="usr-titulo">
+  <div class="modal-panel modal-panel--lg">
+    <header class="modal-head"><div><p class="eyebrow" id="usr-eyebrow">Cuenta</p><h2 id="usr-titulo">Nuevo usuario</h2></div><button class="icon-btn" type="button" data-cerrar aria-label="Cerrar"><%- icon('x') %></button></header>
+    <form class="modal-body" id="form-usuario" novalidate autocomplete="off">
+      <div class="grid-2">
+        <label class="field" data-campo="nombre"><span>Nombre completo</span><input name="nombre" maxlength="120" required><em class="field-error">Indica el nombre (solo letras, mínimo 3).</em></label>
+        <label class="field" data-campo="codigo"><span>Usuario de acceso</span><input name="codigo" maxlength="40" pattern="[A-Za-z0-9._\-]{3,40}" required><em class="field-error">Indica el usuario.</em></label>
+        <label class="field" data-campo="correo"><span>Correo</span><input type="email" name="correo" maxlength="160" required><em class="field-error">Escribe un correo válido.</em></label>
+        <label class="field" data-campo="rol"><span>Rol</span><select name="rol" required><option value="">Selecciona</option><option>Administrador</option><option>Coordinador</option><option>Costos</option><option>Nómina</option></select><em class="field-error">Selecciona el rol.</em></label>
+        <label class="field" data-campo="zona" id="usr-zona-wrap"><span>Zona</span><select name="zona"><option value="">Selecciona</option><% zonas.forEach((z) => { %><option><%= z %></option><% }) %></select><em class="field-error">El Coordinador necesita una zona.</em></label>
+        <label class="field" id="usr-clave-wrap"><span>Contraseña temporal</span><input type="text" name="clave" placeholder="Se genera al guardar y se muestra una sola vez" disabled></label>
+      </div>
+      <p class="permisos-ayuda">Qué novedades puede consultar se define por el rol: el Coordinador ve solo las de su zona; los demás roles ven todas las de las sedes a las que tienen acceso (sección Sedes, la asigna solo el Administrador). Un usuario sin ninguna sede no puede usar el aplicativo.</p>
+      <fieldset class="permisos" id="usr-permisos">
+        <legend><span>Permisos</span><button class="btn btn-light btn-sm" type="button" id="usr-plantilla"><%- icon('refresh', 'btn-icon') %> Aplicar plantilla del rol</button></legend>
+        <p class="permisos-ayuda">El rol carga una plantilla de permisos. Puedes ajustar cualquiera de estos permisos para este usuario. La aprobación y la administración las define el rol.</p>
+        <div class="permisos-grid">
+        <% [...new Set(PERMISOS.map((p) => p.grupo))].forEach((g) => { %>
+          <div class="permisos-grupo<%= (g === 'Aprobación' || g === 'Administración') ? ' permisos-grupo--fijo' : '' %>"><p><%= g %></p>
+          <% PERMISOS.filter((p) => p.grupo === g).forEach((p) => { %>
+            <% const fijo = p.grupo === 'Aprobación' || p.grupo === 'Administración'; %>
+            <label class="check<%= fijo ? ' check--fijo' : '' %>"><input type="checkbox" name="permiso" value="<%= p.codigo %>"<%- fijo ? ' data-fijo disabled' : '' %>><span><%= p.nombre %></span></label>
+          <% }) %>
+          </div>
+        <% }) %>
+        </div>
+      </fieldset>
+      <label class="check" id="usr-sinacceso-wrap" hidden><input type="checkbox" name="sinacceso"><span>Sin acceso al sistema: solo aparece en la lista de coordinadores (no puede iniciar sesión)</span></label>
+      <label class="switch"><input type="checkbox" name="activo" checked><span class="switch-pista"></span><span>Cuenta activa</span></label>
+    </form>
+    <footer class="modal-foot"><button class="btn btn-light" type="button" data-cerrar>Cancelar</button><button class="btn btn-primary" type="submit" form="form-usuario"><%- icon('check', 'btn-icon') %> Guardar</button></footer>
+  </div>
+</dialog>
+<dialog class="modal" id="modal-clave" aria-labelledby="clave-titulo">
+  <div class="modal-panel modal-panel--md">
+    <header class="modal-head"><div><p class="eyebrow" id="clave-eyebrow">Contraseña temporal</p><h2 id="clave-titulo">Entrégala a la persona</h2></div><button class="icon-btn" type="button" data-cerrar aria-label="Cerrar"><%- icon('x') %></button></header>
+    <div class="modal-body">
+      <p class="permisos-ayuda">Esta contraseña se muestra <strong>una sola vez</strong>. La persona deberá cambiarla al ingresar.</p>
+      <div class="clave-caja"><code id="clave-valor"></code><button class="btn btn-light btn-sm" type="button" id="clave-copiar"><%- icon('copy', 'btn-icon') %> Copiar</button></div>
+    </div>
+    <footer class="modal-foot"><button class="btn btn-primary" type="button" data-cerrar>Listo</button></footer>
+  </div>
+</dialog>
+<dialog class="modal" id="modal-clave-nueva" aria-labelledby="clave-nueva-titulo">
+  <div class="modal-panel modal-panel--md">
+    <header class="modal-head"><div><p class="eyebrow" id="clave-nueva-eyebrow">Cuenta</p><h2 id="clave-nueva-titulo">Cambiar contraseña</h2></div><button class="icon-btn" type="button" data-cerrar aria-label="Cerrar"><%- icon('x') %></button></header>
+    <form class="modal-body" id="form-clave-nueva" novalidate autocomplete="off">
+      <p class="permisos-ayuda">Escribe la contraseña que le entregarás a la persona: mínimo 8 caracteres, con letras y números, sin espacios. Sus sesiones abiertas se cerrarán.</p>
+      <label class="field" data-campo="clave"><span>Contraseña nueva</span><input name="clave" type="password" autocomplete="new-password" maxlength="72" required><em class="field-error" data-error-clave>Revisa la contraseña.</em></label>
+      <label class="field" data-campo="confirmar"><span>Confirmar contraseña</span><input name="confirmar" type="password" autocomplete="new-password" maxlength="72" required><em class="field-error">La confirmación no coincide.</em></label>
+      <label class="switch"><input type="checkbox" name="cambiar"><span class="switch-pista"></span><span>Pedir que la cambie al ingresar</span></label>
+    </form>
+    <footer class="modal-foot"><button class="btn btn-light" type="button" data-cerrar>Cancelar</button><button class="btn btn-primary" type="submit" form="form-clave-nueva"><%- icon('check', 'btn-icon') %> Guardar contraseña</button></footer>
+  </div>
+</dialog>
+<%- include('../partials/foot') %>

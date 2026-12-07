@@ -13,7 +13,7 @@ const SECCIONES = [
   {
     id: 'primeros-pasos', titulo: 'Primeros pasos', icono: 'home',
     html: `
-<p>El ingreso se realiza con el <strong>usuario</strong> y la <strong>clave</strong> asignados. La clave inicial es temporal: el sistema solicita cambiarla antes de continuar. En caso de olvido, el administrador puede restablecerla.</p>
+<p>El ingreso se realiza con el <strong>usuario</strong> y la <strong>clave</strong> que entrega el administrador. Para cambiarla o en caso de olvido, se solicita al administrador.</p>
 <ul>
   <li><strong>Sede:</strong> el aplicativo opera con una sola sede a la vez (Santa Marta o Urabá). Solo se muestran las sedes que el administrador haya asignado; cuando hay más de una, se cambia desde el selector de la barra superior.</li>
   <li><strong>Inicio:</strong> presenta un resumen de la sede activa con indicadores, gráficas y los pendientes.</li>
@@ -126,12 +126,12 @@ const SECCIONES = [
     id: 'usuarios', titulo: 'Usuarios y permisos (Configuración)', icono: 'settings', ver: ['gestionar_usuarios'],
     html: `
 <ul>
-  <li><strong>Crear usuario:</strong> el sistema entrega una clave temporal por única vez; la persona debe cambiarla al ingresar.</li>
+  <li><strong>Crear usuario:</strong> el administrador escribe la contraseña al crear la cuenta (mínimo 8 caracteres, con letras y números) y se la entrega a la persona. No se le pide cambiarla al ingresar.</li>
   <li><strong>Roles:</strong> Administrador (acceso total); Costos (registra, edita, anula, exporta y aprueba en primer lugar; gestiona coordinadores); Nómina (consulta, exporta y aprueba después de Costos; no registra); y Coordinador (reservado para uso futuro).</li>
   <li><strong>Permisos:</strong> el rol funciona como plantilla; los permisos de Registro y Gestión pueden ajustarse por usuario. Los de Aprobación y Administración los define el rol.</li>
   <li><strong>Sedes:</strong> solo el administrador define a qué sedes accede cada usuario; si no se asigna ninguna, la persona verá el mensaje «Sin sede asignada».</li>
-  <li><strong>Restablecer clave y desactivar:</strong> se realizan desde la lista de usuarios. El administrador no puede desactivarse a sí mismo ni retirarse el permiso de gestionar usuarios.</li>
-  <li><strong>Cambio de contraseña:</strong> cuando una persona modifica su clave, se cierran sus demás sesiones abiertas.</li>
+  <li><strong>Cambiar la clave y desactivar:</strong> se realizan desde la lista de usuarios. Con el botón <em>Clave</em> el administrador escribe la contraseña nueva de la persona (opcionalmente le pide cambiarla al ingresar). El administrador no puede desactivarse a sí mismo ni retirarse el permiso de gestionar usuarios.</li>
+  <li><strong>Cambio de contraseña:</strong> las personas no la cambian por su cuenta: la define el administrador. Al cambiarla se cierran las sesiones abiertas de esa cuenta.</li>
 </ul>`,
   },
 ];

@@ -74,15 +74,21 @@ router.post('/sede', requerirLogin, asyncH(async (req, res) => {
   req.session.save(() => res.redirect(volverA(req)));
 }));
 
-/** GET /cambiar-clave: formulario (obligatorio la primera vez, cuando la clave es temporal). */
-router.get('/cambiar-clave', requerirLogin, (req, res) =>
-  res.render('auth/cambiar-clave', { titulo: 'Cambiar contraseña', sinNav: true, error: null, forzado: req.usuario.debeCambiarClave }));
+/**
+ * GET /cambiar-clave: formulario solo para estrenar una clave temporal (cambio obligatorio). La persona ya no cambia su clave por su cuenta:
+ * la define un administrador en Configuración > Usuarios, así que sin cambio pendiente se vuelve al inicio.
+ */
+router.get('/cambiar-clave', requerirLogin, (req, res) => {
+  if (!req.usuario.debeCambiarClave) return res.redirect('/');
+  res.render('auth/cambiar-clave', { titulo: 'Cambiar contraseña', sinNav: true, error: null, forzado: true });
+});
 
 /**
  * POST /cambiar-clave: exige la contraseña actual, que la nueva cumpla la regla (8-72, letras y números, sin espacios),
  * que coincida con su confirmación y que sea distinta de la actual. Al guardar quita la marca de «debe cambiar clave» y cierra las demás sesiones abiertas de esa cuenta.
  */
 router.post('/cambiar-clave', requerirLogin, asyncH(async (req, res) => {
+  if (!req.usuario.debeCambiarClave) return res.status(403).send('El cambio de contraseña lo realiza un administrador desde Configuración.');
   const { actual = '', nueva = '', confirmar = '' } = req.body;
   /**
    * Vuelve a mostrar el formulario de cambio de clave con un mensaje de error (400).

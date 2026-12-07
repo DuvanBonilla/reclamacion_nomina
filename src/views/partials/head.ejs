@@ -81,7 +81,6 @@
           </button>
           <div class="menu menu--usuario" role="menu">
             <div class="menu-persona"><strong><%= usuario.nombre %></strong><span><%= usuario.correo %></span><span class="menu-zona"><%- icon('shield') %> Zona: <%= usuario.zona %></span></div>
-            <a class="menu-enlace" href="<%= base %>/cambiar-clave"><%- icon('key') %> Cambiar contraseña</a>
             <form action="<%= base %>/salir" method="post"><button class="menu-salir" type="submit"><%- icon('logout') %> Cerrar sesión</button></form>
           </div>
         </div>

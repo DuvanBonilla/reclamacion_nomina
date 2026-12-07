@@ -45,7 +45,8 @@
         <label class="field" data-campo="correo"><span>Correo</span><input type="email" name="correo" maxlength="160" required><em class="field-error">Escribe un correo válido.</em></label>
         <label class="field" data-campo="rol"><span>Rol</span><select name="rol" required><option value="">Selecciona</option><option>Administrador</option><option>Coordinador</option><option>Costos</option><option>Nómina</option></select><em class="field-error">Selecciona el rol.</em></label>
         <label class="field" data-campo="zona" id="usr-zona-wrap"><span>Zona</span><select name="zona"><option value="">Selecciona</option><% zonas.forEach((z) => { %><option><%= z %></option><% }) %></select><em class="field-error">El Coordinador necesita una zona.</em></label>
-        <label class="field" id="usr-clave-wrap"><span>Contraseña temporal</span><input type="text" name="clave" placeholder="Se genera al guardar y se muestra una sola vez" disabled></label>
+        <label class="field" data-campo="clave" data-solo-crear><span>Contraseña</span><input type="password" name="clave" autocomplete="new-password" maxlength="72" placeholder="8 o más, con letras y números"><em class="field-error">Mínimo 8 caracteres, con letras y números, sin espacios.</em></label>
+        <label class="field" data-campo="confirmar" data-solo-crear><span>Confirmar contraseña</span><input type="password" name="confirmar" autocomplete="new-password" maxlength="72"><em class="field-error">La confirmación no coincide.</em></label>
       </div>
       <p class="permisos-ayuda">Qué novedades puede consultar se define por el rol: el Coordinador ve solo las de su zona; los demás roles ven todas las de las sedes a las que tienen acceso (sección Sedes, la asigna solo el Administrador). Un usuario sin ninguna sede no puede usar el aplicativo.</p>
       <fieldset class="permisos" id="usr-permisos">
@@ -76,6 +77,18 @@
       <div class="clave-caja"><code id="clave-valor"></code><button class="btn btn-light btn-sm" type="button" id="clave-copiar"><%- icon('copy', 'btn-icon') %> Copiar</button></div>
     </div>
     <footer class="modal-foot"><button class="btn btn-primary" type="button" data-cerrar>Listo</button></footer>
+  </div>
+</dialog>
+<dialog class="modal" id="modal-clave-nueva" aria-labelledby="clave-nueva-titulo">
+  <div class="modal-panel modal-panel--md">
+    <header class="modal-head"><div><p class="eyebrow" id="clave-nueva-eyebrow">Cuenta</p><h2 id="clave-nueva-titulo">Cambiar contraseña</h2></div><button class="icon-btn" type="button" data-cerrar aria-label="Cerrar"><%- icon('x') %></button></header>
+    <form class="modal-body" id="form-clave-nueva" novalidate autocomplete="off">
+      <p class="permisos-ayuda">Escribe la contraseña que le entregarás a la persona: mínimo 8 caracteres, con letras y números, sin espacios. Sus sesiones abiertas se cerrarán.</p>
+      <label class="field" data-campo="clave"><span>Contraseña nueva</span><input name="clave" type="password" autocomplete="new-password" maxlength="72" required><em class="field-error" data-error-clave>Revisa la contraseña.</em></label>
+      <label class="field" data-campo="confirmar"><span>Confirmar contraseña</span><input name="confirmar" type="password" autocomplete="new-password" maxlength="72" required><em class="field-error">La confirmación no coincide.</em></label>
+      <label class="switch"><input type="checkbox" name="cambiar"><span class="switch-pista"></span><span>Pedir que la cambie al ingresar</span></label>
+    </form>
+    <footer class="modal-foot"><button class="btn btn-light" type="button" data-cerrar>Cancelar</button><button class="btn btn-primary" type="submit" form="form-clave-nueva"><%- icon('check', 'btn-icon') %> Guardar contraseña</button></footer>
   </div>
 </dialog>
 <%- include('../partials/foot') %>

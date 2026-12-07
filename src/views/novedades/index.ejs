@@ -8,8 +8,8 @@
   </div>
   <div class="acciones acciones--fin">
   <%- include('../partials/periodo', { compacta: true }) %>
-  <% if (tiene('exportar') && usuario.rolCodigo === 'administrador') { %><button class="btn btn-light" type="button" data-exportar><%- icon('sheet', 'btn-icon') %> Exportar excel grupal</button><% } %>
-  <% if (tiene('exportar') && ['Costos', 'Nómina'].includes(usuario.rol)) { %><button class="btn btn-light" type="button" data-exportar="trabajadores" title="Una sola hoja con una fila por trabajador"><%- icon('sheetuser', 'btn-icon') %> Exportar excel individual</button><% } %>
+  <% if (usuario.rolCodigo === 'administrador') { %><button class="btn btn-light" type="button" data-exportar><%- icon('sheet', 'btn-icon') %> Exportar excel grupal</button><% } %>
+  <% if (usuario.rolCodigo !== 'administrador') { %><button class="btn btn-light" type="button" data-exportar="trabajadores" title="Una sola hoja con una fila por trabajador"><%- icon('sheetuser', 'btn-icon') %> Exportar excel individual</button><% } %>
   </div>
 </div>
 

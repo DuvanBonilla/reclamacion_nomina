@@ -4,7 +4,6 @@
 const { Router } = require('express');
 const ExcelJS = require('exceljs');
 const db = require('../../config/db');
-const { requerirPermiso } = require('../../middlewares/auth');
 const { asyncH } = require('../../utils/errores');
 const repo = require('../novedades/novedades.repo');
 const { hoyBogota } = require('../../utils/validar');
@@ -112,7 +111,7 @@ function totalesPorTipo(ws, filas, kTipo, kValor, kEtiqueta) {
 
 /**
  * POST /exportar — Genera y descarga el .xlsx de las novedades indicadas (las que el usuario tiene filtradas).
- * Requiere el permiso 'exportar'. Cuerpo:
+ * No requiere permiso: cualquier persona con sesión puede exportar (el Excel grupal solo el administrador). Cuerpo:
  * - ids: lista separada por comas (máx. 100000, ver MAX_IDS), en el orden de la tabla de la pantalla (el Excel sale en ese orden).
  * - tipo (opcional): solo los grupos de ese tipo, en ambos modos.
  * - modo = 'trabajadores' (opcional): una sola hoja con una fila por trabajador; con q, estado y adjunto se filtra fila por fila
@@ -121,7 +120,7 @@ function totalesPorTipo(ws, filas, kTipo, kValor, kEtiqueta) {
  * Hoja «Datos»: una fila por grupo (v_excel_datos). Hoja «RDT»: una fila por movimiento/trabajador (v_excel_rdt), más una fila
  * «Solo adjunto» por cada grupo sin trabajadores. Respuesta: archivo novedades_AAAA-MM-DD.xlsx.
  */
-router.post('/exportar', requerirPermiso('exportar'), asyncH(async (req, res) => {
+router.post('/exportar', asyncH(async (req, res) => {
   // El Excel grupal (hojas Datos y RDT) es solo del Administrador; los demás roles solo exportan el individual.
   if (req.body.modo !== 'trabajadores' && req.usuario.rolCodigo !== 'administrador') return res.status(403).send('El Excel grupal es solo para el administrador.');
   const pedidos = String(req.body.ids || '').split(',').map(Number).filter((n) => Number.isSafeInteger(n) && n > 0).slice(0, MAX_IDS);

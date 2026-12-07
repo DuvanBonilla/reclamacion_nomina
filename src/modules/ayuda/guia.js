@@ -103,11 +103,11 @@ const SECCIONES = [
 </ul>`,
   },
   {
-    id: 'excel', titulo: 'Exportar a Excel', icono: 'sheet', ver: ['exportar'],
+    id: 'excel', titulo: 'Exportar a Excel', icono: 'sheet',
     html: `
 <ul>
   <li>El archivo respeta los <strong>filtros activos</strong>: incluye exactamente lo que se visualiza en pantalla (hasta 100.000 novedades).</li>
-  <li><strong>Individual:</strong> una fila por trabajador, con el estado de cada fila. Está disponible para Costos y Nómina. El comentario corresponde siempre a la última columna.</li>
+  <li><strong>Individual:</strong> una fila por trabajador, con el estado de cada fila. Está disponible para todos los roles, excepto el administrador, que usa el grupal. El comentario corresponde siempre a la última columna.</li>
   <li><strong>Grupal:</strong> libro con las hojas <em>Datos</em> (una fila por grupo) y <em>RDT</em> (una fila por movimiento). Es de uso exclusivo del administrador.</li>
   <li>Las fechas se expresan en hora de Bogotá y solo se exportan las novedades de la sede activa.</li>
 </ul>`,

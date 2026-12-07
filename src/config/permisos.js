@@ -24,7 +24,6 @@ const PERMISOS = [
   { codigo: 'editar', nombre: 'Editar novedades', grupo: 'Gestión' },
   { codigo: 'eliminar', nombre: 'Eliminar (anular) novedades', grupo: 'Gestión' },
   { codigo: 'reabrir', nombre: 'Reabrir novedades completadas', grupo: 'Gestión' },
-  { codigo: 'exportar', nombre: 'Exportar a Excel', grupo: 'Gestión' },
   { codigo: 'gestionar_usuarios', nombre: 'Gestionar usuarios y permisos', grupo: 'Administración' },
   { codigo: 'gestionar_coordinadores', nombre: 'Gestionar la lista de coordinadores', grupo: 'Administración' },
   { codigo: 'sede_santa_marta', nombre: 'Acceso a la sede Santa Marta', grupo: 'Sedes' },
@@ -55,15 +54,15 @@ const PERMISOS_VISIBLES = PERMISOS.filter((p) => !TIPOS_SIN_OFRECER.some((t) => 
 
 /**
  * Roles y su plantilla de permisos. Clave = valor guardado en `usuarios.rol`; `nombre` es lo que se muestra.
- * - Administrador: todo. - Costos: registra, edita, anula, exporta y aprueba primero (no gestiona usuarios).
- * - Nómina: consulta, exporta y aprueba después de Costos (no registra ni gestiona usuarios). - Coordinador: registra los 6 tipos de novedad (no edita, anula ni reabre) y ve su zona.
+ * - Administrador: todo. - Costos: registra, edita, anula y aprueba primero (no gestiona usuarios).
+ * - Nómina: consulta y aprueba después de Costos (no registra ni gestiona usuarios). - Coordinador: registra los 6 tipos de novedad (no edita, anula ni reabre) y ve su zona.
  * @type {Record<string, {nombre: string, permisos: string[]}>}
  */
 const ROLES = {
   administrador: { nombre: 'Administrador', permisos: CODIGOS },
   coordinador: { nombre: 'Coordinador', permisos: [...REGISTRO] },
-  costos: { nombre: 'Costos', permisos: [...REGISTRO, 'aprobar_costos', 'editar', 'eliminar', 'exportar', 'gestionar_coordinadores'] },
-  nomina: { nombre: 'Nómina', permisos: ['aprobar_nomina', 'exportar'] },
+  costos: { nombre: 'Costos', permisos: [...REGISTRO, 'aprobar_costos', 'editar', 'eliminar', 'gestionar_coordinadores'] },
+  nomina: { nombre: 'Nómina', permisos: ['aprobar_nomina'] },
 };
 
 /**

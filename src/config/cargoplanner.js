@@ -15,7 +15,7 @@ module.exports = {
     servicioCodigo: 'code',
     servicioNombre: 'name',
     tareaNombre: 'name', // la tarea que agrupa los servicios (subtareas) en la lista del buscador
-    trabajadorCodigo: 'code',
+    trabajadorCodigo: 'payroll_code',
     trabajadorNombre: 'name',
     trabajadorSede: 'id_site',   // sede del trabajador: solo se ofrecen los de la sede del usuario
     trabajadorEstado: 'status',

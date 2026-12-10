@@ -1,6 +1,7 @@
 # Novedades de nómina
 
 Aplicación web para registrar, aprobar y consultar novedades de nómina. Cada novedad se aprueba en orden: primero Costos y luego Nómina. Los servicios y trabajadores se consultan, solo lectura, en Cargoplanner.
+# build
 
 ## Tecnologías
 

@@ -87,7 +87,25 @@ async function normalizar(d, sede, previos) {
         if (!['sale', 'entra'].includes(x.sentido)) throw bad(`${etiqueta}: indica si cada trabajador sale o entra.`);
         const t = unico(trabajador(x.codigo), x);
         const comentario = V.texto(x.comentario, { campo: `${etiqueta}: el comentario de ${t.nombre}`, max: 200, unaLinea: true });
-        return { sentido: x.sentido, servicio: servicioDe(x), t, comentario: comentario || null };
+        // Valores ligados (opcional): «par» y «valor» llegan juntos; sin ellos la fila queda como siempre (sin valor).
+        const ligada = x.par !== undefined && x.par !== null && x.par !== '';
+        if (!ligada && x.valor !== undefined && x.valor !== null && x.valor !== '') throw bad(`${etiqueta}: el valor de ${t.nombre} necesita estar ligado a otro trabajador.`);
+        let par = null, valor = null;
+        if (ligada) {
+          par = Number(x.par);
+          if (!Number.isInteger(par) || par < 1 || par > 200) throw bad(`${etiqueta}: la pareja de ${t.nombre} no es válida.`);
+          valor = dinero(x.valor, `${etiqueta}: el valor de ${t.nombre}`);
+        }
+        return { sentido: x.sentido, servicio: servicioDe(x), t, comentario: comentario || null, par, valor };
+      });
+      // Cada pareja tiene exactamente un trabajador que sale y uno o varios que entran. Lo que entra debe sumar lo mismo que el valor de quien sale
+      // (con un solo «entra», el mismo valor; con varios, el valor de quien sale repartido entre ellos). Se compara en centavos.
+      const pares = new Map();
+      detalles.filter((d) => d.par !== null).forEach((d) => { const p = pares.get(d.par) || { sale: [], entra: [] }; p[d.sentido].push(d); pares.set(d.par, p); });
+      pares.forEach((p) => {
+        if (p.sale.length !== 1 || !p.entra.length) throw bad(`${etiqueta}: cada valor ligado necesita un trabajador que sale y al menos uno que entra.`);
+        const centavos = (v) => Math.round(v * 100);
+        if (p.entra.reduce((t, d) => t + centavos(d.valor), 0) !== centavos(p.sale[0].valor)) throw bad(`${etiqueta}: lo que entra debe sumar el mismo valor que el de quien sale.`);
       });
     } else {
       detalles = filas.map((x) => {
@@ -124,9 +142,9 @@ async function guardarGrupos(c, id, n) {
     for (const x of g.detalles) {
       if (g.tipo === 'cambio') {
         await c.query(
-          `INSERT INTO detalle_cambios (grupo_id, sentido, servicio_codigo, trabajador_codigo, trabajador_nombre, comentario)
-           VALUES ($1,$2,$3,$4,$5,$6)`,
-          [gid, x.sentido, x.servicio, x.t.codigo, x.t.nombre, x.comentario]);
+          `INSERT INTO detalle_cambios (grupo_id, sentido, servicio_codigo, trabajador_codigo, trabajador_nombre, comentario, valor, par)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
+          [gid, x.sentido, x.servicio, x.t.codigo, x.t.nombre, x.comentario, x.valor, x.par]);
       } else {
         await c.query(
           `INSERT INTO detalle_saldos (grupo_id, tipo, servicio_codigo, trabajador_codigo, trabajador_nombre, unidad, cantidad, valor, comentario)
@@ -505,8 +523,9 @@ async function aprobacion(usuario, id, datos) {
  */
 async function clavesUnidades(c, id) {
   const m = new Map();
-  const ca = await c.query('SELECT d.id, g.numero, d.sentido, d.servicio_codigo, d.trabajador_codigo, d.comentario FROM detalle_cambios d JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = $1', [id]);
-  ca.rows.forEach((d) => m.set(`${d.numero}|c|${d.sentido}|${d.servicio_codigo}|${d.trabajador_codigo}|${d.comentario || ''}`, { t: 'c', fid: Number(d.id) }));
+  const ca = await c.query('SELECT d.id, g.numero, d.sentido, d.servicio_codigo, d.trabajador_codigo, d.comentario, d.valor FROM detalle_cambios d JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = $1', [id]);
+  // El valor ligado (si lo hay) va en la clave: si cambia, la fila ya no conserva su aprobación. Sin valor la clave queda igual que antes.
+  ca.rows.forEach((d) => m.set(`${d.numero}|c|${d.sentido}|${d.servicio_codigo}|${d.trabajador_codigo}|${d.comentario || ''}${d.valor === null ? '' : `|${Number(d.valor)}`}`, { t: 'c', fid: Number(d.id) }));
   const sa = await c.query('SELECT d.id, g.numero, d.tipo, d.servicio_codigo, d.trabajador_codigo, d.unidad, d.cantidad, d.valor, d.comentario FROM detalle_saldos d JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = $1', [id]);
   sa.rows.forEach((d) => m.set(`${d.numero}|s|${d.tipo}|${d.servicio_codigo}|${d.trabajador_codigo}|${d.unidad}|${Number(d.cantidad)}|${Number(d.valor)}|${d.comentario || ''}`, { t: 's', fid: Number(d.id) }));
   const va = await c.query(`SELECT g.id, g.numero, g.tipo FROM grupos g WHERE g.novedad_id = $1

@@ -1,0 +1,41 @@
+// Cambio de personal con valores ligados: validación de normalizar() sin base de datos (Cargoplanner y la BD se reemplazan por dobles).
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+
+const src = (p) => path.join(__dirname, '..', 'src', p);
+const doble = (ruta, exports) => { const f = require.resolve(src(ruta)); require.cache[f] = { id: f, filename: f, loaded: true, exports }; };
+doble('config/db.js', { query: async () => ({ rows: [] }) });
+doble('modules/adjuntos/adjuntos.service.js', {});
+doble('modules/novedades/novedades.repo.js', {});
+doble('modules/cargoplanner/cargoplanner.service.js', {
+  servicios: async () => [{ codigo: 'S1', nombre: 'Servicio 1' }],
+  trabajadores: async () => ['T1', 'T2', 'T3', 'T4'].map((c) => ({ codigo: c, nombre: `Trabajador ${c}` })),
+});
+const { normalizar } = require(src('modules/novedades/novedades.service.js'));
+
+const novedad = (detalles) => ({ fecha: '2026-01-15', grupos: [{ tipo: 'cambio', servicios: ['S1'], detalles }] });
+const falla = (detalles, patron) => assert.rejects(normalizar(novedad(detalles), 1), (e) => e.status === 400 && patron.test(e.message));
+
+test('sin valores ligados todo queda como antes (par y valor nulos)', async () => {
+  const r = await normalizar(novedad([{ sentido: 'sale', codigo: 'T1', servicio: 'S1' }, { sentido: 'entra', codigo: 'T2', servicio: 'S1' }]), 1);
+  r.grupos[0].detalles.forEach((d) => { assert.equal(d.par, null); assert.equal(d.valor, null); });
+});
+
+test('un par con el mismo valor se acepta; el resto puede quedar sin ligar', async () => {
+  const r = await normalizar(novedad([
+    { sentido: 'sale', codigo: 'T1', servicio: 'S1', par: 1, valor: 50000 }, { sentido: 'sale', codigo: 'T3', servicio: 'S1' },
+    { sentido: 'entra', codigo: 'T2', servicio: 'S1', par: 1, valor: 50000 }, { sentido: 'entra', codigo: 'T4', servicio: 'S1' },
+  ]), 1);
+  const d = r.grupos[0].detalles;
+  assert.deepEqual(d.map((x) => [x.par, x.valor]), [[1, 50000], [null, null], [1, 50000], [null, null]]);
+});
+
+test('rechaza valores distintos, parejas incompletas y valor sin pareja', async () => {
+  await falla([{ sentido: 'sale', codigo: 'T1', servicio: 'S1', par: 1, valor: 50000 }, { sentido: 'entra', codigo: 'T2', servicio: 'S1', par: 1, valor: 40000 }], /igual/);
+  await falla([{ sentido: 'sale', codigo: 'T1', servicio: 'S1', par: 1, valor: 50000 }, { sentido: 'entra', codigo: 'T2', servicio: 'S1' }], /un trabajador que sale y uno que entra/);
+  await falla([{ sentido: 'sale', codigo: 'T1', servicio: 'S1', par: 1, valor: 5 }, { sentido: 'sale', codigo: 'T3', servicio: 'S1', par: 1, valor: 5 }, { sentido: 'entra', codigo: 'T2', servicio: 'S1', par: 1, valor: 5 }], /un trabajador que sale y uno que entra/);
+  await falla([{ sentido: 'sale', codigo: 'T1', servicio: 'S1', valor: 5 }, { sentido: 'entra', codigo: 'T2', servicio: 'S1' }], /ligado/);
+  await falla([{ sentido: 'sale', codigo: 'T1', servicio: 'S1', par: 1, valor: -5 }, { sentido: 'entra', codigo: 'T2', servicio: 'S1', par: 1, valor: -5 }], /mayor que cero/);
+  await falla([{ sentido: 'sale', codigo: 'T1', servicio: 'S1', par: 'x', valor: 5 }, { sentido: 'entra', codigo: 'T2', servicio: 'S1', par: 'x', valor: 5 }], /pareja/);
+});

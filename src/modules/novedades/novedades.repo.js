@@ -91,6 +91,8 @@ async function listar(usuario, { ids, desde, hasta, extraIds } = {}, cliente = d
   /** Fila de detalle_cambios -> { servicio, sentido ('sale'|'entra'), trabajador, cod } (cambio de personal). */
   const detalleCambio = (d) => ({
     id: Number(d.id), t: 'c', servicio: d.servicio_codigo, sentido: d.sentido, trabajador: d.trabajador_nombre, cod: d.trabajador_codigo, comentario: d.comentario || '',
+    // Solo si está ligado a otro trabajador: par y valor (positivo; al que sale se le resta, al que entra se le suma). Sin ligar, el objeto queda igual que antes.
+    ...(d.par === null || d.par === undefined ? {} : { par: Number(d.par), valor: Number(d.valor) }),
   });
   /** Fila de detalle_saldos -> { servicio, trabajador, doc, cod, cantidad, unidad, valor, comentario } (faltante, sobrante, cambio/pagar valor, servicios a pagar). */
   const detalleSaldo = (d) => ({

@@ -1,4 +1,6 @@
 node_modules/
 .env
 uploads/
+tests/
+respaldos/
 src/public/css/app.css

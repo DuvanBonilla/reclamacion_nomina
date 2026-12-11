@@ -23,5 +23,5 @@ module.exports = {
   /** Estados de un trabajador que se ofrecen en el buscador (los demás, como DEACTIVATED o DISABLE, no salen). */
   estadosTrabajador: ['AVALIABLE', 'ASSIGNED'],
   /** Minutos que se guardan en memoria las listas antes de volver a consultar la API. */
-  minutosCache: 10,
+  minutosCache: 3,
 };

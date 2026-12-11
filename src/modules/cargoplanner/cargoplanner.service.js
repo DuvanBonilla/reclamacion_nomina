@@ -163,12 +163,14 @@ async function refrescar(clave, nombre, ruta, extraer, mapear, site) {
       cache[clave].en = Date.now() - (cfg.minutosCache - REINTENTO_MIN) * 60000;
       return cache[clave].lista;
     };
+    const t0 = Date.now();
     try { lista = extraer(await pedir(ruta, site)).map(mapear); } catch (err) {
       if (cache[clave]) return conservar(textoError(err));
       throw err;
     }
     // Una respuesta vacía no reemplaza una lista buena (suele ser un fallo de la API, no que no haya datos).
     if (!lista.length && cache[clave] && cache[clave].lista.length) return conservar('respondió una lista vacía');
+    console.log(`Cargoplanner (${clave}): lista actualizada (${lista.length} registros) en ${Date.now() - t0} ms.`);
   }
   cache[clave] = { lista, en: Date.now() };
   return lista;

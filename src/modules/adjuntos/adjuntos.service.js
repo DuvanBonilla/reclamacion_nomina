@@ -16,6 +16,23 @@ const MAX_ARCHIVOS = 5;
 /** Firma (primeros bytes) de cada formato permitido: no basta con confiar en la extensión del nombre. */
 const FIRMAS = { pdf: Buffer.from('%PDF-'), xlsx: Buffer.from([0x50, 0x4b, 0x03, 0x04]) };
 
+/** Prefijo que marca en la columna `ruta` los adjuntos guardados en S3 (los de disco no lo llevan). */
+const PREFIJO_S3 = 's3:';
+/** ¿Esta ruta guardada en la base corresponde a un archivo en S3? @param {string} ruta @returns {boolean} */
+const esS3 = (ruta) => String(ruta).startsWith(PREFIJO_S3);
+/** Clave del objeto en el bucket para una ruta guardada ("s3:2026/x.pdf" -> "<prefijo>2026/x.pdf"). */
+const claveS3 = (ruta) => env.s3.prefix + ruta.slice(PREFIJO_S3.length);
+
+let _s3;
+/** Cliente de S3 creado la primera vez que se necesita (el SDK solo se carga si S3 está activo). @returns {{sdk: object, cliente: object}} */
+function s3() {
+  if (!_s3) {
+    const sdk = require('@aws-sdk/client-s3');
+    _s3 = { sdk, cliente: new sdk.S3Client({ region: env.s3.region, credentials: { accessKeyId: env.s3.key, secretAccessKey: env.s3.secret } }) };
+  }
+  return _s3;
+}
+
 /**
  * Nombre de archivo seguro para mostrar: multer lo entrega en latin1, se pasa a UTF-8 y se reemplazan por «_» los caracteres
  * de ruta o de control; se conservan los últimos 150.
@@ -44,6 +61,13 @@ async function escribir(archivos = []) {
       if (!f.buffer.subarray(0, FIRMAS[ext].length).equals(FIRMAS[ext])) throw new ErrorApp(400, `"${nombre}" no es un archivo ${ext.toUpperCase()} válido.`);
       const sub = String(new Date().getFullYear());
       const ruta = path.posix.join(sub, `${crypto.randomUUID()}.${ext}`);
+      if (env.s3.activo) {
+        const { sdk, cliente } = s3();
+        const rutaS3 = PREFIJO_S3 + ruta;
+        await cliente.send(new sdk.PutObjectCommand({ Bucket: env.s3.bucket, Key: claveS3(rutaS3), Body: f.buffer, ContentType: ext === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+        hechos.push({ nombre, ruta: rutaS3, tamano: f.size });
+        continue;
+      }
       await fs.mkdir(path.join(env.uploadsDir, sub), { recursive: true });
       await fs.writeFile(path.join(env.uploadsDir, ruta), f.buffer, { flag: 'wx' });
       hechos.push({ nombre, ruta, tamano: f.size });
@@ -69,7 +93,31 @@ async function registrar(cliente, novedadId, grupoNumero, guardados) {
 }
 
 /** Borra de disco los archivos de esas rutas relativas; ignora los que no existan o fallen. @param {string[]} rutas @returns {Promise<void[]>} */
-const borrar = (rutas) => Promise.all(rutas.map((r) => fs.rm(path.join(env.uploadsDir, r), { force: true }).catch(() => {})));
+const borrar = (rutas) => Promise.all(rutas.map((r) => {
+  if (esS3(r)) {
+    const { sdk, cliente } = s3();
+    return cliente.send(new sdk.DeleteObjectCommand({ Bucket: env.s3.bucket, Key: claveS3(r) })).catch(() => {});
+  }
+  return fs.rm(path.join(env.uploadsDir, r), { force: true }).catch(() => {});
+}));
+
+/**
+ * Abre para lectura un adjunto guardado en S3.
+ * @param {string} ruta Ruta guardada en la base (empieza con "s3:").
+ * @returns {Promise<stream.Readable>}
+ * @throws {ErrorApp} 404 si S3 no está configurado o el objeto no existe.
+ */
+async function abrirS3(ruta) {
+  if (!env.s3.activo) throw new ErrorApp(404, 'El archivo ya no está disponible.');
+  try {
+    const { sdk, cliente } = s3();
+    const r = await cliente.send(new sdk.GetObjectCommand({ Bucket: env.s3.bucket, Key: claveS3(ruta) }));
+    return r.Body;
+  } catch (err) {
+    if (err instanceof ErrorApp) throw err;
+    throw new ErrorApp(404, 'El archivo ya no está disponible.');
+  }
+}
 
 /**
  * Convierte una ruta relativa guardada en la base en ruta absoluta, garantizando que no salga de la carpeta de adjuntos.
@@ -83,4 +131,4 @@ function absoluta(ruta) {
   return p;
 }
 
-module.exports = { MAX_BYTES, MAX_ARCHIVOS, escribir, registrar, borrar, absoluta };
+module.exports = { MAX_BYTES, MAX_ARCHIVOS, escribir, registrar, borrar, absoluta, esS3, abrirS3 };

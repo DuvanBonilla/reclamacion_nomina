@@ -37,7 +37,7 @@ router.post('/login', asyncH(async (req, res, next) => {
   const espera = svc.bloqueado(llave);
   if (espera) return vistaLogin(res, `Demasiados intentos. Espera ${espera} minuto${espera === 1 ? '' : 's'} e intenta de nuevo.`, usuario);
 
-  const { rows } = await db.query('SELECT id, clave_hash, activo FROM usuarios WHERE lower(usuario) = lower($1)', [usuario]);
+  const { rows } = await db.query('SELECT id, clave_hash, activo, rol FROM usuarios WHERE lower(usuario) = lower($1)', [usuario]);
   const u = rows[0];
   const ok = await svc.verificar(clave, u && u.clave_hash);
   if (!u || !ok || !u.activo) {
@@ -46,9 +46,12 @@ router.post('/login', asyncH(async (req, res, next) => {
   }
   svc.limpiar(llave);
   // Se renueva el identificador de sesión al ingresar para evitar fijación de sesión.
+  // Los administradores arrancan en la sede Urabá (pueden cambiarla luego con el selector); si no existe, se usa la primera permitida.
+  const sedeUraba = u.rol === 'administrador' ? (await db.query("SELECT id FROM sedes WHERE nombre = 'Urabá'")).rows[0] : null;
   req.session.regenerate((err) => {
     if (err) return next(err);
     req.session.uid = u.id;
+    if (sedeUraba) req.session.sedeId = sedeUraba.id;
     req.session.save(() => res.redirect('/'));
   });
 }));

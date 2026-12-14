@@ -47,6 +47,16 @@ module.exports = {
   cookieSegura: process.env.COOKIE_SEGURA === 'true',
   sessionSecret: process.env.SESSION_SECRET || '',
   uploadsDir: path.resolve(process.env.UPLOADS_DIR || path.join(__dirname, '..', '..', 'uploads')),
+  // Adjuntos en AWS S3 (opcional): solo se usa S3 si están las 4 variables S3REGION, S3KEY, S3SECRET y S3BUCKET; si falta alguna, los adjuntos siguen en disco (uploadsDir).
+  // S3PREFIX es la carpeta dentro del bucket (por defecto "nomina_reclamo/") para no mezclarse con los archivos de otras aplicaciones.
+  s3: {
+    region: (process.env.S3REGION || '').trim(),
+    key: (process.env.S3KEY || '').trim(),
+    secret: (process.env.S3SECRET || '').trim(),
+    bucket: (process.env.S3BUCKET || '').trim(),
+    prefix: ((process.env.S3PREFIX || 'nomina_reclamo').trim().replace(/^\/+|\/+$/g, '') + '/').replace(/^\/$/, ''),
+    activo: Boolean(process.env.S3REGION && process.env.S3KEY && process.env.S3SECRET && process.env.S3BUCKET),
+  },
   db: usaUrl ? { connectionString: urlCompatible(process.env.DB_URL.trim()) } : {
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT),

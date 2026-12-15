@@ -16,6 +16,11 @@ const MAX_ARCHIVOS = 5;
 /** Firma (primeros bytes) de cada formato permitido: no basta con confiar en la extensión del nombre. */
 const FIRMAS = { pdf: Buffer.from('%PDF-'), xlsx: Buffer.from([0x50, 0x4b, 0x03, 0x04]) };
 
+/** ¿Los adjuntos nuevos se guardan en S3? (las 4 variables están definidas) @returns {boolean} */
+const usaS3 = () => env.s3.activo;
+/** Carpeta de una sede en el bucket: "Santa Marta" -> "santamarta", "Urabá" -> "uraba". @param {string} nombre @returns {string} */
+const carpetaSede = (nombre) => String(nombre || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
 /** Prefijo que marca en la columna `ruta` los adjuntos guardados en S3 (los de disco no lo llevan). */
 const PREFIJO_S3 = 's3:';
 /** ¿Esta ruta guardada en la base corresponde a un archivo en S3? @param {string} ruta @returns {boolean} */
@@ -46,10 +51,12 @@ const limpiarNombre = (n) => Buffer.from(n, 'latin1').toString('utf8').replace(/
  * Valida: máximo 5, extensión pdf/xlsx, tamaño entre 1 byte y 1 MB y que el contenido coincida con la firma del formato.
  * Si cualquiera falla, borra los que ya había escrito y propaga el error (todo o nada).
  * @param {Array<{originalname: string, size: number, buffer: Buffer}>} [archivos] Archivos de multer.
+ * @param {{sede: string, novedadId: number, grupo: number, desde?: number}} [ctx] Solo para S3: con ella el objeto se guarda como
+ *   AÑO/<sede>/<novedadId>-g<grupo>-<n>.<ext> (n continúa después de `desde`); sin ella se usa un nombre aleatorio.
  * @returns {Promise<Array<{nombre: string, ruta: string, tamano: number}>>} Datos para `registrar`.
  * @throws {ErrorApp} 400 con el motivo.
  */
-async function escribir(archivos = []) {
+async function escribir(archivos = [], ctx) {
   if (archivos.length > MAX_ARCHIVOS) throw new ErrorApp(400, `Cada grupo admite máximo ${MAX_ARCHIVOS} archivos adjuntos.`);
   const hechos = [];
   try {
@@ -63,7 +70,9 @@ async function escribir(archivos = []) {
       const ruta = path.posix.join(sub, `${crypto.randomUUID()}.${ext}`);
       if (env.s3.activo) {
         const { sdk, cliente } = s3();
-        const rutaS3 = PREFIJO_S3 + ruta;
+        const rutaS3 = ctx
+          ? PREFIJO_S3 + path.posix.join(...[sub, carpetaSede(ctx.sede), `${ctx.novedadId}-g${ctx.grupo}-${(ctx.desde || 0) + hechos.length + 1}.${ext}`].filter(Boolean))
+          : PREFIJO_S3 + ruta;
         console.log(`S3: subiendo "${nombre}" (${f.size} bytes) a ${env.s3.bucket}/${claveS3(rutaS3)}...`);
         await cliente.send(new sdk.PutObjectCommand({ Bucket: env.s3.bucket, Key: claveS3(rutaS3), Body: f.buffer, ContentType: ext === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
         console.log(`S3: subida confirmada -> ${claveS3(rutaS3)}`);
@@ -138,4 +147,4 @@ function absoluta(ruta) {
   return p;
 }
 
-module.exports = { MAX_BYTES, MAX_ARCHIVOS, escribir, registrar, borrar, absoluta, esS3, abrirS3 };
+module.exports = { MAX_BYTES, MAX_ARCHIVOS, escribir, registrar, borrar, absoluta, esS3, abrirS3, usaS3 };

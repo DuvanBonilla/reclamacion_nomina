@@ -247,16 +247,37 @@ function archivosPorGrupo(archivos, cantidadGrupos) {
  * Si falla uno, borra los ya escritos para no dejar huérfanos.
  * @returns {Promise<object[][]>} Por grupo, los archivos guardados {nombre, ruta, tamano} listos para registrar en BD.
  */
-async function escribirPorGrupo(archivos, cantidadGrupos) {
+async function escribirPorGrupo(archivos, cantidadGrupos, ctx) {
   const por = archivosPorGrupo(archivos, cantidadGrupos);
   const hechos = [];
   try {
-    for (const lista of por) hechos.push(await adjuntos.escribir(lista));
+    for (const [i, lista] of por.entries()) hechos.push(await adjuntos.escribir(lista, ctx && { sede: ctx.sede, novedadId: ctx.novedadId, grupo: i + 1, desde: ctx.desde[i + 1] || 0 }));
   } catch (err) {
     await adjuntos.borrar(hechos.flat().map((x) => x.ruta));
     throw err;
   }
   return hechos;
+}
+
+/**
+ * Contexto para nombrar los adjuntos en S3 (AÑO/<sede>/<id>-g<grupo>-<n>.<ext>). Con S3 apagado devuelve null y todo sigue como antes.
+ * `desde` guarda, por número de grupo, el mayor <n> ya usado por esa novedad (incluye adjuntos que se van a quitar), para no repetir nombres al editar.
+ * @param {object} usuario Quien guarda (sede activa en usuario.sedeId).
+ * @param {number} novedadId Id de la novedad.
+ * @param {boolean} [conPrevios] true al editar: lee los adjuntos que la novedad ya tiene.
+ * @returns {Promise<{sede: string, novedadId: number, desde: Object<number, number>}|null>}
+ */
+async function contextoAdjuntos(usuario, novedadId, conPrevios) {
+  if (!adjuntos.usaS3()) return null;
+  const sede = (await db.query('SELECT nombre FROM sedes WHERE id = $1', [usuario.sedeId])).rows[0];
+  const desde = {};
+  if (conPrevios) {
+    for (const r of (await db.query('SELECT ruta FROM adjuntos WHERE novedad_id = $1', [novedadId])).rows) {
+      const m = /-g(\d+)-(\d+)\.[a-z0-9]+$/i.exec(r.ruta);
+      if (m) desde[Number(m[1])] = Math.max(desde[Number(m[1])] || 0, Number(m[2]));
+    }
+  }
+  return { sede: sede ? sede.nombre : '', novedadId, desde };
 }
 
 /**
@@ -292,14 +313,16 @@ async function crear(usuario, datos, archivos) {
   if (n.grupos.some((g) => !tiene(usuario, `registrar_${g.tipo}`))) throw new ErrorApp(403, 'No tienes permiso para registrar alguno de los tipos de novedad de esta novedad.');
   // Un grupo sin trabajadores solo es válido si lleva al menos un adjunto.
   archivosPorGrupo(archivos, n.grupos.length).forEach((lista, i) => validarPersonas(n.grupos[i], i, lista.length));
-  const guardados = await escribirPorGrupo(archivos, n.grupos.length);
+  // Con S3 y archivos nuevos se reserva el id de la novedad antes de subir, para nombrar el objeto con él; sin eso el INSERT toma el id de la secuencia como siempre.
+  const idReservado = adjuntos.usaS3() && (archivos || []).length ? Number((await db.query("SELECT nextval(pg_get_serial_sequence('novedades', 'id')) AS id")).rows[0].id) : null;
+  const guardados = await escribirPorGrupo(archivos, n.grupos.length, idReservado && await contextoAdjuntos(usuario, idReservado));
   try {
     const id = await db.withTransaction(async (c) => {
       const u = await ubicacion(c, usuario, datos);
       const { rows } = await c.query(
-        `INSERT INTO novedades (fecha_novedad, zona_id, subzona_id, coordinador_id, registrado_por, descripcion)
-         VALUES ($1,$2,$3,$4,$5,$6) RETURNING id`,
-        [n.fecha, u.zonaId, u.subzonaId, u.coordinadorId, usuario.id, n.descripcion || null]);
+        `INSERT INTO novedades (id, fecha_novedad, zona_id, subzona_id, coordinador_id, registrado_por, descripcion) OVERRIDING SYSTEM VALUE
+         VALUES (COALESCE($7::bigint, nextval(pg_get_serial_sequence('novedades', 'id'))), $1,$2,$3,$4,$5,$6) RETURNING id`,
+        [n.fecha, u.zonaId, u.subzonaId, u.coordinadorId, usuario.id, n.descripcion || null, idReservado]);
       const nid = Number(rows[0].id);
       await guardarGrupos(c, nid, n);
       for (const [i, lista] of guardados.entries()) await adjuntos.registrar(c, nid, i + 1, lista);
@@ -328,7 +351,7 @@ async function crear(usuario, datos, archivos) {
 async function editar(usuario, id, datos, archivos) {
   if (!tiene(usuario, 'editar')) throw new ErrorApp(403, 'No tienes permiso para editar novedades.');
   const n = await normalizar(datos, usuario.sede, await previosDe(id, usuario.sedeId));
-  const guardados = await escribirPorGrupo(archivos, n.grupos.length);
+  const guardados = await escribirPorGrupo(archivos, n.grupos.length, (archivos || []).length ? await contextoAdjuntos(usuario, id, true) : null);
   let rutasQuitadas = [];
   try {
     await db.withTransaction(async (c) => {

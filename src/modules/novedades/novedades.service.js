@@ -315,6 +315,7 @@ async function crear(usuario, datos, archivos) {
   archivosPorGrupo(archivos, n.grupos.length).forEach((lista, i) => validarPersonas(n.grupos[i], i, lista.length));
   // Con S3 y archivos nuevos se reserva el id de la novedad antes de subir, para nombrar el objeto con él; sin eso el INSERT toma el id de la secuencia como siempre.
   const idReservado = adjuntos.usaS3() && (archivos || []).length ? Number((await db.query("SELECT nextval(pg_get_serial_sequence('novedades', 'id')) AS id")).rows[0].id) : null;
+  if (idReservado) console.log(`S3: id de novedad reservado ${idReservado} para nombrar ${archivos.length} archivo(s) nuevo(s) (sede ${usuario.sedeId}).`);
   const guardados = await escribirPorGrupo(archivos, n.grupos.length, idReservado && await contextoAdjuntos(usuario, idReservado));
   try {
     const id = await db.withTransaction(async (c) => {
@@ -351,7 +352,9 @@ async function crear(usuario, datos, archivos) {
 async function editar(usuario, id, datos, archivos) {
   if (!tiene(usuario, 'editar')) throw new ErrorApp(403, 'No tienes permiso para editar novedades.');
   const n = await normalizar(datos, usuario.sede, await previosDe(id, usuario.sedeId));
-  const guardados = await escribirPorGrupo(archivos, n.grupos.length, (archivos || []).length ? await contextoAdjuntos(usuario, id, true) : null);
+  const ctxS3 = (archivos || []).length ? await contextoAdjuntos(usuario, id, true) : null;
+  if (ctxS3) console.log(`S3: edición de la novedad ${id}: recibe ${archivos.length} archivo(s) nuevo(s); la numeración por grupo continúa después de (grupo: último n usado)`, JSON.stringify(ctxS3.desde));
+  const guardados = await escribirPorGrupo(archivos, n.grupos.length, ctxS3);
   let rutasQuitadas = [];
   try {
     await db.withTransaction(async (c) => {
@@ -407,6 +410,7 @@ async function editar(usuario, id, datos, archivos) {
     await adjuntos.borrar(guardados.flat().map((g) => g.ruta));
     throw err;
   }
+  if (rutasQuitadas.some(adjuntos.esS3)) console.log(`S3: edición de la novedad ${id}: se quitaron ${rutasQuitadas.length} adjunto(s); eliminando del bucket los que están en S3.`);
   await adjuntos.borrar(rutasQuitadas);
   return repo.obtener(usuario, id);
 }

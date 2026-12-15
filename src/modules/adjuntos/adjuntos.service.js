@@ -64,7 +64,9 @@ async function escribir(archivos = []) {
       if (env.s3.activo) {
         const { sdk, cliente } = s3();
         const rutaS3 = PREFIJO_S3 + ruta;
+        console.log(`S3: subiendo "${nombre}" (${f.size} bytes) a ${env.s3.bucket}/${claveS3(rutaS3)}...`);
         await cliente.send(new sdk.PutObjectCommand({ Bucket: env.s3.bucket, Key: claveS3(rutaS3), Body: f.buffer, ContentType: ext === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+        console.log(`S3: subida confirmada -> ${claveS3(rutaS3)}`);
         hechos.push({ nombre, ruta: rutaS3, tamano: f.size });
         continue;
       }
@@ -73,6 +75,7 @@ async function escribir(archivos = []) {
       hechos.push({ nombre, ruta, tamano: f.size });
     }
   } catch (err) {
+    if (env.s3.activo) console.error(`S3: fallo al guardar adjuntos (${err.name || 'Error'}: ${err.message}); se revierten ${hechos.length} ya subidos.`);
     await borrar(hechos.map((h) => h.ruta));
     throw err;
   }
@@ -96,7 +99,9 @@ async function registrar(cliente, novedadId, grupoNumero, guardados) {
 const borrar = (rutas) => Promise.all(rutas.map((r) => {
   if (esS3(r)) {
     const { sdk, cliente } = s3();
-    return cliente.send(new sdk.DeleteObjectCommand({ Bucket: env.s3.bucket, Key: claveS3(r) })).catch(() => {});
+    return cliente.send(new sdk.DeleteObjectCommand({ Bucket: env.s3.bucket, Key: claveS3(r) }))
+      .then(() => console.log(`S3: eliminado ${claveS3(r)}`))
+      .catch((err) => console.error(`S3: no se pudo eliminar ${claveS3(r)} (${err.name}: ${err.message})`));
   }
   return fs.rm(path.join(env.uploadsDir, r), { force: true }).catch(() => {});
 }));
@@ -112,9 +117,11 @@ async function abrirS3(ruta) {
   try {
     const { sdk, cliente } = s3();
     const r = await cliente.send(new sdk.GetObjectCommand({ Bucket: env.s3.bucket, Key: claveS3(ruta) }));
+    console.log(`S3: leyendo ${claveS3(ruta)}`);
     return r.Body;
   } catch (err) {
     if (err instanceof ErrorApp) throw err;
+    console.error(`S3: no se pudo leer ${claveS3(ruta)} (${err.name}: ${err.message})`);
     throw new ErrorApp(404, 'El archivo ya no está disponible.');
   }
 }

@@ -7,7 +7,7 @@ const multer = require('multer');
 const fs = require('fs');
 const db = require('../../config/db');
 const { asyncH, ErrorApp } = require('../../utils/errores');
-const { MAX_BYTES, MAX_ARCHIVOS, absoluta } = require('../adjuntos/adjuntos.service');
+const { MAX_BYTES, MAX_ARCHIVOS, absoluta, esS3, abrirS3 } = require('../adjuntos/adjuntos.service');
 const V = require('../../utils/validar');
 const { vistaDatos } = require('../datosApp');
 const repo = require('./novedades.repo');
@@ -133,13 +133,15 @@ router.get('/adjuntos/:id', asyncH(async (req, res) => {
   const { rows } = await db.query('SELECT novedad_id, nombre, ruta FROM adjuntos WHERE id = $1', [id]);
   const a = rows[0];
   if (!a || !(await repo.obtener(req.usuario, Number(a.novedad_id)))) throw new ErrorApp(404, 'Archivo no encontrado.');
-  const ruta = absoluta(a.ruta);
-  if (!fs.existsSync(ruta)) throw new ErrorApp(404, 'El archivo ya no está disponible.');
+  const deS3 = esS3(a.ruta);
+  const ruta = deS3 ? null : absoluta(a.ruta);
+  if (!deS3 && !fs.existsSync(ruta)) throw new ErrorApp(404, 'El archivo ya no está disponible.');
+  const flujoS3 = deS3 ? await abrirS3(a.ruta) : null;
   const esPdf = /\.pdf$/i.test(a.nombre);
   res.set('Content-Security-Policy', "default-src 'none'; sandbox");
   res.type(esPdf ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
   res.set('Content-Disposition', `${esPdf ? 'inline' : 'attachment'}; filename*=UTF-8''${encodeURIComponent(a.nombre)}`);
-  fs.createReadStream(ruta).pipe(res);
+  (flujoS3 || fs.createReadStream(ruta)).pipe(res);
 }));
 
 module.exports = router;

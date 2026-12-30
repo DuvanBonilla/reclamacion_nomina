@@ -117,8 +117,8 @@ test('trabajadores: solo los de la sede, disponibles o asignados, con código y 
   const silencio = callar();
   try {
     const cp = cliente({}, { rutaTrabajadores: '/worker' });
-    assert.deepEqual(await cp.trabajadores('Santa Marta'), [{ codigo: '101', nombre: 'ANA A' }, { codigo: 'DC_2', nombre: 'BETO B' }]);
-    assert.deepEqual(await cp.trabajadores('Urabá'), [{ codigo: '201', nombre: 'ELENA E' }, { codigo: '202', nombre: 'FABIO F' }]);
+    assert.deepEqual(await cp.trabajadores('Santa Marta'), [{ codigo: '101', nombre: 'ANA A', cedula: '111' }, { codigo: 'DC_2', nombre: 'BETO B', cedula: '222' }]);
+    assert.deepEqual(await cp.trabajadores('Urabá'), [{ codigo: '201', nombre: 'ELENA E', cedula: '' }, { codigo: '202', nombre: 'FABIO F', cedula: '' }]);
     await cp.trabajadores('Urabá'); assert.equal(est.trabajadoresPedidos, 2); // una consulta por sede; la segunda vez sale de la caché
   } finally { silencio(); }
 });

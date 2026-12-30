@@ -200,6 +200,13 @@ test('una versión desactualizada se rechaza con 409', opts, async () => {
   assert.equal(r.s, 409);
 });
 
+test('dos aprobaciones simultáneas con la misma versión: solo entra una', opts, async () => {
+  const cos = await sesion(C.costos);
+  const { id, n } = await nueva(cos);
+  const rs = await Promise.all([1, 2].map((g) => apr(cos, id, { accion: 'aprobar', etapa: 'costos', alcance: 'grupo', grupo: g, version: n.version })));
+  assert.deepEqual(rs.map((r) => r.s).sort(), [200, 409]);
+});
+
 /** POST /exportar en modo «trabajadores»; devuelve las filas de datos de la hoja como objetos {Encabezado: valor}. */
 async function exportarTrab(cookieDe, ids, extra = {}) {
   const ExcelJS = require('exceljs');

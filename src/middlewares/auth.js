@@ -50,10 +50,10 @@ async function cargarUsuario(req, res, next) {
     const uid = req.session && req.session.uid;
     if (uid) {
       const { rows } = await db.query(
-        `SELECT u.id, u.nombre, u.usuario, u.correo, u.rol, u.zona_id, z.nombre AS zona, u.activo, u.debe_cambiar_clave,
+        `SELECT u.id, u.nombre, u.usuario, u.correo, u.rol, u.sede_id, z.nombre AS zona, u.activo, u.debe_cambiar_clave,
                 COALESCE(array_agg(p.permiso) FILTER (WHERE p.permiso IS NOT NULL), '{}') AS permisos
            FROM usuarios u
-           LEFT JOIN zonas z ON z.id = u.zona_id
+           LEFT JOIN sedes z ON z.id = u.sede_id
            LEFT JOIN usuario_permisos p ON p.usuario_id = u.id
           WHERE u.id = $1 GROUP BY u.id, z.nombre`, [uid]);
       const u = rows[0];
@@ -66,7 +66,7 @@ async function cargarUsuario(req, res, next) {
         const activa = sedesPermitidas.find((s) => s.id === (req.session && req.session.sedeId)) || sedesPermitidas[0] || null;
         req.usuario = {
           id: u.id, nombre: u.nombre, usuario: u.usuario, correo: u.correo, rolCodigo: u.rol, rol: ROLES[u.rol].nombre,
-          zonaId: u.zona_id, zona: u.zona || 'Todas', sedeId: activa && activa.id, sede: activa && activa.nombre, sedesPermitidas,
+          zonaId: u.sede_id, zona: u.zona || 'Todas', sedeId: activa && activa.id, sede: activa && activa.nombre, sedesPermitidas,
           permisos: u.permisos, iniciales: iniciales(u.nombre), debeCambiarClave: u.debe_cambiar_clave,
         };
         res.locals.usuario = req.usuario;

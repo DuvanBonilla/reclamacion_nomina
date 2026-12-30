@@ -35,7 +35,7 @@ const rolDe = (v) => Object.keys(ROLES).find((k) => k === v || ROLES[k].nombre =
 /** Consulta base de usuarios: une la zona y agrega los permisos en un arreglo (permisos[]). Cada uso añade su WHERE y GROUP BY u.id, z.nombre. */
 const SELECT = `SELECT u.id, u.nombre, u.usuario AS codigo, u.correo, u.rol, z.nombre AS zona, u.activo,
                        COALESCE(array_agg(p.permiso ORDER BY p.permiso) FILTER (WHERE p.permiso IS NOT NULL), '{}') AS permisos
-                  FROM usuarios u LEFT JOIN zonas z ON z.id = u.zona_id LEFT JOIN usuario_permisos p ON p.usuario_id = u.id`;
+                  FROM usuarios u LEFT JOIN sedes z ON z.id = u.sede_id LEFT JOIN usuario_permisos p ON p.usuario_id = u.id`;
 /**
  * Convierte una fila de usuario al formato que consume la vista.
  * @param {object} u Fila de SELECT
@@ -49,7 +49,7 @@ router.get('/usuarios', (req, res) => res.redirect(301, '/configuracion'));
 /** GET /configuracion — Gestión de usuarios con su rol/permisos y zonas. Requiere gestionar_usuarios. */
 router.get('/configuracion', vistaDatos, asyncH(async (req, res) => {
   const { rows } = await db.query(`${SELECT} GROUP BY u.id, z.nombre ORDER BY u.activo DESC, u.nombre`);
-  const { rows: zonas } = await db.query('SELECT nombre FROM zonas ORDER BY id');
+  const { rows: zonas } = await db.query('SELECT nombre FROM sedes ORDER BY id');
   res.render('usuarios/index', {
     titulo: 'Configuración', subtitulo: '',
     activo: 'configuracion', usuarios: rows.map(mostrar), PERMISOS: PERMISOS_VISIBLES, ROLES, zonas: zonas.map((z) => z.nombre), scripts: ['usuarios.js'],
@@ -101,7 +101,7 @@ async function leer(c, actor, b, actual) {
   permisos = [...permisos, ...ROLES[rol].permisos.filter((p) => FIJOS.includes(p)), ...sedesFinal];
   let zonaId = null;
   if (rol === 'coordinador') {
-    const z = await c.query('SELECT id FROM zonas WHERE nombre = $1', [String(b.zona || '')]);
+    const z = await c.query('SELECT id FROM sedes WHERE nombre = $1', [String(b.zona || '')]);
     if (!z.rows[0]) throw bad('El coordinador necesita una zona.');
     zonaId = z.rows[0].id;
   }
@@ -170,7 +170,7 @@ router.post('/api/usuarios', asyncH(async (req, res) => {
         if (problema) throw new ErrorApp(400, problema);
       }
       const { rows } = await c.query(
-        `INSERT INTO usuarios (nombre, usuario, correo, clave_hash, rol, zona_id, activo, debe_cambiar_clave) VALUES ($1,$2,$3,$4,$5,$6,$7,false) RETURNING id`,
+        `INSERT INTO usuarios (nombre, usuario, correo, clave_hash, rol, sede_id, activo, debe_cambiar_clave) VALUES ($1,$2,$3,$4,$5,$6,$7,false) RETURNING id`,
         [d.nombre, d.usuario, d.correo, sinAcceso ? '!' : hash, d.rol, d.zonaId, d.activo]);
       await guardarPermisos(c, rows[0].id, d.permisos);
       return rows[0].id;
@@ -200,7 +200,7 @@ router.put('/api/usuarios/:id', asyncH(async (req, res) => {
         const otros = await c.query(`SELECT 1 FROM usuarios WHERE rol = 'administrador' AND activo AND id <> $1`, [id]);
         if (!otros.rows[0]) throw bad('Debe quedar al menos un administrador activo.');
       }
-      await c.query('UPDATE usuarios SET nombre=$2, usuario=$3, correo=$4, rol=$5, zona_id=$6, activo=$7 WHERE id=$1',
+      await c.query('UPDATE usuarios SET nombre=$2, usuario=$3, correo=$4, rol=$5, sede_id=$6, activo=$7 WHERE id=$1',
         [id, d.nombre, d.usuario, d.correo, d.rol, d.zonaId, d.activo]);
       await guardarPermisos(c, id, d.permisos);
     });

@@ -268,7 +268,7 @@
   }
   /**
    * Búsqueda de texto aplicada a CADA FILA de la vista por trabajador (no a la novedad completa): coincide por ID de la novedad,
-   * por nombre o código del trabajador de esa fila y por código o nombre del servicio de esa fila (o del grupo si la fila no tiene uno propio).
+   * por nombre, código o cédula del trabajador de esa fila y por código o nombre del servicio de esa fila (o del grupo si la fila no tiene uno propio).
    * @param {object} n Novedad. @param {object} g Grupo. @param {?object} d Detalle (trabajador) o null si el grupo solo tiene adjunto.
    * @returns {boolean}
    */
@@ -281,6 +281,7 @@
     const trab = H.D.trabajadores.find((t) => t.nombre === d.trabajador);
     const servs = d.servicio ? [d.servicio] : g.servicios;
     return sinTilde(d.trabajador).includes(q) || (d.cod || '').toLowerCase().includes(q) || (trab && trab.cod.toLowerCase().includes(q))
+      || H.D.trabajadores.some((t) => t.cod === d.cod && (t.cedula || '').includes(q))
       || servs.some((sv) => String(sv).toLowerCase().includes(q) || sinTilde(H.nombreServicio(sv)).includes(q));
   }
   /** Celda de trabajador de una fila: nombre y código, más «Sale/Entra» (cambio de personal) o unidad, cantidad y valor (demás tipos). */

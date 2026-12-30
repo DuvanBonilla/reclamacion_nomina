@@ -6,21 +6,23 @@ const ExcelJS = require('exceljs');
 const db = require('../../config/db');
 const { asyncH } = require('../../utils/errores');
 const repo = require('../novedades/novedades.repo');
+const cargoplanner = require('../cargoplanner/cargoplanner.service');
 const { hoyBogota } = require('../../utils/validar');
 
 const router = Router();
 /** Minúsculas y sin tildes para comparar texto. @param {any} x @returns {string} */
 const sinTilde = (x) => String(x ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 /**
- * Búsqueda de la vista por trabajador aplicada a una fila de RDT: ID de la novedad, trabajador (nombre o código) o servicio (código o nombre).
- * Igual que la tabla Individual: no busca por cédula, y una fila «solo adjunto» (sin trabajador) solo coincide por ID.
+ * Búsqueda de la vista por trabajador aplicada a una fila de RDT: ID de la novedad, trabajador (nombre, código o cédula) o servicio (código o nombre).
+ * Igual que la tabla Individual: una fila «solo adjunto» (sin trabajador) solo coincide por ID.
  * @param {object} r Fila de v_excel_rdt. @param {any} texto Texto buscado (vacío = todas).
+ * @param {Map<string,string>} [cedulas] Cédula de cada código de trabajador (de Cargoplanner).
  * @returns {boolean}
  */
-const coincideTexto = (r, texto) => {
+const coincideTexto = (r, texto, cedulas = new Map()) => {
   const q = sinTilde(String(texto || '').slice(0, 100)).trim().replace(/^#/, '');
   if (!q) return true;
-  return String(r.id_novedad).startsWith(q) || [r.trabajador_nombre, r.trabajador_codigo, r.servicio_codigo, r.servicio_nombre].some((v) => sinTilde(v).includes(q));
+  return String(r.id_novedad).startsWith(q) || [r.trabajador_nombre, r.trabajador_codigo, cedulas.get(r.trabajador_codigo), r.servicio_codigo, r.servicio_nombre].some((v) => sinTilde(v).includes(q));
 };
 /** Etiquetas de tipo de novedad tal como salen en el Excel. */
 const TIPOS = { cambio: 'Cambio de personal', faltante: 'Saldo faltante', sobrante: 'Saldo sobrante', cambio_valor: 'Cambiar valor', pagar_valor: 'Pagar valor', servicios_pagar: 'Servicios a pagar' };
@@ -137,25 +139,25 @@ router.post('/exportar', asyncH(async (req, res) => {
     db.query('SELECT * FROM v_excel_rdt WHERE id_novedad = ANY($1::bigint[]) ORDER BY id_novedad DESC, grupo, movimiento DESC, servicio_codigo, trabajador_nombre', [visibles]),
     db.query('SELECT novedad_id, grupo_numero, string_agg(nombre, \', \' ORDER BY id) AS nombres, count(*)::int AS n FROM adjuntos WHERE novedad_id = ANY($1::bigint[]) GROUP BY novedad_id, grupo_numero', [visibles]),
     // Aprobaciones por trabajador (fecha de Costos y de Nómina de cada fila), identificadas por novedad, grupo, servicio, trabajador y sentido;
-    // y las de los grupos sin trabajadores (fila_tipo 'g'), identificadas por novedad y grupo.
-    db.query(`SELECT g.novedad_id, g.numero, d.servicio_codigo, d.trabajador_codigo, d.sentido AS sentido, a.etapa, a.creado_en, 'c' AS fila_tipo
-                FROM aprobaciones a JOIN detalle_cambios d ON a.fila_tipo = 'c' AND a.fila_id = d.id JOIN grupos g ON g.id = d.grupo_id WHERE a.novedad_id = ANY($1::bigint[])
+    // y las de los grupos sin trabajadores (t = 'g'), identificadas por novedad y grupo.
+    db.query(`SELECT g.novedad_id, g.numero, d.servicio_codigo, d.trabajador_codigo, d.sentido AS sentido, a.etapa, a.creado_en, 'c' AS t
+                FROM aprobaciones a JOIN detalle_aprobacion da ON da.id = a.detalle_aprobacion_id JOIN cambios d ON d.id = da.cambio_id JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = ANY($1::bigint[])
               UNION ALL
               SELECT g.novedad_id, g.numero, d.servicio_codigo, d.trabajador_codigo, NULL, a.etapa, a.creado_en, 's'
-                FROM aprobaciones a JOIN detalle_saldos d ON a.fila_tipo = 's' AND a.fila_id = d.id JOIN grupos g ON g.id = d.grupo_id WHERE a.novedad_id = ANY($1::bigint[])
+                FROM aprobaciones a JOIN detalle_aprobacion da ON da.id = a.detalle_aprobacion_id JOIN saldos d ON d.id = da.saldo_id JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = ANY($1::bigint[])
               UNION ALL
               SELECT g.novedad_id, g.numero, NULL, NULL, NULL, a.etapa, a.creado_en, 'g'
-                FROM aprobaciones a JOIN grupos g ON a.fila_tipo = 'g' AND a.fila_id = g.id WHERE a.novedad_id = ANY($1::bigint[])`, [visibles]),
+                FROM aprobaciones a JOIN detalle_aprobacion da ON da.id = a.detalle_aprobacion_id JOIN grupos g ON g.id = da.grupo_id WHERE g.novedad_id = ANY($1::bigint[])`, [visibles]),
     // Id de cada trabajador dentro de su grupo: con él las filas salen en el mismo orden en que se registraron (igual que en la pantalla).
-    db.query(`SELECT g.novedad_id, g.numero, d.servicio_codigo, d.trabajador_codigo, d.sentido, d.id FROM detalle_cambios d JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = ANY($1::bigint[])
+    db.query(`SELECT g.novedad_id, g.numero, d.servicio_codigo, d.trabajador_codigo, d.sentido, d.id FROM cambios d JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = ANY($1::bigint[])
               UNION ALL
-              SELECT g.novedad_id, g.numero, d.servicio_codigo, d.trabajador_codigo, NULL, d.id FROM detalle_saldos d JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = ANY($1::bigint[])`, [visibles]),
+              SELECT g.novedad_id, g.numero, d.servicio_codigo, d.trabajador_codigo, NULL, d.id FROM saldos d JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = ANY($1::bigint[])`, [visibles]),
   ]) : [{ rows: [] }, { rows: [] }, { rows: [] }, { rows: [] }, { rows: [] }];
 
   /** Clave de un trabajador (o de un grupo sin trabajadores) dentro de la novedad: «novedad-grupo-servicio-trabajador-sentido» o «novedad-grupo-g». */
   const clave = (nov, grupo, serv, trab, sentido, soloAdj) => (soloAdj ? `${nov}-${grupo}-g` : `${nov}-${grupo}-${serv}-${trab}-${sentido || ''}`);
   /** Fecha de aprobación de cada trabajador (o grupo sin trabajadores) por etapa: «clave|etapa». */
-  const aprDe = new Map(apr.rows.map((a) => [`${clave(a.novedad_id, a.numero, a.servicio_codigo, a.trabajador_codigo, a.sentido, a.fila_tipo === 'g')}|${a.etapa}`, a.creado_en]));
+  const aprDe = new Map(apr.rows.map((a) => [`${clave(a.novedad_id, a.numero, a.servicio_codigo, a.trabajador_codigo, a.sentido, a.t === 'g')}|${a.etapa}`, a.creado_en]));
   /** Clave de una fila del RDT. */
   const claveFila = (r) => clave(r.id_novedad, r.grupo, r.servicio_codigo, r.trabajador_codigo, r.tipo === 'cambio' ? (r.movimiento === 'Sale' ? 'sale' : 'entra') : '', r.soloAdj);
   /** Fechas de aprobación de Costos y Nómina de una fila del RDT (vacías si aún está pendiente). */
@@ -197,7 +199,10 @@ router.post('/exportar', asyncH(async (req, res) => {
 
   // Modo «trabajadores»: una sola hoja, una fila por trabajador/movimiento con los datos generales de su novedad y grupo.
   if (req.body.modo === 'trabajadores') {
-    const lista = filasRdt.filter((r) => tipoOk(r) && coincideTexto(r, req.body.q)
+    // La cédula no se guarda en la base: se toma de Cargoplanner; si no responde, se busca solo por los demás datos.
+    const catalogo = req.body.q ? await cargoplanner.trabajadores(req.usuario.sede).catch(() => []) : [];
+    const cedulas = new Map(catalogo.map((t) => [t.codigo, t.cedula]));
+    const lista = filasRdt.filter((r) => tipoOk(r) && coincideTexto(r, req.body.q, cedulas)
       // Filtros por fila de la vista Individual: estado de la fila y «con adjunto» (del grupo de la fila).
       && (!ESTADOS[req.body.estado] || estadoFila(r, (gen.get(`${r.id_novedad}-${r.grupo}`) || {}).estado) === req.body.estado)
       && (req.body.adjunto !== '1' || adjDe.get(`${r.id_novedad}-${r.grupo}`)));

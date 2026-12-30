@@ -37,7 +37,7 @@
    * @param {string} cod Código del trabajador.
    * @returns {{nombre:string,cod:string,servicio:string,cantidad:string,unidad:string,valor:string,comentario:string}}
    */
-  const persona = (g, cod, serv) => ({ nombre: (D.trabajadores.find((t) => t.cod === cod) || {}).nombre || '', cod, servicio: serv || (g.servicios.length === 1 ? g.servicios[0] : ''), cantidad: '1', unidad: 'Jornal', valor: '', comentario: '', uid: ++uidN, par: '' });
+  const persona = (g, cod, serv) => ({ nombre: (D.trabajadores.find((t) => t.cod === cod) || {}).nombre || '', cod, servicio: serv || (g.servicios.length === 1 ? g.servicios[0] : ''), cantidad: '1', unidad: 'Jornal', valor: '', comentario: '', uid: ++uidN, vinculo: '' });
   /** Iniciales (hasta 2) de un nombre, para el avatar. */
   const iniciales = (n) => n.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
   /**
@@ -81,7 +81,7 @@
    * @returns {{lig:object[], total:number, suma:number, falta:number, texto:string}} ligados, total, suma de lo repartido, lo que falta (negativo si se pasa) y un texto para mostrar.
    */
   const reparto = (g, sale) => {
-    const lig = g.nuevo.filter((q) => q.par && String(q.par) === String(sale.uid)), total = num(sale.valor) || 0;
+    const lig = g.nuevo.filter((q) => q.vinculo && String(q.vinculo) === String(sale.uid)), total = num(sale.valor) || 0;
     const suma = lig.reduce((t, q) => t + Math.round((num(q.valor) || 0) * 100), 0) / 100, falta = Math.round((total - suma) * 100) / 100;
     const texto = !(total > 0) ? 'Escribe el valor total' : falta === 0 ? `Repartido ${H.fmtCOP(suma)} de ${H.fmtCOP(total)} ✓` : falta > 0 ? `Repartido ${H.fmtCOP(suma)} de ${H.fmtCOP(total)} · faltan ${H.fmtCOP(falta)}` : `Repartido ${H.fmtCOP(suma)} de ${H.fmtCOP(total)} · se pasa por ${H.fmtCOP(-falta)}`;
     return { lig, total, suma, falta, texto };
@@ -232,7 +232,7 @@
       if (!opcional && !(num(p.valor) > 0)) er.valor = true;
       // Sin valor en pesos, «Cambiar valor» necesita una unidad de pago real (no «No aplica»): si no, la fila no diría nada.
       if (opcional && p.unidad === 'No aplica') er.unidad = true;
-    } else if (g.ligar && ((!g.varios && k === 'nuevo' && p.par) || (g.varios && ((k === 'ant' && g.nuevo.some((q) => String(q.par) === String(p.uid))) || (k === 'nuevo' && p.par)))) && !(num(p.valor) > 0)) er.valor = true; // el valor va en quien entra; en modo «varios», en quien sale (total) y en cada «entra» ligado (su parte)
+    } else if (g.ligar && ((!g.varios && k === 'nuevo' && p.vinculo) || (g.varios && ((k === 'ant' && g.nuevo.some((q) => String(q.vinculo) === String(p.uid))) || (k === 'nuevo' && p.vinculo)))) && !(num(p.valor) > 0)) er.valor = true; // el valor va en quien entra; en modo «varios», en quien sale (total) y en cada «entra» ligado (su parte)
     return er;
   }
   /**
@@ -253,25 +253,25 @@
     const celdasLiga = (p) => {
       if (g.varios) { // un «sale» cubre a varios «entra»: el valor total va en quien sale y a cada «entra» le toca su parte
         if (k === 'ant') {
-          const lg = g.nuevo.filter((q) => q.par && String(q.par) === String(p.uid)), er = errFila(g, p, k);
+          const lg = g.nuevo.filter((q) => q.vinculo && String(q.vinculo) === String(p.uid)), er = errFila(g, p, k);
           return `<td data-lbl="Ligado con">${lg.length ? `${lg.map((q) => e(q.nombre)).join(', ')}<small data-resto="${p.uid}" style="display:block">${e(reparto(g, p).texto)}</small>` : '—'}</td>
           <td data-lbl="Valor total (COP)"><input class="in-sm in-num ${er.valor ? 'err' : ''}" data-f="valor" inputmode="decimal" aria-label="Valor total en pesos" value="${e(verValor(p.valor))}" ${lg.length ? 'placeholder="Total"' : 'disabled placeholder="—"'}></td>`;
         }
         const er = errFila(g, p, k);
-        const ops = g.ant.map((s) => `<option value="${s.uid}" ${String(s.uid) === String(p.par) ? 'selected' : ''}>${e(s.nombre)}${multi(g) && s.servicio ? ` · ${e(s.servicio)}` : ''}</option>`).join('');
-        return `<td data-lbl="Ligar con"><select class="in-sm" data-f="par" aria-label="Ligar con quien sale"><option value="">Sin ligar</option>${ops}</select></td>
-        <td data-lbl="Valor (COP)"><input class="in-sm in-num ${er.valor ? 'err' : ''}" data-f="valor" inputmode="decimal" aria-label="Valor de este trabajador en pesos" value="${e(verValor(p.valor))}" ${p.par ? 'placeholder="0"' : 'disabled placeholder="—"'}></td>`;
+        const ops = g.ant.map((s) => `<option value="${s.uid}" ${String(s.uid) === String(p.vinculo) ? 'selected' : ''}>${e(s.nombre)}${multi(g) && s.servicio ? ` · ${e(s.servicio)}` : ''}</option>`).join('');
+        return `<td data-lbl="Ligar con"><select class="in-sm" data-f="vinculo" aria-label="Ligar con quien sale"><option value="">Sin ligar</option>${ops}</select></td>
+        <td data-lbl="Valor (COP)"><input class="in-sm in-num ${er.valor ? 'err' : ''}" data-f="valor" inputmode="decimal" aria-label="Valor de este trabajador en pesos" value="${e(verValor(p.valor))}" ${p.vinculo ? 'placeholder="0"' : 'disabled placeholder="—"'}></td>`;
       }
       if (k === 'nuevo') {
-        const tomados = new Set(g.nuevo.filter((q) => q !== p && q.par).map((q) => String(q.par)));
-        const ops = g.ant.filter((s) => !tomados.has(String(s.uid)) || String(s.uid) === String(p.par))
-          .map((s) => `<option value="${s.uid}" ${String(s.uid) === String(p.par) ? 'selected' : ''}>${e(s.nombre)}${multi(g) && s.servicio ? ` · ${e(s.servicio)}` : ''}</option>`).join('');
+        const tomados = new Set(g.nuevo.filter((q) => q !== p && q.vinculo).map((q) => String(q.vinculo)));
+        const ops = g.ant.filter((s) => !tomados.has(String(s.uid)) || String(s.uid) === String(p.vinculo))
+          .map((s) => `<option value="${s.uid}" ${String(s.uid) === String(p.vinculo) ? 'selected' : ''}>${e(s.nombre)}${multi(g) && s.servicio ? ` · ${e(s.servicio)}` : ''}</option>`).join('');
         const er = errFila(g, p, k);
-        return `<td data-lbl="Ligar con"><select class="in-sm" data-f="par" aria-label="Ligar con quien sale"><option value="">Sin ligar</option>${ops}</select></td>
-        <td data-lbl="Valor (COP)"><input class="in-sm in-num ${er.valor ? 'err' : ''}" data-f="valor" inputmode="decimal" aria-label="Valor en pesos" value="${e(verValor(p.valor))}" ${p.par ? 'placeholder="0"' : 'disabled placeholder="—"'}></td>`;
+        return `<td data-lbl="Ligar con"><select class="in-sm" data-f="vinculo" aria-label="Ligar con quien sale"><option value="">Sin ligar</option>${ops}</select></td>
+        <td data-lbl="Valor (COP)"><input class="in-sm in-num ${er.valor ? 'err' : ''}" data-f="valor" inputmode="decimal" aria-label="Valor en pesos" value="${e(verValor(p.valor))}" ${p.vinculo ? 'placeholder="0"' : 'disabled placeholder="—"'}></td>`;
       }
-      const otro = g.nuevo.find((q) => q.par && String(q.par) === String(p.uid));
-      return `<td data-lbl="Ligado con">${otro ? e(otro.nombre) : '—'}</td><td data-lbl="Valor (COP)" data-valpar="${p.uid}">${otro && num(otro.valor) > 0 ? `−${H.fmtCOP(num(otro.valor))}` : '—'}</td>`;
+      const otro = g.nuevo.find((q) => q.vinculo && String(q.vinculo) === String(p.uid));
+      return `<td data-lbl="Ligado con">${otro ? e(otro.nombre) : '—'}</td><td data-lbl="Valor (COP)" data-valvinculo="${p.uid}">${otro && num(otro.valor) > 0 ? `−${H.fmtCOP(num(otro.valor))}` : '—'}</td>`;
     };
     return `<div class="tabla-wrap tabla-wrap--plana"><table class="tabla tabla--personal"><thead><tr><th>#</th><th>Trabajador</th>${multi(g) ? '<th>Servicio</th>' : ''}${saldo ? '<th>Unidad de pago</th><th>Cantidad</th><th>Valor (COP)</th>' : ''}${lig ? `<th>${k === 'nuevo' ? 'Ligar con' : 'Ligado con'}</th><th>${g.varios && k === 'ant' ? 'Valor total (COP)' : 'Valor (COP)'}</th>` : ''}<th></th></tr></thead><tbody>${
       filas.map((p, i) => { const er = errFila(g, p, k), dup = dups.has(`${k}|${i}`); if (dup && multi(g)) er.servicio = true; return `<tr class="${saldo ? 'fila-p' : ''}${dup ? ' fila-dup' : ''}" data-k="${k}" data-i="${i}"${dup ? ' aria-invalid="true"' : ''}><td>${i + 1}</td>
@@ -287,7 +287,7 @@
         <tr class="fila-coment${dup ? ' fila-dup' : ''}" data-k="${k}" data-i="${i}"><td></td><td colspan="${saldo ? (multi(g) ? 5 : 4) : (multi(g) ? 2 : 1) + (lig ? 2 : 0)}"><input class="in-sm in-coment" data-f="comentario" maxlength="200" aria-label="Comentario de ${e(p.nombre)}" value="${e(p.comentario)}" placeholder="Comentario (opcional): motivo o detalle"></td><td></td></tr>`; }).join('')}</tbody></table></div>`;
   }
   /**
-   * Resultados del buscador de trabajadores: hasta 7 que coincidan por nombre o código y no estén ya en el grupo.
+   * Resultados del buscador de trabajadores: hasta 7 que coincidan por nombre, código o cédula y no estén ya en el grupo.
    * Si Cargoplanner no está conectado lo indica en vez de «Sin resultados».
    * @param {object} g
    * @param {string} q Texto buscado.
@@ -295,7 +295,7 @@
    */
   function listaPicker(g, q, k) {
     const u = usados(g, k), qq = q.trim().toLowerCase();
-    const todos = D.trabajadores.filter((t) => !u.has(t.cod) && (!qq || t.nombre.toLowerCase().includes(qq) || t.cod.toLowerCase().includes(qq))), r = todos.slice(0, 60);
+    const todos = D.trabajadores.filter((t) => !u.has(t.cod) && (!qq || t.nombre.toLowerCase().includes(qq) || t.cod.toLowerCase().includes(qq) || (t.cedula || '').includes(qq))), r = todos.slice(0, 60);
     const resto = todos.length > r.length ? `<li class="sin-res">Mostrando ${r.length} de ${todos.length}. Escribe para filtrar.</li>` : '';
     return r.length ? r.map((t) => `<li><button type="button" data-elegir="${e(t.cod)}"><span class="avatar avatar--sm">${e(iniciales(t.nombre))}</span><span>${e(t.nombre)}<small>${e(t.cod)}</small></span></button></li>`).join('') + resto
       : (D.cargoplannerConectado ? '<li class="sin-res">Sin resultados</li>' : '<li class="sin-res">Aún no hay conexión con Cargoplanner: no hay trabajadores para mostrar.</li>');
@@ -324,7 +324,7 @@
    * @returns {string}
    */
   function picker(g, k) {
-    return `<div class="picker" data-pk="${k}"><div class="buscador"><svg class="icon buscador-icono"><use href="#i-search"/></svg><input type="search" data-picker-q placeholder="Buscar trabajador por nombre o código" data-ph-movil="Nombre o código" aria-label="Buscar trabajador" autocomplete="off"></div><ul data-picker-lista ${g.picker === k ? '' : 'hidden'}>${g.picker === k ? listaPicker(g, '', k) : ''}</ul></div>`;
+    return `<div class="picker" data-pk="${k}"><div class="buscador"><svg class="icon buscador-icono"><use href="#i-search"/></svg><input type="search" data-picker-q placeholder="Buscar trabajador por nombre, código o cédula" data-ph-movil="Nombre, código o cédula" aria-label="Buscar trabajador" autocomplete="off"></div><ul data-picker-lista ${g.picker === k ? '' : 'hidden'}>${g.picker === k ? listaPicker(g, '', k) : ''}</ul></div>`;
   }
   /**
    * Barra «Asignar a varios»: define unidad, cantidad y valor una sola vez y los aplica a todos los trabajadores del grupo.
@@ -584,7 +584,7 @@
       const i = gDe(qt), g = S.grupos[i], k = qt.dataset.quitarTodos, n = g[k].length;
       if (n) {
         UI.confirmar({ titulo: 'Quitar trabajadores', texto: `¿Quitar ${n === 1 ? 'al trabajador' : `a los ${n} trabajadores`} de esta lista? Se pierden sus valores y comentarios.`, ok: 'Quitar todos' }).then((ok) => {
-          if (ok) { g[k] = []; g.picker = null; if (k === 'ant') g.nuevo.forEach((q) => { q.par = ''; q.valor = ''; }); renderPersonal(i); }
+          if (ok) { g[k] = []; g.picker = null; if (k === 'ant') g.nuevo.forEach((q) => { q.vinculo = ''; q.valor = ''; }); renderPersonal(i); }
         });
       }
       return;
@@ -630,7 +630,7 @@
     if (x) {
       const i = gDe(x), tr = x.closest('tr'), g = S.grupos[i], [quitado] = g[tr.dataset.k].splice(Number(tr.dataset.i), 1);
       // Si se quita a quien sale, quien entra ligado a él queda sin ligar y sin valor.
-      if (tr.dataset.k === 'ant' && quitado) g.nuevo.forEach((q) => { if (String(q.par) === String(quitado.uid)) { q.par = ''; q.valor = ''; } });
+      if (tr.dataset.k === 'ant' && quitado) g.nuevo.forEach((q) => { if (String(q.vinculo) === String(quitado.uid)) { q.vinculo = ''; q.valor = ''; } });
       renderPersonal(i);
     }
   });
@@ -663,9 +663,9 @@
     const c = t.closest('[data-f]'); if (!c) return;
     const tr = c.closest('tr'), g = S.grupos[i];
     if (c.dataset.f === 'valor' && g.tipo === 'cambio' && g.ligar && g.varios && tr.dataset.k === 'nuevo') { // tope: a cada «entra» solo se le puede asignar lo que aún resta por repartir del total de quien sale
-      const fila = g.nuevo[Number(tr.dataset.i)], sale = g.ant.find((x) => fila.par && String(x.uid) === String(fila.par));
+      const fila = g.nuevo[Number(tr.dataset.i)], sale = g.ant.find((x) => fila.vinculo && String(x.uid) === String(fila.vinculo));
       if (sale) {
-        const total = num(sale.valor) || 0, otros = g.nuevo.filter((q) => q !== fila && String(q.par) === String(sale.uid)).reduce((t, q) => t + Math.round((num(q.valor) || 0) * 100), 0);
+        const total = num(sale.valor) || 0, otros = g.nuevo.filter((q) => q !== fila && String(q.vinculo) === String(sale.uid)).reduce((t, q) => t + Math.round((num(q.valor) || 0) * 100), 0);
         const max = Math.max(0, Math.round(total * 100) - otros) / 100;
         if (num(c.value) > max) {
           c.value = max > 0 ? formatoValor(String(max).replace('.', ',')) : '';
@@ -675,11 +675,11 @@
     }
     g[tr.dataset.k][Number(tr.dataset.i)][c.dataset.f] = c.value; c.classList.remove('err');
     if (c.dataset.f === 'valor' && g.tipo === 'cambio' && g.ligar && g.varios) { // refleja en vivo cuánto se ha repartido del total de quien sale
-      const fila = g[tr.dataset.k][Number(tr.dataset.i)], sale = tr.dataset.k === 'ant' ? fila : g.ant.find((x) => fila.par && String(x.uid) === String(fila.par));
+      const fila = g[tr.dataset.k][Number(tr.dataset.i)], sale = tr.dataset.k === 'ant' ? fila : g.ant.find((x) => fila.vinculo && String(x.uid) === String(fila.vinculo));
       const cel = sale && elGrupo(i).querySelector(`[data-resto="${sale.uid}"]`); if (cel) cel.textContent = reparto(g, sale).texto;
     }
     if (c.dataset.f === 'valor' && g.tipo === 'cambio' && g.ligar && !g.varios && tr.dataset.k === 'nuevo') { // refleja en vivo el valor (negativo) en la fila de quien sale
-      const v = num(g.nuevo[Number(tr.dataset.i)].valor), cel = elGrupo(i).querySelector(`[data-valpar="${g.nuevo[Number(tr.dataset.i)].par}"]`);
+      const v = num(g.nuevo[Number(tr.dataset.i)].valor), cel = elGrupo(i).querySelector(`[data-valvinculo="${g.nuevo[Number(tr.dataset.i)].vinculo}"]`);
       if (cel) cel.textContent = v > 0 ? `−${H.fmtCOP(v)}` : '—';
     }
     if (c.dataset.f === 'valor' && g.tipo !== 'cambio') { const total = g.pers.reduce((s, p) => s + (num(p.valor) || 0), 0), tl = elGrupo(i).querySelector('.total-linea strong'); if (tl) tl.textContent = `Total ${H.fmtCOP(total)}`; }
@@ -712,8 +712,8 @@
       aplicarTipo(); return;
     }
     if (t.matches('[data-varios]')) { // «Un trabajador que sale cubre a varios»: al cambiar de modo se deshacen las ligaduras (los valores se piden de otra forma)
-      const g = S.grupos[i], activar = t.checked, hayLigas = g.nuevo.some((q) => q.par);
-      const aplicar = () => { g.varios = activar; [...g.ant, ...g.nuevo].forEach((p) => { p.par = ''; p.valor = ''; }); renderPersonal(i); };
+      const g = S.grupos[i], activar = t.checked, hayLigas = g.nuevo.some((q) => q.vinculo);
+      const aplicar = () => { g.varios = activar; [...g.ant, ...g.nuevo].forEach((p) => { p.vinculo = ''; p.valor = ''; }); renderPersonal(i); };
       if (hayLigas) UI.confirmar({ titulo: 'Cambiar el modo de valores', texto: 'Al cambiar este modo se quitan las ligaduras y los valores de este grupo. ¿Continuar?', ok: 'Continuar' }).then((ok) => { if (ok) aplicar(); else t.checked = !activar; });
       else aplicar();
       return;
@@ -730,7 +730,7 @@
     const tr = c.closest('tr'), g = S.grupos[i], p = g[tr.dataset.k][Number(tr.dataset.i)];
     p[c.dataset.f] = c.value;
     if (c.dataset.f === 'unidad') { p.cantidad = c.value === 'No aplica' ? '' : (p.cantidad || '1'); renderPersonal(i); }
-    else if (c.dataset.f === 'par') { if (!p.par) p.valor = ''; renderPersonal(i); } // ligar o desligar: repinta las dos listas
+    else if (c.dataset.f === 'vinculo') { if (!p.vinculo) p.valor = ''; renderPersonal(i); } // ligar o desligar: repinta las dos listas
     else if (c.dataset.f === 'servicio' && S.errores) renderPersonal(i); // al corregir el servicio se actualiza la marca de repetidos
     else c.classList.remove('err');
   });
@@ -838,17 +838,17 @@
       tipo: g.tipo, observacion: g.observacion.trim(), servicios: porTrab(g) && g.pers.length ? [...new Set(g.pers.map((p) => p.servicio).filter(Boolean))] : [...g.servicios], adjuntos: g.existentes.map((a) => a.id),
       detalles: g.tipo === 'cambio'
         ? (() => {
-          // Valores ligados: cada «entra» ligado numera su pareja (1, 2, ...) y comparte par y valor con el «sale» al que apunta; el resto va sin par ni valor.
-          const ligados = g.ligar ? g.nuevo.filter((p) => p.par && g.ant.some((s) => String(s.uid) === String(p.par))) : [];
+          // Valores ligados: cada «entra» ligado numera su pareja (1, 2, ...) y comparte vinculo y valor con el «sale» al que apunta; el resto va sin vinculo ni valor.
+          const ligados = g.ligar ? g.nuevo.filter((p) => p.vinculo && g.ant.some((s) => String(s.uid) === String(p.vinculo))) : [];
           // Modo «varios»: una pareja por cada «sale» con entrantes; quien sale lleva el total y cada «entra» el valor que se le asignó.
-          const conEntra = g.ligar && g.varios ? g.ant.filter((s) => ligados.some((q) => String(q.par) === String(s.uid))) : [];
+          const conEntra = g.ligar && g.varios ? g.ant.filter((s) => ligados.some((q) => String(q.vinculo) === String(s.uid))) : [];
           const ligaduraVarios = (p, sale) => {
-            if (sale) { const n = conEntra.indexOf(p); return n < 0 ? {} : { par: n + 1, valor: num(p.valor) }; }
-            const s = conEntra.find((x) => String(x.uid) === String(p.par));
-            return s ? { par: conEntra.indexOf(s) + 1, valor: num(p.valor) } : {};
+            if (sale) { const n = conEntra.indexOf(p); return n < 0 ? {} : { vinculo: n + 1, valor: num(p.valor) }; }
+            const s = conEntra.find((x) => String(x.uid) === String(p.vinculo));
+            return s ? { vinculo: conEntra.indexOf(s) + 1, valor: num(p.valor) } : {};
           };
           const ligadura = (p, sale) => {
-            if (g.varios) return ligaduraVarios(p, sale); const n = ligados.findIndex((q) => (sale ? String(q.par) === String(p.uid) : q === p)); return n < 0 ? {} : { par: n + 1, valor: num(ligados[n].valor) }; };
+            if (g.varios) return ligaduraVarios(p, sale); const n = ligados.findIndex((q) => (sale ? String(q.vinculo) === String(p.uid) : q === p)); return n < 0 ? {} : { vinculo: n + 1, valor: num(ligados[n].valor) }; };
           return [...g.ant.map((p) => ({ sentido: 'sale', servicio: p.servicio || g.servicios[0], codigo: p.cod, comentario: p.comentario.trim(), ...ligadura(p, true) })), ...g.nuevo.map((p) => ({ sentido: 'entra', servicio: p.servicio || g.servicios[0], codigo: p.cod, comentario: p.comentario.trim(), ...ligadura(p, false) }))];
         })()
         : g.pers.map((p) => ({ servicio: p.servicio || g.servicios[0], codigo: p.cod, unidad: p.unidad, cantidad: p.unidad === 'No aplica' ? null : numCant(p.cantidad), valor: g.tipo === 'cambio_valor' && !String(p.valor).trim() ? null : num(p.valor), comentario: p.comentario.trim() })),
@@ -883,20 +883,20 @@
     S.grupos = base.grupos.map((bg) => {
       const g = nuevoGrupo(bg.tipo); g.servicios = [...bg.servicios]; g.observacion = bg.observacion || '';
       if (modo === 'editar') g.existentes = (bg.archivos || []).map((a) => ({ ...a }));
-      const pers = (nombre, cod, d) => ({ nombre, cod, servicio: d.servicio, cantidad: '1', unidad: 'Jornal', valor: '', comentario: d.comentario || '', uid: ++uidN, par: '' });
+      const pers = (nombre, cod, d) => ({ nombre, cod, servicio: d.servicio, cantidad: '1', unidad: 'Jornal', valor: '', comentario: d.comentario || '', uid: ++uidN, vinculo: '' });
       if (bg.tipo === 'cambio') {
         const sale = bg.detalles.filter((d) => d.sentido === 'sale'), entra = bg.detalles.filter((d) => d.sentido === 'entra');
         g.ant = sale.map((d) => pers(d.trabajador, d.cod, d));
         g.nuevo = entra.map((d) => pers(d.trabajador, d.cod, d));
         // Valores ligados guardados: cada «entra» vuelve a apuntar al «sale» de su misma pareja.
         entra.forEach((d, j) => {
-          const s = d.par === undefined ? -1 : sale.findIndex((x) => x.par === d.par);
-          if (s >= 0) { g.nuevo[j].par = g.ant[s].uid; g.nuevo[j].valor = textoNum(d.valor); }
+          const s = d.vinculo === undefined ? -1 : sale.findIndex((x) => x.vinculo === d.vinculo);
+          if (s >= 0) { g.nuevo[j].vinculo = g.ant[s].uid; g.nuevo[j].valor = textoNum(d.valor); }
         });
         // Si algún par tiene más de un «entra», se carga en modo «varios»: el valor total vive en quien sale.
-        if (entra.some((d) => d.par !== undefined && entra.filter((x) => x.par === d.par).length > 1)) {
+        if (entra.some((d) => d.vinculo !== undefined && entra.filter((x) => x.vinculo === d.vinculo).length > 1)) {
           g.varios = true;
-          sale.forEach((d, s) => { if (d.par !== undefined) g.ant[s].valor = textoNum(d.valor); });
+          sale.forEach((d, s) => { if (d.vinculo !== undefined) g.ant[s].valor = textoNum(d.valor); });
         }
       }
       else g.pers = bg.detalles.map((d) => ({ ...pers(d.trabajador, d.cod, d), cantidad: textoNum(d.cantidad), unidad: d.unidad, valor: textoNum(d.valor), comentario: d.comentario || '' }));

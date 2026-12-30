@@ -86,10 +86,10 @@ async function listar(usuario, { ids, desde, hasta, extraIds } = {}, cliente = d
   const [grupos, servicios, cambios, saldos, adjuntos, eventos, aprobs] = await Promise.all([
     q('SELECT id, novedad_id, numero, tipo, observacion FROM grupos WHERE novedad_id = ANY($1::bigint[]) ORDER BY numero'),
     q('SELECT gs.grupo_id, gs.servicio_codigo, sv.nombre AS servicio_nombre FROM grupo_servicios gs JOIN servicios sv ON sv.codigo = gs.servicio_codigo JOIN grupos g ON g.id = gs.grupo_id WHERE g.novedad_id = ANY($1::bigint[]) ORDER BY gs.servicio_codigo'),
-    q('SELECT d.*, t.nombre AS trabajador_nombre FROM cambios d JOIN trabajadores t ON t.codigo = d.trabajador_codigo JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = ANY($1::bigint[]) ORDER BY d.sentido DESC, d.id'),
-    q('SELECT d.*, t.nombre AS trabajador_nombre FROM saldos d JOIN trabajadores t ON t.codigo = d.trabajador_codigo JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = ANY($1::bigint[]) ORDER BY d.id'),
+    q('SELECT d.*, t.nombre AS trabajador_nombre, t.cedula AS trabajador_cedula FROM cambios d JOIN trabajadores t ON t.codigo = d.trabajador_codigo JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = ANY($1::bigint[]) ORDER BY d.sentido DESC, d.id'),
+    q('SELECT d.*, t.nombre AS trabajador_nombre, t.cedula AS trabajador_cedula FROM saldos d JOIN trabajadores t ON t.codigo = d.trabajador_codigo JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = ANY($1::bigint[]) ORDER BY d.id'),
     q('SELECT id, novedad_id, grupo_numero, nombre, tamano_bytes FROM adjuntos WHERE novedad_id = ANY($1::bigint[]) ORDER BY id'),
-    q(`SELECT e.novedad_id, e.accion, u.nombre AS usuario, e.observacion, to_char(e.creado_en AT TIME ZONE 'America/Bogota', ${FMT}) AS fecha, e.creado_en
+    q(`SELECT e.novedad_id, e.accion, u.nombre AS usuario, e.resumen, to_char(e.creado_en AT TIME ZONE 'America/Bogota', ${FMT}) AS fecha, e.creado_en
          FROM novedad_eventos e JOIN usuarios u ON u.id = e.usuario_id WHERE e.novedad_id = ANY($1::bigint[]) ORDER BY e.creado_en, e.id`),
     q(`SELECT u.novedad_id, a.etapa, u.t, u.fid FROM ${UNIDADES_APROBADAS} u JOIN aprobaciones a ON a.detalle_aprobacion_id = u.da_id WHERE u.novedad_id = ANY($1::bigint[])`),
   ]);
@@ -98,13 +98,13 @@ async function listar(usuario, { ids, desde, hasta, extraIds } = {}, cliente = d
   const mAp = por(aprobs), mG = por(grupos), mS = por(servicios, 'grupo_id'), mC = por(cambios, 'grupo_id'), mA = por(saldos, 'grupo_id'), mAd = por(adjuntos), mE = por(eventos);
   /** Fila de cambios -> { servicio, sentido ('sale'|'entra'), trabajador, cod } (cambio de personal). */
   const detalleCambio = (d) => ({
-    id: Number(d.id), t: 'c', servicio: d.servicio_codigo, sentido: d.sentido, trabajador: d.trabajador_nombre, cod: d.trabajador_codigo, comentario: d.comentario || '',
+    id: Number(d.id), t: 'c', servicio: d.servicio_codigo, sentido: d.sentido, trabajador: d.trabajador_nombre, cod: d.trabajador_codigo, cedula: d.trabajador_cedula || '', comentario: d.comentario || '',
     // Solo si está ligado a otro trabajador: vinculo y valor (positivo; al que sale se le resta, al que entra se le suma). Sin ligar, el objeto queda igual que antes.
     ...(d.vinculo === null || d.vinculo === undefined ? {} : { vinculo: Number(d.vinculo), valor: Number(d.valor) }),
   });
   /** Fila de saldos -> { servicio, trabajador, doc, cod, cantidad, unidad, valor, comentario } (faltante, sobrante, cambio/pagar valor, servicios a pagar). */
   const detalleSaldo = (d) => ({
-    id: Number(d.id), t: 's', servicio: d.servicio_codigo, trabajador: d.trabajador_nombre, cod: d.trabajador_codigo,
+    id: Number(d.id), t: 's', servicio: d.servicio_codigo, trabajador: d.trabajador_nombre, cod: d.trabajador_codigo, cedula: d.trabajador_cedula || '',
     cantidad: n2(d.cantidad), unidad: d.unidad, valor: n2(d.valor), comentario: d.comentario || '',
   });
 
@@ -138,7 +138,7 @@ async function listar(usuario, { ids, desde, hasta, extraIds } = {}, cliente = d
       fechaCompletada: r.estado === 'completada' && ultimaNomina ? ultimaNomina.fecha : null,
       historial: ev.map((e) => ({
         accion: ACCIONES[e.accion],
-        usuario: e.usuario, fecha: e.fecha, obs: e.observacion || '',
+        usuario: e.usuario, fecha: e.fecha, obs: e.resumen || '',
       })),
     };
   });

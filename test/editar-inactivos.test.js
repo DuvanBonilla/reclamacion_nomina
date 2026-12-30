@@ -10,6 +10,7 @@ require.cache[rutaCp] = {
   id: rutaCp, filename: rutaCp, loaded: true,
   exports: {
     servicios: async () => [{ codigo: 'S1', nombre: 'Servicio uno', categoria: '' }],
+    trabajadoresRetirados: async () => [],
     trabajadores: async () => [{ codigo: 'T1', nombre: 'Ana Activa' }],
     catalogos: async () => ({ servicios: [], trabajadores: [] }), conectado: true,
   },

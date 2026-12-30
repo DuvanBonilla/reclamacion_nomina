@@ -27,12 +27,14 @@ const inicioSemestre = () => { const h = hoyBogota(); return `${h.slice(0, 4)}-$
  */
 async function datosApp(usuario, { extraIds } = {}) {
   const periodo = inicioSemestre();
-  const [novedades, cat, zs, coords] = await Promise.all([
+  const [novedades, cat, zs, coords, retirados] = await Promise.all([
     repo.listar(usuario, { desde: periodo, extraIds }),
     cargoplanner.catalogos(usuario.sede),
     // Solo las zonas y coordinadores de la sede activa.
     db.query('SELECT z.nombre AS zona, s.nombre AS subzona FROM sedes z JOIN subzonas s ON s.sede_id = z.id WHERE z.id = $1 ORDER BY s.id', [usuario.sedeId]),
     db.query('SELECT id, nombre, activo FROM coordinadores WHERE sede_id = $1 ORDER BY nombre', [usuario.sedeId]),
+    // Solo quien puede registrar novedades recibe los retirados; si Cargoplanner falla, catalogos() ya lo registró en consola.
+    usuario.permisos.some((p) => p.startsWith('registrar_')) ? cargoplanner.trabajadoresRetirados(usuario.sede).catch(() => []) : [],
   ]);
   const zonas = {};
   zs.rows.forEach((r) => { (zonas[r.zona] ||= []).push(r.subzona); });
@@ -45,6 +47,7 @@ async function datosApp(usuario, { extraIds } = {}) {
     zonas: propias,
     servicios: cat.servicios.map((s) => ({ id: s.codigo, nombre: s.nombre, categoria: s.categoria || '' })),
     trabajadores: cat.trabajadores.map((t) => ({ cod: t.codigo, nombre: t.nombre, cedula: t.cedula || '' })),
+    trabajadoresRetirados: retirados.map((t) => ({ cod: t.codigo, nombre: t.nombre, cedula: t.cedula || '' })),
     coordinadores: coords.rows,
     cargoplannerConectado: cargoplanner.conectado,
     unidades: ['Jornal', 'Hora', 'Caja', 'No aplica'],

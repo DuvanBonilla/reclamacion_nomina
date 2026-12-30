@@ -53,7 +53,8 @@ const SECCIONES = [
   <li>Unidades de pago: Jornal, Hora, Caja o No aplica. Con «No aplica» no se registra cantidad. La cantidad admite hasta 4 decimales y el valor en pesos, hasta 2.</li>
   <li>Las novedades no se copian; los grupos, sí.</li>
 </ul>
-<p>Solo se muestran los tipos de novedad que el usuario tiene permiso de registrar.</p>`,
+<p>Solo se muestran los tipos de novedad que el usuario tiene permiso de registrar.</p>
+<p>Para casos particulares, quien puede registrar novedades ve bajo el buscador de trabajadores la casilla <strong>Incluir retirados</strong>; los retirados aparecen marcados como «Retirado».</p>`,
   },
   {
     id: 'tipos', titulo: 'Tipos de novedad', icono: 'swap',

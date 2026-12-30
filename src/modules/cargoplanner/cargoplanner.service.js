@@ -197,6 +197,20 @@ function filtrarTrabajadores(lista, site) {
   return res;
 }
 
+/** Retirados de cada sede (registros ya convertidos); se llena al refrescar la lista de trabajadores. */
+const retirados = new Map();
+/** Retirados de la sede, con código, sin repetidos y sin los códigos de un activo (el activo manda). */
+function filtrarRetirados(lista, site, activos) {
+  const vistos = new Set(activos.map((t) => String(t[cfg.campos.trabajadorCodigo]).trim()));
+  return lista.filter((t) => {
+    if (site !== undefined && Number(t[cfg.campos.trabajadorSede]) !== site) return false;
+    if (!cfg.estadosRetirado.includes(t[cfg.campos.trabajadorEstado])) return false;
+    const cod = String(t[cfg.campos.trabajadorCodigo] ?? '').trim();
+    if (!cod || vistos.has(cod)) return false;
+    vistos.add(cod); return true;
+  });
+}
+
 /**
  * Convierte la lista de tareas de la API (`GET /task`, cada una con su lista `SubTask`) en la lista de servicios:
  * las subtareas activas de las tareas activas, sin códigos repetidos.
@@ -244,11 +258,28 @@ const servicios = async (sede) => {
  */
 const trabajadores = async (sede) => {
   const site = cfg.rutaTrabajadores ? siteOError(sede) : undefined;
-  return cargar(`trabajadores:${site}`, 'trabajadores', cfg.rutaTrabajadores, (lista) => filtrarTrabajadores(lista, site), (r) => ({
+  const aTrabajador = (r) => ({
     codigo: String(r[cfg.campos.trabajadorCodigo]).trim(),
     nombre: String(r[cfg.campos.trabajadorNombre] ?? '').trim(),
     cedula: String(r[cfg.campos.trabajadorDNI] ?? '').trim(),
-  }), site);
+  });
+  return cargar(`trabajadores:${site}`, 'trabajadores', cfg.rutaTrabajadores, (lista) => {
+    const activos = filtrarTrabajadores(lista, site);
+    // Una respuesta sin activos se considera fallo (se conserva la copia): tampoco pisa los retirados.
+    if (activos.length || !retirados.has(site)) retirados.set(site, filtrarRetirados(lista, site, activos).map(aTrabajador));
+    return activos;
+  }, aTrabajador, site);
+};
+
+/**
+ * Trabajadores retirados de la sede, con la misma forma que `trabajadores`. Salen de la misma consulta y la misma caché.
+ * @param {string} sede Nombre de la sede activa.
+ * @returns {Promise<Array<{codigo: string, nombre: string, cedula: string}>>}
+ */
+const trabajadoresRetirados = async (sede) => {
+  if (prueba) return prueba.retirados || [];
+  await trabajadores(sede); // misma caché y misma consulta
+  return retirados.get(cfg.rutaTrabajadores ? siteOError(sede) : undefined) || [];
 };
 
 /**
@@ -268,4 +299,4 @@ async function catalogos(sede) {
   return { servicios: s, trabajadores: t };
 }
 
-module.exports = { servicios, trabajadores, catalogos, conectado: !!cfg.url || !!prueba };
+module.exports = { servicios, trabajadores, trabajadoresRetirados, catalogos, conectado: !!cfg.url || !!prueba };

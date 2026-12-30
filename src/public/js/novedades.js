@@ -281,7 +281,7 @@
     const trab = H.D.trabajadores.find((t) => t.nombre === d.trabajador);
     const servs = d.servicio ? [d.servicio] : g.servicios;
     return sinTilde(d.trabajador).includes(q) || (d.cod || '').toLowerCase().includes(q) || (trab && trab.cod.toLowerCase().includes(q))
-      || H.D.trabajadores.some((t) => t.cod === d.cod && (t.cedula || '').includes(q))
+      || H.D.trabajadores.some((t) => t.cod === d.cod && (t.cedula || '').includes(q)) || (d.cedula || '').includes(q)
       || servs.some((sv) => String(sv).toLowerCase().includes(q) || sinTilde(H.nombreServicio(sv)).includes(q));
   }
   /** Celda de trabajador de una fila: nombre y código, más «Sale/Entra» (cambio de personal) o unidad, cantidad y valor (demás tipos). */
@@ -394,7 +394,7 @@
     const mas = ev.target.closest('[data-mas]');
     if (mas) { const c = mas.closest('.trab'), ab = !c.classList.contains('abierto'); c.classList.toggle('abierto', ab); mas.setAttribute('aria-expanded', String(ab)); return; }
     if ((id = q('data-ver')) !== null) { const bv = ev.target.closest('[data-ver]'); Detalle.abrir(id, bv.dataset.cod ? { grupo: Number(bv.dataset.grupo), cod: bv.dataset.cod, servicio: bv.dataset.servicio || '' } : null); }
-    else if ((id = q('data-editar')) !== null) location.href = RUTA(`/novedades/${id}/editar`);
+    else if ((id = q('data-editar')) !== null) { const nid = id; UI.confirmar({ titulo: 'Editar novedad', texto: `¿Quieres abrir la edición de la novedad ${nid}?`, ok: 'Editar', tipo: 'info' }).then((ok) => { if (ok) location.href = RUTA(`/novedades/${nid}/editar`); }); }
     else if ((id = q('data-anular')) !== null) Detalle.pedir('anular', get(id));
     else if ((id = q('data-reabrir')) !== null) Detalle.pedir('reabrir', get(id));
     else if ((id = q('data-verarch')) !== null) Detalle.abrir(id);

@@ -18,4 +18,10 @@ const nombres = [
 ];
 const trabajadores = nombres.map((nombre, i) => ({ codigo: String(7001 + i), nombre }));
 
-module.exports = { servicios, trabajadores };
+/** Retirados inventados (solo se ofrecen con la casilla «Incluir retirados»). */
+const retirados = [
+  { codigo: '7901', nombre: 'Ramiro Retirado', cedula: '900007901' },
+  { codigo: '7902', nombre: 'Nelson Retirado', cedula: '900007902' },
+];
+
+module.exports = { servicios, trabajadores, retirados };

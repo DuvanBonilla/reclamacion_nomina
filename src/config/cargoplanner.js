@@ -21,8 +21,10 @@ module.exports = {
     trabajadorSede: 'id_site',   // sede del trabajador: solo se ofrecen los de la sede del usuario
     trabajadorEstado: 'status',
   },
-  /** Estados de un trabajador que se ofrecen en el buscador (los demás, como DEACTIVATED o DISABLE, no salen). */
+  /** Estados de un trabajador que se ofrecen en el buscador (los demás no salen; los de `estadosRetirado` solo en el caso descrito abajo). */
   estadosTrabajador: ['AVALIABLE', 'ASSIGNED'],
+  /** Estados que se tratan como «retirado»: solo se ofrecen a quien puede registrar novedades, con la casilla marcada. */
+  estadosRetirado: ['DEACTIVATED', 'DISABLE'],
   /** Minutos que se guardan en memoria las listas antes de volver a consultar la API. */
   minutosCache: 3,
 };

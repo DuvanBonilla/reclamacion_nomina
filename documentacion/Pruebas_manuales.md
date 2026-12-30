@@ -94,6 +94,9 @@ Esperado:
 - [ ] Costos y Nómina ven las mismas vistas (Grupo / Individual) en Novedades.
 - [ ] En Configuración, los permisos de Aprobación y Administración no se muestran ni se editan; se asignan por rol.
 - [ ] Un usuario sin permiso que abre una dirección protegida ve "Acceso restringido".
+- [ ] Un usuario sin ningún permiso de registrar recibe `trabajadoresRetirados: []` en `#datos-app`; la casilla solo aparece si hay retirados.
+- [ ] Con algún permiso de registrar, la casilla **Incluir retirados** sale apagada; al marcarla aparecen los retirados con la marca «Retirado» en la lista y en la fila. En «Cambio de personal» las dos casillas se sincronizan.
+- [ ] En celular, revisar la altura del encabezado del panel y el contraste del texto de la casilla.
 
 ## 11. Sesión y seguridad básica
 - [ ] Iniciar y cerrar sesión funciona; tras cerrar, el botón "atrás" no muestra datos.

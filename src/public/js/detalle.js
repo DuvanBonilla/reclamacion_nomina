@@ -249,12 +249,12 @@
     } finally { ok.disabled = false; }
   });
 
-  /** Clic en un botón de acción del pie: «editar» navega al formulario; las demás piden confirmación. */
+  /** Clic en un botón de acción del pie: todas piden confirmación («editar», antes de abrir el formulario). */
   pie.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-accion]');
     if (!b) return;
     const a = b.dataset.accion;
-    if (a === 'editar') { location.href = RUTA(`/novedades/${actual.id}/editar`); return; }
+    if (a === 'editar') { const id = actual.id; UI.confirmar({ titulo: 'Editar novedad', texto: `¿Quieres abrir la edición de la novedad ${id}?`, ok: 'Editar', tipo: 'info' }).then((ok) => { if (ok) location.href = RUTA(`/novedades/${id}/editar`); }); return; }
     if (enfoque && ['aprobarCostos', 'aprobarNomina', 'devolver'].includes(a)) {
       const g = actual.grupos.find((x) => x.numero === enfoque.grupo);
       const fs = g ? g.detalles.filter((d) => d.cod === enfoque.cod && (!enfoque.servicio || (d.servicio || '') === enfoque.servicio)) : [];

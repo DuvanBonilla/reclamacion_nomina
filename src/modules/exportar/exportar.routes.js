@@ -22,7 +22,7 @@ const sinTilde = (x) => String(x ?? '').toLowerCase().normalize('NFD').replace(/
 const coincideTexto = (r, texto, cedulas = new Map()) => {
   const q = sinTilde(String(texto || '').slice(0, 100)).trim().replace(/^#/, '');
   if (!q) return true;
-  return String(r.id_novedad).startsWith(q) || [r.trabajador_nombre, r.trabajador_codigo, cedulas.get(r.trabajador_codigo), r.servicio_codigo, r.servicio_nombre].some((v) => sinTilde(v).includes(q));
+  return String(r.id_novedad).startsWith(q) || [r.trabajador_nombre, r.trabajador_codigo, cedulas.get(r.trabajador_codigo), r.trabajador_cedula, r.servicio_codigo, r.servicio_nombre].some((v) => sinTilde(v).includes(q));
 };
 /** Etiquetas de tipo de novedad tal como salen en el Excel. */
 const TIPOS = { cambio: 'Cambio de personal', faltante: 'Saldo faltante', sobrante: 'Saldo sobrante', cambio_valor: 'Cambiar valor', pagar_valor: 'Pagar valor', servicios_pagar: 'Servicios a pagar' };
@@ -199,7 +199,7 @@ router.post('/exportar', asyncH(async (req, res) => {
 
   // Modo «trabajadores»: una sola hoja, una fila por trabajador/movimiento con los datos generales de su novedad y grupo.
   if (req.body.modo === 'trabajadores') {
-    // La cédula no se guarda en la base: se toma de Cargoplanner; si no responde, se busca solo por los demás datos.
+    // La cédula se busca en la guardada en la base (incluye retirados) y en la de Cargoplanner; si este no responde, queda la guardada.
     const catalogo = req.body.q ? await cargoplanner.trabajadores(req.usuario.sede).catch(() => []) : [];
     const cedulas = new Map(catalogo.map((t) => [t.codigo, t.cedula]));
     const lista = filasRdt.filter((r) => tipoOk(r) && coincideTexto(r, req.body.q, cedulas)

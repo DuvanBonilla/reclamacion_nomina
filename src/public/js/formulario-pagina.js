@@ -19,6 +19,10 @@
 
   /** Estado del formulario: grupos[], errores (mostrar marcas de error tras un intento de guardar) y enviando (evita doble envío). */
   const S = { grupos: [], errores: false, enviando: false };
+  /** Retirados (solo llegan a quien puede registrar); la casilla se muestra si hay alguno. */
+  const RETIRADOS = D.trabajadoresRetirados || [], conRetirados = RETIRADOS.length > 0;
+  const esRetirado = (cod) => RETIRADOS.some((t) => t.cod === cod);
+  const MARCA_RET = ' <span class="pill-ap pill-ap--back">Retirado</span>';
   /** Máximo de adjuntos por grupo (igual que el servidor). */
   const MAX_ARCH = 5; // adjuntos por grupo
   /**
@@ -27,7 +31,7 @@
    * @returns {object} { tipo, servicios[códigos], ant[] (sale), nuevo[] (entra), pers[] (demás tipos), picker (lista abierta: 'ant'|'nuevo'|'pers'|null),
    *   archivos[File] nuevos, existentes[{id,nombre,tamano}] ya guardados }
    */
-  const nuevoGrupo = (tipo = '') => ({ tipo, observacion: '', servicios: [], ant: [], nuevo: [], pers: [], bulkMin: true, picker: null, archivos: [], existentes: [], ligar: true, varios: false });
+  const nuevoGrupo = (tipo = '') => ({ tipo, observacion: '', servicios: [], ant: [], nuevo: [], pers: [], bulkMin: true, picker: null, archivos: [], existentes: [], ligar: true, varios: false, retirados: false });
   /** Contador de identificadores de fila (uid): en «Cambio de personal» con valores ligados, quien entra apunta al uid de quien sale. */
   let uidN = 0;
   /**
@@ -37,7 +41,7 @@
    * @param {string} cod Código del trabajador.
    * @returns {{nombre:string,cod:string,servicio:string,cantidad:string,unidad:string,valor:string,comentario:string}}
    */
-  const persona = (g, cod, serv) => ({ nombre: (D.trabajadores.find((t) => t.cod === cod) || {}).nombre || '', cod, servicio: serv || (g.servicios.length === 1 ? g.servicios[0] : ''), cantidad: '1', unidad: 'Jornal', valor: '', comentario: '', uid: ++uidN, vinculo: '' });
+  const persona = (g, cod, serv) => ({ nombre: (D.trabajadores.find((t) => t.cod === cod) || RETIRADOS.find((t) => t.cod === cod) || {}).nombre || '', cod, servicio: serv || (g.servicios.length === 1 ? g.servicios[0] : ''), cantidad: '1', unidad: 'Jornal', valor: '', comentario: '', uid: ++uidN, vinculo: '' });
   /** Iniciales (hasta 2) de un nombre, para el avatar. */
   const iniciales = (n) => n.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
   /**
@@ -275,7 +279,7 @@
     };
     return `<div class="tabla-wrap tabla-wrap--plana"><table class="tabla tabla--personal"><thead><tr><th>#</th><th>Trabajador</th>${multi(g) ? '<th>Servicio</th>' : ''}${saldo ? '<th>Unidad de pago</th><th>Cantidad</th><th>Valor (COP)</th>' : ''}${lig ? `<th>${k === 'nuevo' ? 'Ligar con' : 'Ligado con'}</th><th>${g.varios && k === 'ant' ? 'Valor total (COP)' : 'Valor (COP)'}</th>` : ''}<th></th></tr></thead><tbody>${
       filas.map((p, i) => { const er = errFila(g, p, k), dup = dups.has(`${k}|${i}`); if (dup && multi(g)) er.servicio = true; return `<tr class="${saldo ? 'fila-p' : ''}${dup ? ' fila-dup' : ''}" data-k="${k}" data-i="${i}"${dup ? ' aria-invalid="true"' : ''}><td>${i + 1}</td>
-        <td><div class="persona persona--sm"><span class="avatar avatar--sm avatar--${k}">${e(iniciales(p.nombre))}</span><span class="persona-txt">${e(p.nombre)}<small>${e(p.cod)}</small>${dup ? `<em class="dup-msg" role="alert">${'Repetido: mismo trabajador y mismo servicio'}</em>` : ''}</span></div></td>
+        <td><div class="persona persona--sm"><span class="avatar avatar--sm avatar--${k}">${e(iniciales(p.nombre))}</span><span class="persona-txt">${e(p.nombre)}<small>${e(p.cod)}${esRetirado(p.cod) ? MARCA_RET : ''}</small>${dup ? `<em class="dup-msg" role="alert">${'Repetido: mismo trabajador y mismo servicio'}</em>` : ''}</span></div></td>
         ${multi(g) ? (porTrab(g)
           ? `<td data-lbl="Servicio"><div class="svc-busca"><input class="in-sm ${er.servicio ? 'err' : ''}" data-svc-q type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-label="Servicio de ${e(p.nombre)}" placeholder="Buscar por código o nombre" value="${e(etiquetaServ(p.servicio))}"><ul class="sugerencias svc-sug" data-svc-sug role="listbox" hidden></ul></div></td>`
           : `<td data-lbl="Servicio"><select class="in-sm ${er.servicio ? 'err' : ''}" data-f="servicio"><option value="">Elige</option>${opcionesServ(g, p.servicio)}</select></td>`) : ''}
@@ -295,9 +299,9 @@
    */
   function listaPicker(g, q, k) {
     const u = usados(g, k), qq = q.trim().toLowerCase();
-    const todos = D.trabajadores.filter((t) => !u.has(t.cod) && (!qq || t.nombre.toLowerCase().includes(qq) || t.cod.toLowerCase().includes(qq) || (t.cedula || '').includes(qq))), r = todos.slice(0, 60);
+    const todos = (g.retirados ? [...RETIRADOS, ...D.trabajadores] : D.trabajadores).filter((t) => !u.has(t.cod) && (!qq || t.nombre.toLowerCase().includes(qq) || t.cod.toLowerCase().includes(qq) || (t.cedula || '').includes(qq))), r = todos.slice(0, 60);
     const resto = todos.length > r.length ? `<li class="sin-res">Mostrando ${r.length} de ${todos.length}. Escribe para filtrar.</li>` : '';
-    return r.length ? r.map((t) => `<li><button type="button" data-elegir="${e(t.cod)}"><span class="avatar avatar--sm">${e(iniciales(t.nombre))}</span><span>${e(t.nombre)}<small>${e(t.cod)}</small></span></button></li>`).join('') + resto
+    return r.length ? r.map((t) => `<li><button type="button" data-elegir="${e(t.cod)}"><span class="avatar avatar--sm">${e(iniciales(t.nombre))}</span><span>${e(t.nombre)}<small>${e(t.cod)}${esRetirado(t.cod) ? MARCA_RET : ''}</small></span></button></li>`).join('') + resto
       : (D.cargoplannerConectado ? '<li class="sin-res">Sin resultados</li>' : '<li class="sin-res">Aún no hay conexión con Cargoplanner: no hay trabajadores para mostrar.</li>');
   }
   /**
@@ -343,7 +347,7 @@
     </div>`);
   /** Panel con título, contador de trabajadores, botón Agregar y la tabla de una lista de personal. */
   const panel = (g, k, titulo, clase) =>
-    `<div class="panel panel--${clase}"><header><span class="panel-ic">${icon('user')}</span><h3>${titulo} (${g[k].length})</h3>${picker(g, k)}
+    `<div class="panel panel--${clase}"><header><span class="panel-ic">${icon('user')}</span><div style="flex:0 0 auto;margin-right:auto"><h3>${titulo} (${g[k].length})</h3>${conRetirados ? `<label style="display:flex;gap:6px;align-items:center;margin-top:4px;font-size:12px;white-space:nowrap"><input type="checkbox" style="width:auto" data-retirados ${g.retirados ? 'checked' : ''}> Incluir retirados</label>` : ''}</div>${picker(g, k)}
       ${g[k].length ? `<button type="button" class="btn btn-light btn-sm btn-quitar-todos" data-quitar-todos="${k}" title="Quitar a todos los trabajadores de esta lista" aria-label="Quitar a todos los trabajadores de esta lista">${icon('trash', 'btn-icon')}</button>` : ''}
       </header>${pickerServ(g)}${k === 'pers' ? barraMasiva(g) : ''}${tabla(g, k)}</div>`;
 
@@ -716,6 +720,14 @@
       const aplicar = () => { g.varios = activar; [...g.ant, ...g.nuevo].forEach((p) => { p.vinculo = ''; p.valor = ''; }); renderPersonal(i); };
       if (hayLigas) UI.confirmar({ titulo: 'Cambiar el modo de valores', texto: 'Al cambiar este modo se quitan las ligaduras y los valores de este grupo. ¿Continuar?', ok: 'Continuar' }).then((ok) => { if (ok) aplicar(); else t.checked = !activar; });
       else aplicar();
+      return;
+    }
+    if (t.matches('[data-retirados]')) {
+      const g = S.grupos[i], pk = t.closest('header').querySelector('.picker'), ul = pk.querySelector('[data-picker-lista]'), q = pk.querySelector('[data-picker-q]');
+      g.retirados = t.checked;
+      elGrupo(i).querySelectorAll('[data-retirados]').forEach((c) => { c.checked = t.checked; }); // «sale» y «entra» comparten la opción
+      q.focus(); // abre esta lista y cierra las demás
+      ul.innerHTML = listaPicker(g, q.value, pk.dataset.pk); ul.hidden = false; ajustarAltura(ul);
       return;
     }
     if (t.matches('[data-pserv]')) { const g = S.grupos[i]; g.pickerServ = [...t.closest('.picker-serv').querySelectorAll('[data-pserv]:checked')].map((x) => x.value); renderPersonal(i); return; }

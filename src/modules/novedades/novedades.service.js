@@ -41,8 +41,10 @@ async function normalizar(d, sede, previos) {
   const descripcion = V.texto(d.descripcion, { campo: 'La descripción', max: 500 });
   const lista = V.lista(d.grupos, { campo: 'Grupos', min: 1, max: 20 });
 
-  const [catS, catT] = await Promise.all([cargoplanner.servicios(sede), cargoplanner.trabajadores(sede)]);
+  const [catS, catT, catR] = await Promise.all([cargoplanner.servicios(sede), cargoplanner.trabajadores(sede),
+    cargoplanner.trabajadoresRetirados(sede)]);
   const mapS = new Map(catS.map((s) => [s.codigo, s])), mapT = new Map(catT.map((t) => [t.codigo, t]));
+  catR.forEach((t) => { if (!mapT.has(t.codigo)) mapT.set(t.codigo, t); }); // también se aceptan los retirados; el activo manda
   // Al editar: lo que la novedad ya tenía sigue siendo válido aunque Cargoplanner ya no lo ofrezca (retiro del trabajador, servicio inactivo).
   if (previos) {
     previos.servicios.forEach((s, c) => { if (!mapS.has(c)) mapS.set(c, s); });
@@ -246,7 +248,7 @@ async function ubicacion(c, usuario, d, idActual) {
  * @param {string} [obs] Observación opcional.
  */
 async function evento(c, id, accion, usuario, obs) {
-  await c.query('INSERT INTO novedad_eventos (novedad_id, accion, usuario_id, observacion) VALUES ($1,$2,$3,$4)', [id, accion, usuario.id, obs || null]);
+  await c.query('INSERT INTO novedad_eventos (novedad_id, accion, usuario_id, resumen) VALUES ($1,$2,$3,$4)', [id, accion, usuario.id, obs || null]);
 }
 
 /**

@@ -10,6 +10,7 @@ doble('modules/adjuntos/adjuntos.service.js', {});
 doble('modules/novedades/novedades.repo.js', {});
 doble('modules/cargoplanner/cargoplanner.service.js', {
   servicios: async () => [{ codigo: 'S1', nombre: 'Servicio 1' }],
+  trabajadoresRetirados: async () => [],
   trabajadores: async () => ['T1', 'T2', 'T3', 'T4'].map((c) => ({ codigo: c, nombre: `Trabajador ${c}` })),
 });
 const { normalizar } = require(src('modules/novedades/novedades.service.js'));

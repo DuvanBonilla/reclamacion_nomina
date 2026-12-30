@@ -87,21 +87,21 @@ async function normalizar(d, sede, previos) {
         if (!['sale', 'entra'].includes(x.sentido)) throw bad(`${etiqueta}: indica si cada trabajador sale o entra.`);
         const t = unico(trabajador(x.codigo), x);
         const comentario = V.texto(x.comentario, { campo: `${etiqueta}: el comentario de ${t.nombre}`, max: 200, unaLinea: true });
-        // Valores ligados (opcional): «par» y «valor» llegan juntos; sin ellos la fila queda como siempre (sin valor).
-        const ligada = x.par !== undefined && x.par !== null && x.par !== '';
+        // Valores ligados (opcional): «vinculo» y «valor» llegan juntos; sin ellos la fila queda como siempre (sin valor).
+        const ligada = x.vinculo !== undefined && x.vinculo !== null && x.vinculo !== '';
         if (!ligada && x.valor !== undefined && x.valor !== null && x.valor !== '') throw bad(`${etiqueta}: el valor de ${t.nombre} necesita estar ligado a otro trabajador.`);
-        let par = null, valor = null;
+        let vinculo = null, valor = null;
         if (ligada) {
-          par = Number(x.par);
-          if (!Number.isInteger(par) || par < 1 || par > 200) throw bad(`${etiqueta}: la pareja de ${t.nombre} no es válida.`);
+          vinculo = Number(x.vinculo);
+          if (!Number.isInteger(vinculo) || vinculo < 1 || vinculo > 200) throw bad(`${etiqueta}: la pareja de ${t.nombre} no es válida.`);
           valor = dinero(x.valor, `${etiqueta}: el valor de ${t.nombre}`);
         }
-        return { sentido: x.sentido, servicio: servicioDe(x), t, comentario: comentario || null, par, valor };
+        return { sentido: x.sentido, servicio: servicioDe(x), t, comentario: comentario || null, vinculo, valor };
       });
       // Cada pareja tiene exactamente un trabajador que sale y uno o varios que entran. Lo que entra debe sumar lo mismo que el valor de quien sale
       // (con un solo «entra», el mismo valor; con varios, el valor de quien sale repartido entre ellos). Se compara en centavos.
       const pares = new Map();
-      detalles.filter((d) => d.par !== null).forEach((d) => { const p = pares.get(d.par) || { sale: [], entra: [] }; p[d.sentido].push(d); pares.set(d.par, p); });
+      detalles.filter((d) => d.vinculo !== null).forEach((d) => { const p = pares.get(d.vinculo) || { sale: [], entra: [] }; p[d.sentido].push(d); pares.set(d.vinculo, p); });
       pares.forEach((p) => {
         if (p.sale.length !== 1 || !p.entra.length) throw bad(`${etiqueta}: cada valor ligado necesita un trabajador que sale y al menos uno que entra.`);
         const centavos = (v) => Math.round(v * 100);
@@ -127,29 +127,52 @@ async function normalizar(d, sede, previos) {
 }
 
 /**
+ * Guarda o actualiza en servicios y trabajadores los que usa la novedad, con el nombre de Cargoplanner. Un nombre o una cédula vacíos no borran lo guardado.
+ * Una sola sentencia por tabla y ordenada por código: dos guardados simultáneos bloquean en el mismo orden y no se traban entre sí.
+ * @param {pg.PoolClient} c Conexión dentro de la transacción del llamador.
+ * @param {{grupos: object[]}} n Resultado de normalizar().
+ */
+async function guardarCatalogos(c, n) {
+  const serv = [...new Map(n.grupos.flatMap((g) => g.servicios).map((s) => [s.codigo, s])).values()];
+  const trab = [...new Map(n.grupos.flatMap((g) => g.detalles).map((x) => [x.t.codigo, x.t])).values()];
+  await c.query(
+    `INSERT INTO servicios AS s (codigo, nombre)
+     SELECT x.codigo, x.nombre FROM unnest($1::text[], $2::text[]) AS x(codigo, nombre) ORDER BY x.codigo
+     ON CONFLICT (codigo) DO UPDATE SET nombre = EXCLUDED.nombre WHERE EXCLUDED.nombre <> '' AND s.nombre <> EXCLUDED.nombre`,
+    [serv.map((s) => s.codigo), serv.map((s) => s.nombre)]);
+  await c.query(
+    `INSERT INTO trabajadores AS t (codigo, nombre, cedula)
+     SELECT x.codigo, x.nombre, x.cedula FROM unnest($1::text[], $2::text[], $3::text[]) AS x(codigo, nombre, cedula) ORDER BY x.codigo
+     ON CONFLICT (codigo) DO UPDATE SET nombre = COALESCE(NULLIF(EXCLUDED.nombre, ''), t.nombre), cedula = COALESCE(EXCLUDED.cedula, t.cedula)
+      WHERE (t.nombre, t.cedula) IS DISTINCT FROM (COALESCE(NULLIF(EXCLUDED.nombre, ''), t.nombre), COALESCE(EXCLUDED.cedula, t.cedula))`,
+    [trab.map((t) => t.codigo), trab.map((t) => t.nombre), trab.map((t) => t.cedula || null)]);
+}
+
+/**
  * Inserta los grupos de una novedad ya normalizada con sus servicios y detalles.
- * cambio -> detalle_cambios; los demás tipos -> detalle_saldos. El número de grupo es la posición + 1.
+ * cambio -> cambios; los demás tipos -> saldos. El número de grupo es la posición + 1.
  * @param {pg.PoolClient} c Conexión dentro de la transacción del llamador.
  * @param {number} id Id de la novedad.
  * @param {{grupos: object[]}} n Resultado de normalizar().
  */
 async function guardarGrupos(c, id, n) {
+  await guardarCatalogos(c, n);
   for (const [i, g] of n.grupos.entries()) {
     const gid = (await c.query('INSERT INTO grupos (novedad_id, numero, tipo, observacion) VALUES ($1,$2,$3,$4) RETURNING id', [id, i + 1, g.tipo, g.observacion])).rows[0].id;
     for (const s of g.servicios) {
-      await c.query('INSERT INTO grupo_servicios (grupo_id, servicio_codigo, servicio_nombre) VALUES ($1,$2,$3)', [gid, s.codigo, s.nombre]);
+      await c.query('INSERT INTO grupo_servicios (grupo_id, servicio_codigo) VALUES ($1,$2)', [gid, s.codigo]);
     }
     for (const x of g.detalles) {
       if (g.tipo === 'cambio') {
         await c.query(
-          `INSERT INTO detalle_cambios (grupo_id, sentido, servicio_codigo, trabajador_codigo, trabajador_nombre, comentario, valor, par)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
-          [gid, x.sentido, x.servicio, x.t.codigo, x.t.nombre, x.comentario, x.valor, x.par]);
+          `INSERT INTO cambios (grupo_id, sentido, servicio_codigo, trabajador_codigo, comentario, valor, vinculo)
+           VALUES ($1,$2,$3,$4,$5,$6,$7)`,
+          [gid, x.sentido, x.servicio, x.t.codigo, x.comentario, x.valor, x.vinculo]);
       } else {
         await c.query(
-          `INSERT INTO detalle_saldos (grupo_id, tipo, servicio_codigo, trabajador_codigo, trabajador_nombre, unidad, cantidad, valor, comentario)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
-          [gid, g.tipo, x.servicio, x.t.codigo, x.t.nombre, x.unidad, x.cantidad, x.valor, x.comentario]);
+          `INSERT INTO saldos (grupo_id, servicio_codigo, trabajador_codigo, unidad, cantidad, valor, comentario)
+           VALUES ($1,$2,$3,$4,$5,$6,$7)`,
+          [gid, x.servicio, x.t.codigo, x.unidad, x.cantidad, x.valor, x.comentario]);
       }
     }
   }
@@ -160,18 +183,22 @@ async function guardarGrupos(c, id, n) {
  * Cargoplanner ya no los ofrezca. Ver el parámetro `previos` de normalizar().
  * @param {number} id Novedad.
  * @param {number} sedeId Sede activa del usuario (si la novedad es de otra sede no se devuelve nada).
- * @returns {Promise<{trabajadores: Map<string,{codigo:string,nombre:string}>, servicios: Map<string,{codigo:string,nombre:string}>}>}
+ * @returns {Promise<{trabajadores: Map<string,{codigo:string,nombre:string,cedula:?string}>, servicios: Map<string,{codigo:string,nombre:string}>}>}
  */
 async function previosDe(id, sedeId) {
   const [s, t] = await Promise.all([
-    db.query(`SELECT DISTINCT gs.servicio_codigo AS codigo, gs.servicio_nombre AS nombre
-                FROM grupo_servicios gs JOIN grupos g ON g.id = gs.grupo_id JOIN novedades n ON n.id = g.novedad_id JOIN zonas z ON z.id = n.zona_id
+    db.query(`SELECT DISTINCT sv.codigo, sv.nombre
+                FROM grupo_servicios gs JOIN servicios sv ON sv.codigo = gs.servicio_codigo JOIN grupos g ON g.id = gs.grupo_id
+                JOIN novedades n ON n.id = g.novedad_id JOIN subzonas z ON z.id = n.subzona_id
                WHERE n.id = $1 AND z.sede_id = $2`, [id, sedeId]),
-    db.query(`SELECT d.trabajador_codigo AS codigo, d.trabajador_nombre AS nombre FROM detalle_cambios d JOIN grupos g ON g.id = d.grupo_id JOIN novedades n ON n.id = g.novedad_id JOIN zonas z ON z.id = n.zona_id WHERE n.id = $1 AND z.sede_id = $2
-              UNION
-              SELECT d.trabajador_codigo, d.trabajador_nombre FROM detalle_saldos d JOIN grupos g ON g.id = d.grupo_id JOIN novedades n ON n.id = g.novedad_id JOIN zonas z ON z.id = n.zona_id WHERE n.id = $1 AND z.sede_id = $2`, [id, sedeId]),
+    db.query(`SELECT DISTINCT t.codigo, t.nombre, t.cedula
+                FROM (SELECT grupo_id, trabajador_codigo FROM cambios UNION ALL SELECT grupo_id, trabajador_codigo FROM saldos) d
+                JOIN trabajadores t ON t.codigo = d.trabajador_codigo JOIN grupos g ON g.id = d.grupo_id
+                JOIN novedades n ON n.id = g.novedad_id JOIN subzonas z ON z.id = n.subzona_id
+               WHERE n.id = $1 AND z.sede_id = $2`, [id, sedeId]),
   ]);
-  return { servicios: new Map(s.rows.map((r) => [r.codigo, r])), trabajadores: new Map(t.rows.map((r) => [r.codigo, r])) };
+  return { servicios: new Map(s.rows.map((r) => [r.codigo, r])),
+    trabajadores: new Map(t.rows.map((r) => [r.codigo, r])) };
 }
 
 /** ¿El usuario tiene el permiso `p`? (u.permisos es el arreglo de códigos asignados). */
@@ -187,27 +214,27 @@ const tiene = (u, p) => u.permisos.includes(p);
  * @param {object} usuario Quien registra/edita.
  * @param {{zona:string, subzona:string, coordinadorId:number}} d Datos crudos del formulario.
  * @param {number} [idActual] Novedad que se edita (para conservar su coordinador).
- * @returns {Promise<{subzonaId:number, zonaId:number, coordinadorId:number}>}
+ * @returns {Promise<{subzonaId:number, coordinadorId:number}>}
  * @throws {ErrorApp} 400 si falta zona/coordinador; 403 si la zona no es la del coordinador.
  */
 async function ubicacion(c, usuario, d, idActual) {
   const { rows } = await c.query(
-    `SELECT s.id AS subzona_id, s.zona_id FROM subzonas s JOIN zonas z ON z.id = s.zona_id WHERE z.nombre = $1 AND s.nombre = $2`,
+    `SELECT s.id AS subzona_id, s.sede_id FROM subzonas s JOIN sedes z ON z.id = s.sede_id WHERE z.nombre = $1 AND s.nombre = $2`,
     [String(d.zona || ''), String(d.subzona || '')]);
   if (!rows[0]) throw bad('Selecciona la zona específica.');
-  const { subzona_id: subzonaId, zona_id: zonaId } = rows[0];
+  const { subzona_id: subzonaId, sede_id: zonaId } = rows[0]; // la zona de una novedad es su sede
   if (usuario.rolCodigo === 'coordinador') {
     if (zonaId !== usuario.zonaId) throw new ErrorApp(403, 'Solo puedes registrar novedades de tu zona.');
   }
   // La zona debe ser de la sede en la que se trabaja (la del usuario o la que eligió el administrador).
-  if (!(await c.query('SELECT 1 FROM zonas WHERE id = $1 AND sede_id = $2', [zonaId, usuario.sedeId])).rows[0]) throw new ErrorApp(403, 'Solo puedes registrar novedades de tu sede.');
+  if (zonaId !== usuario.sedeId) throw new ErrorApp(403, 'Solo puedes registrar novedades de tu sede.');
   const cid = Number(d.coordinadorId);
   if (!Number.isSafeInteger(cid) || cid < 1) throw bad('Selecciona el coordinador.');
   /** Al editar se conserva el coordinador original aunque ya esté inactivo. */
   const r = await c.query(
     `SELECT id FROM coordinadores WHERE id = $1 AND sede_id = $3 AND (activo OR id = (SELECT coordinador_id FROM novedades WHERE id = $2))`, [cid || 0, Number(idActual) || 0, usuario.sedeId]);
   if (!r.rows[0]) throw bad('Selecciona el coordinador.');
-  return { subzonaId, zonaId, coordinadorId: cid };
+  return { subzonaId, coordinadorId: cid };
 }
 
 /**
@@ -321,9 +348,9 @@ async function crear(usuario, datos, archivos) {
     const id = await db.withTransaction(async (c) => {
       const u = await ubicacion(c, usuario, datos);
       const { rows } = await c.query(
-        `INSERT INTO novedades (id, fecha_novedad, zona_id, subzona_id, coordinador_id, registrado_por, descripcion) OVERRIDING SYSTEM VALUE
-         VALUES (COALESCE($7::bigint, nextval(pg_get_serial_sequence('novedades', 'id'))), $1,$2,$3,$4,$5,$6) RETURNING id`,
-        [n.fecha, u.zonaId, u.subzonaId, u.coordinadorId, usuario.id, n.descripcion || null, idReservado]);
+        `INSERT INTO novedades (id, fecha_novedad, subzona_id, coordinador_id, registrado_por, descripcion) OVERRIDING SYSTEM VALUE
+         VALUES (COALESCE($6::bigint, nextval(pg_get_serial_sequence('novedades', 'id'))), $1,$2,$3,$4,$5) RETURNING id`,
+        [n.fecha, u.subzonaId, u.coordinadorId, usuario.id, n.descripcion || null, idReservado]);
       const nid = Number(rows[0].id);
       await guardarGrupos(c, nid, n);
       for (const [i, lista] of guardados.entries()) await adjuntos.registrar(c, nid, i + 1, lista);
@@ -358,21 +385,20 @@ async function editar(usuario, id, datos, archivos) {
   let rutasQuitadas = [];
   try {
     await db.withTransaction(async (c) => {
-      const act = (await c.query(`SELECT n.estado, n.zona_id, n.version, z.sede_id, to_char(n.fecha_novedad, 'YYYY-MM-DD') AS fecha, n.subzona_id, n.coordinador_id
-                                    FROM novedades n JOIN zonas z ON z.id = n.zona_id WHERE n.id = $1 FOR UPDATE OF n`, [id])).rows[0];
-      if (!act || act.sede_id !== usuario.sedeId || (usuario.rolCodigo === 'coordinador' && act.zona_id !== usuario.zonaId)) throw new ErrorApp(404, 'La novedad no existe.');
+      const act = await bloquear(c, id);
+      if (!act || act.sede_id !== usuario.sedeId || (usuario.rolCodigo === 'coordinador' && act.sede_id !== usuario.zonaId)) throw new ErrorApp(404, 'La novedad no existe.');
       versionVigente(act, datos.version);
       // Solo se edita mientras está en Costos o devuelta; si ya pasó a Nómina, primero se devuelve.
       if (!['pendiente_costos', 'devuelta'].includes(act.estado)) throw new ErrorApp(409, 'Esta novedad no se puede editar en su estado actual. Si requiere cambios, devuélvela primero.');
       const u = await ubicacion(c, usuario, datos, id);
       // La fecha (semana de pago), la zona y el coordinador valen para toda la novedad: con algo ya aprobado por Nómina no se cambian (igual que no se cambia una fila aprobada por Nómina).
       if ((n.fecha !== act.fecha || u.subzonaId !== act.subzona_id || u.coordinadorId !== act.coordinador_id)
-        && (await c.query("SELECT 1 FROM aprobaciones WHERE novedad_id = $1 AND etapa = 'nomina' LIMIT 1", [id])).rows[0]) {
+        && (await leerAprobaciones(c, id)).some((a) => a.etapa === 'nomina')) {
         throw new ErrorApp(409, 'Nómina ya aprobó a algún trabajador de esta novedad: no se puede cambiar la fecha, la zona ni el coordinador. Devuelve primero la novedad.');
       }
       await c.query(
-        `UPDATE novedades SET fecha_novedad=$2, zona_id=$3, subzona_id=$4, coordinador_id=$5, descripcion=$6, version=version+1 WHERE id=$1`,
-        [id, n.fecha, u.zonaId, u.subzonaId, u.coordinadorId, n.descripcion || null]);
+        `UPDATE novedades SET fecha_novedad=$2, subzona_id=$3, coordinador_id=$4, descripcion=$5 WHERE id=$1`,
+        [id, n.fecha, u.subzonaId, u.coordinadorId, n.descripcion || null]);
       // Quien edita solo puede agregar tipos de grupo para los que tiene permiso de registro; los tipos que la novedad ya tenía se pueden seguir editando.
       const tiposPrevios = new Set((await c.query('SELECT tipo FROM grupos WHERE novedad_id = $1', [id])).rows.map((r) => r.tipo));
       if (n.grupos.some((g) => !tiposPrevios.has(g.tipo) && TIPOS_SIN_OFRECER.includes(g.tipo))) throw new ErrorApp(400, 'Alguno de los tipos de novedad elegidos ya no está disponible para nuevos registros.');
@@ -387,7 +413,6 @@ async function editar(usuario, id, datos, archivos) {
       const adjCambio = (viejo, nuevo) => guardados[nuevo - 1].length > 0 || [...conservar[nuevo - 1]].sort((a, b) => a - b).join() !== (adjAntes.get(viejo) || []).join();
       const aprobAntes = await aprobacionesPorClave(c, id);
       await c.query('DELETE FROM grupos WHERE novedad_id = $1', [id]);
-      await c.query('DELETE FROM aprobaciones WHERE novedad_id = $1', [id]);
       await guardarGrupos(c, id, n);
       await conservarAprobaciones(c, id, aprobAntes, adjCambio);
       const todos = conservar.flat();
@@ -416,8 +441,26 @@ async function editar(usuario, id, datos, archivos) {
 }
 
 /**
+ * Bloquea la novedad y devuelve sus datos con `version` = id de su último evento (toda modificación registra un evento).
+ * El evento se lee en una sentencia posterior al bloqueo: dentro del mismo FOR UPDATE se podría ver el valor anterior al cambio que se estaba esperando.
+ * @param {pg.PoolClient} c @param {number} id Novedad. @returns {Promise<object|undefined>}
+ */
+async function bloquear(c, id) {
+  const act = (await c.query(`SELECT estado, subzona_id, coordinador_id, to_char(fecha_novedad, 'YYYY-MM-DD') AS fecha
+                                FROM novedades WHERE id = $1 FOR UPDATE`, [id])).rows[0];
+  if (act) {
+    const x = (await c.query(`SELECT (SELECT COALESCE(max(id), 0) FROM novedad_eventos WHERE novedad_id = $1) AS version,
+                                     (SELECT sede_id FROM subzonas WHERE id = $2) AS sede_id`, [id, act.subzona_id])).rows[0];
+    act.version = Number(x.version);
+    act.sede_id = x.sede_id; // la sede de la novedad es la de su subzona
+  }
+  return act;
+}
+
+/**
  * Control de cambios simultáneos: si el cliente envió la versión que vio y la novedad ya cambió, se rechaza con 409
  * para no pisar el trabajo de otra persona. Si no envía versión (clientes antiguos) no se comprueba.
+ * La versión de una novedad es el id de su último evento (ver bloquear).
  * @param {{version:number}} act Fila bloqueada de la novedad.
  * @param {*} enviada Versión que tenía el cliente.
  * @throws {ErrorApp} 409 si la versión ya no es la vigente.
@@ -429,6 +472,25 @@ function versionVigente(act, enviada) {
 
 
 // ── Aprobación por trabajador, por grupo y por novedad ──
+/** Condición que une una unidad x(t, f) con su fila de detalle_aprobacion (da): 'c' = cambios, 's' = saldos, 'g' = grupo sin trabajadores. */
+const ES_UNIDAD = "((x.t = 'c' AND da.cambio_id = x.f) OR (x.t = 's' AND da.saldo_id = x.f) OR (x.t = 'g' AND da.grupo_id = x.f))";
+/** Aprobaciones de una novedad: [{t, fid, etapa, usuario_id, creado_en}]. */
+const leerAprobaciones = async (c, id) => (await c.query(
+  `SELECT u.t, u.fid, a.etapa, a.usuario_id, a.creado_en
+     FROM ${repo.UNIDADES_APROBADAS} u JOIN aprobaciones a ON a.detalle_aprobacion_id = u.da_id WHERE u.novedad_id = $1`, [id])).rows;
+/** Guarda la aprobación de una etapa para varias unidades (tipos[i], ids[i]); lo ya aprobado no se toca. `creadoEn` conserva la fecha original al editar. */
+async function guardarAprobaciones(c, etapa, usuarioId, tipos, ids, creadoEn = null) {
+  await c.query(
+    `INSERT INTO detalle_aprobacion (cambio_id, saldo_id, grupo_id)
+     SELECT CASE WHEN x.t = 'c' THEN x.f END, CASE WHEN x.t = 's' THEN x.f END, CASE WHEN x.t = 'g' THEN x.f END
+       FROM unnest($1::text[], $2::bigint[]) AS x(t, f) ON CONFLICT DO NOTHING`, [tipos, ids]);
+  await c.query(
+    `INSERT INTO aprobaciones (detalle_aprobacion_id, etapa, usuario_id, creado_en)
+     SELECT da.id, $1::text, $2::integer, COALESCE($5::timestamptz, now())
+       FROM unnest($3::text[], $4::bigint[]) AS x(t, f) JOIN detalle_aprobacion da ON ${ES_UNIDAD}
+     ON CONFLICT DO NOTHING`, [etapa, usuarioId, tipos, ids, creadoEn]);
+}
+
 /**
  * Unidades aprobables de una novedad: cada trabajador (fila de detalle) y cada grupo que no tiene trabajadores.
  * @param {pg.PoolClient} c
@@ -437,12 +499,12 @@ function versionVigente(act, enviada) {
  */
 async function unidades(c, id) {
   const { rows } = await c.query(
-    `SELECT 'c' AS t, d.id AS fid, g.numero AS grupo, d.trabajador_nombre AS nombre FROM detalle_cambios d JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = $1
-     UNION ALL SELECT 's', d.id, g.numero, d.trabajador_nombre FROM detalle_saldos d JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = $1
+    `SELECT 'c' AS t, d.id AS fid, g.numero AS grupo, t.nombre AS nombre FROM cambios d JOIN trabajadores t ON t.codigo = d.trabajador_codigo JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = $1
+     UNION ALL SELECT 's', d.id, g.numero, t.nombre FROM saldos d JOIN trabajadores t ON t.codigo = d.trabajador_codigo JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = $1
      UNION ALL SELECT 'g', g.id, g.numero, 'Grupo ' || g.numero FROM grupos g WHERE g.novedad_id = $1
-       AND NOT EXISTS (SELECT 1 FROM detalle_cambios d WHERE d.grupo_id = g.id) AND NOT EXISTS (SELECT 1 FROM detalle_saldos d WHERE d.grupo_id = g.id)`, [id]);
-  const ap = (await c.query('SELECT fila_tipo, fila_id, etapa FROM aprobaciones WHERE novedad_id = $1', [id])).rows;
-  const hechas = new Set(ap.map((a) => `${a.fila_tipo}${a.fila_id}|${a.etapa}`));
+       AND NOT EXISTS (SELECT 1 FROM cambios d WHERE d.grupo_id = g.id) AND NOT EXISTS (SELECT 1 FROM saldos d WHERE d.grupo_id = g.id)`, [id]);
+  const ap = await leerAprobaciones(c, id);
+  const hechas = new Set(ap.map((a) => `${a.t}${a.fid}|${a.etapa}`));
   return rows.map((r) => ({ t: r.t, fid: Number(r.fid), grupo: r.grupo, nombre: r.nombre, costos: hechas.has(`${r.t}${r.fid}|costos`), nomina: hechas.has(`${r.t}${r.fid}|nomina`) }));
 }
 
@@ -461,7 +523,7 @@ async function recalcular(c, id, usuario, actual, obs) {
   if (!u.length) return actual;
   const nuevo = u.every((x) => x.nomina) ? 'completada' : u.every((x) => x.costos) ? 'pendiente_nomina' : 'pendiente_costos';
   if (nuevo === actual) return actual;
-  await c.query('UPDATE novedades SET estado = $2, version = version + 1 WHERE id = $1', [id, nuevo]);
+  await c.query('UPDATE novedades SET estado = $2 WHERE id = $1', [id, nuevo]);
   if (actual === 'pendiente_costos' && nuevo !== 'pendiente_costos') await evento(c, id, 'aprobada_costos', usuario, nuevo === 'pendiente_nomina' ? obs : null);
   if (nuevo === 'completada') await evento(c, id, 'aprobada_nomina', usuario, obs);
   return nuevo;
@@ -497,8 +559,8 @@ async function aprobacion(usuario, id, datos) {
   const obs = V.texto(datos.observacion, { campo: 'La observación', max: 500 });
   if (accion === 'devolver' && !obs) throw bad('Escribe la observación.');
   await db.withTransaction(async (c) => {
-    const act = (await c.query('SELECT n.estado, n.zona_id, n.version, z.sede_id FROM novedades n JOIN zonas z ON z.id = n.zona_id WHERE n.id = $1 FOR UPDATE OF n', [id])).rows[0];
-    if (!act || act.sede_id !== usuario.sedeId || (usuario.rolCodigo === 'coordinador' && act.zona_id !== usuario.zonaId)) throw new ErrorApp(404, 'La novedad no existe.');
+    const act = await bloquear(c, id);
+    if (!act || act.sede_id !== usuario.sedeId || (usuario.rolCodigo === 'coordinador' && act.sede_id !== usuario.zonaId)) throw new ErrorApp(404, 'La novedad no existe.');
     versionVigente(act, datos.version);
     if (!['pendiente_costos', 'pendiente_nomina'].includes(act.estado)) throw new ErrorApp(409, 'La novedad cambió de estado; recarga la página.');
     const todas = await unidades(c, id);
@@ -528,14 +590,13 @@ async function aprobacion(usuario, id, datos) {
     const tipos = el.map((x) => x.t), ids = el.map((x) => x.fid);
     const que = describir(el);
     if (accion === 'aprobar') {
-      await c.query('INSERT INTO aprobaciones (novedad_id, fila_tipo, fila_id, etapa, usuario_id) SELECT $1, t, f, $2, $3 FROM unnest($4::text[], $5::bigint[]) AS x(t, f) ON CONFLICT DO NOTHING',
-        [id, etapa, usuario.id, tipos, ids]);
-      await c.query('UPDATE novedades SET version = version + 1 WHERE id = $1', [id]);
+      await guardarAprobaciones(c, etapa, usuario.id, tipos, ids);
       const nuevo = await recalcular(c, id, usuario, act.estado, que);
-      if (nuevo === act.estado) await evento(c, id, etapa === 'costos' ? 'aprobada_parcial_costos' : 'aprobada_parcial_nomina', usuario, que);
+      // Siempre queda un evento (es la versión de la novedad): recalcular() no registra nada si el estado no cambia o si vuelve a Costos.
+      if (nuevo === act.estado || nuevo === 'pendiente_costos') await evento(c, id, etapa === 'costos' ? 'aprobada_parcial_costos' : 'aprobada_parcial_nomina', usuario, que);
     } else {
-      await c.query('DELETE FROM aprobaciones WHERE novedad_id = $1 AND (fila_tipo, fila_id) IN (SELECT t, f FROM unnest($2::text[], $3::bigint[]) AS x(t, f))', [id, tipos, ids]);
-      await c.query("UPDATE novedades SET estado = 'devuelta', version = version + 1 WHERE id = $1", [id]);
+      await c.query(`DELETE FROM detalle_aprobacion da USING unnest($1::text[], $2::bigint[]) AS x(t, f) WHERE ${ES_UNIDAD}`, [tipos, ids]);
+      await c.query("UPDATE novedades SET estado = 'devuelta' WHERE id = $1", [id]);
       await evento(c, id, etapa === 'costos' ? 'devuelta_costos' : 'devuelta_nomina', usuario, (alcance === 'novedad' ? obs : `${que}: ${obs}`).slice(0, 500));
     }
   });
@@ -550,21 +611,21 @@ async function aprobacion(usuario, id, datos) {
  */
 async function clavesUnidades(c, id) {
   const m = new Map();
-  const ca = await c.query('SELECT d.id, g.numero, d.sentido, d.servicio_codigo, d.trabajador_codigo, d.comentario, d.valor FROM detalle_cambios d JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = $1', [id]);
+  const ca = await c.query('SELECT d.id, g.numero, d.sentido, d.servicio_codigo, d.trabajador_codigo, d.comentario, d.valor FROM cambios d JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = $1', [id]);
   // El valor ligado (si lo hay) va en la clave: si cambia, la fila ya no conserva su aprobación. Sin valor la clave queda igual que antes.
   ca.rows.forEach((d) => m.set(`${d.numero}|c|${d.sentido}|${d.servicio_codigo}|${d.trabajador_codigo}|${d.comentario || ''}${d.valor === null ? '' : `|${Number(d.valor)}`}`, { t: 'c', fid: Number(d.id) }));
-  const sa = await c.query('SELECT d.id, g.numero, d.tipo, d.servicio_codigo, d.trabajador_codigo, d.unidad, d.cantidad, d.valor, d.comentario FROM detalle_saldos d JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = $1', [id]);
+  const sa = await c.query('SELECT d.id, g.numero, g.tipo, d.servicio_codigo, d.trabajador_codigo, d.unidad, d.cantidad, d.valor, d.comentario FROM saldos d JOIN grupos g ON g.id = d.grupo_id WHERE g.novedad_id = $1', [id]);
   sa.rows.forEach((d) => m.set(`${d.numero}|s|${d.tipo}|${d.servicio_codigo}|${d.trabajador_codigo}|${d.unidad}|${Number(d.cantidad)}|${Number(d.valor)}|${d.comentario || ''}`, { t: 's', fid: Number(d.id) }));
   const va = await c.query(`SELECT g.id, g.numero, g.tipo FROM grupos g WHERE g.novedad_id = $1
-    AND NOT EXISTS (SELECT 1 FROM detalle_cambios d WHERE d.grupo_id = g.id) AND NOT EXISTS (SELECT 1 FROM detalle_saldos d WHERE d.grupo_id = g.id)`, [id]);
+    AND NOT EXISTS (SELECT 1 FROM cambios d WHERE d.grupo_id = g.id) AND NOT EXISTS (SELECT 1 FROM saldos d WHERE d.grupo_id = g.id)`, [id]);
   va.rows.forEach((g) => m.set(`${g.numero}|g|${g.tipo}`, { t: 'g', fid: Number(g.id) }));
   return m;
 }
 /** Aprobaciones vigentes con la clave de su unidad: [{clave, etapa, usuario_id, creado_en}]. Se toma antes de reemplazar los grupos al editar. */
 async function aprobacionesPorClave(c, id) {
   const claves = await clavesUnidades(c, id), porId = new Map([...claves].map(([k, u]) => [`${u.t}${u.fid}`, k]));
-  const ap = (await c.query('SELECT fila_tipo, fila_id, etapa, usuario_id, creado_en FROM aprobaciones WHERE novedad_id = $1', [id])).rows;
-  const res = ap.map((a) => ({ clave: porId.get(`${a.fila_tipo}${a.fila_id}`), etapa: a.etapa, usuario_id: a.usuario_id, creado_en: a.creado_en })).filter((a) => a.clave);
+  const ap = await leerAprobaciones(c, id);
+  const res = ap.map((a) => ({ clave: porId.get(`${a.t}${a.fid}`), etapa: a.etapa, usuario_id: a.usuario_id, creado_en: a.creado_en })).filter((a) => a.clave);
   res.todas = new Set(claves.keys()); // todas las unidades que tenía la novedad (con o sin aprobación), para reconocerlas aunque cambie el número de su grupo
   return res;
 }
@@ -597,7 +658,7 @@ async function conservarAprobaciones(c, id, antes, adjCambio = () => false) {
   if (antes.some((a) => a.etapa === 'nomina' && !nuevaClave(a))) throw new ErrorApp(409, 'Nómina ya aprobó a algún trabajador que intentas cambiar o quitar. Devuelve primero la novedad.');
   for (const a of antes) {
     const k = nuevaClave(a), u = k && claves.get(k);
-    if (u) await c.query('INSERT INTO aprobaciones (novedad_id, fila_tipo, fila_id, etapa, usuario_id, creado_en) VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING', [id, u.t, u.fid, a.etapa, a.usuario_id, a.creado_en]);
+    if (u) await guardarAprobaciones(c, a.etapa, a.usuario_id, [u.t], [u.fid], a.creado_en);
   }
 }
 
@@ -633,8 +694,8 @@ async function transicion(usuario, id, accion, observacion, version) {
   let nombre = accion;
   const obs = V.texto(observacion, { campo: 'La observación', max: 500 });
   await db.withTransaction(async (c) => {
-    const act = (await c.query('SELECT n.estado, n.zona_id, n.version, z.sede_id FROM novedades n JOIN zonas z ON z.id = n.zona_id WHERE n.id = $1 FOR UPDATE OF n', [id])).rows[0];
-    if (!act || act.sede_id !== usuario.sedeId || (usuario.rolCodigo === 'coordinador' && act.zona_id !== usuario.zonaId)) throw new ErrorApp(404, 'La novedad no existe.');
+    const act = await bloquear(c, id);
+    if (!act || act.sede_id !== usuario.sedeId || (usuario.rolCodigo === 'coordinador' && act.sede_id !== usuario.zonaId)) throw new ErrorApp(404, 'La novedad no existe.');
     versionVigente(act, version);
     // "devolver" lo decide el estado actual: en Costos devuelve Costos; en Nómina, Nómina.
     if (accion === 'devolver') nombre = act.estado === 'pendiente_nomina' ? 'devolverNomina' : 'devolverCostos';
@@ -645,10 +706,10 @@ async function transicion(usuario, id, accion, observacion, version) {
     if (t.obs && !obs) throw bad('Escribe la observación.');
     // Con trabajadores ya aprobados por Nómina (se pagan) no se anula la novedad completa.
     if (nombre === 'anular' && (await unidades(c, id)).some((x) => x.nomina)) throw new ErrorApp(409, 'Nómina ya aprobó a algún trabajador de esta novedad, por eso no se puede anular.');
-    await c.query('UPDATE novedades SET estado = $2, version = version + 1 WHERE id = $1', [id, t.a]);
+    await c.query('UPDATE novedades SET estado = $2 WHERE id = $1', [id, t.a]);
     await evento(c, id, t.evento, usuario, obs);
     // Reabrir empieza de nuevo las aprobaciones; al reenviar, lo ya aprobado se conserva y el estado sale de lo que falte.
-    if (nombre === 'reabrir') await c.query('DELETE FROM aprobaciones WHERE novedad_id = $1', [id]);
+    if (nombre === 'reabrir') await c.query(`DELETE FROM detalle_aprobacion WHERE id IN (SELECT u.da_id FROM ${repo.UNIDADES_APROBADAS} u WHERE u.novedad_id = $1)`, [id]);
     if (nombre === 'reenviar') await recalcular(c, id, usuario, t.a);
   });
   return repo.obtener(usuario, id);

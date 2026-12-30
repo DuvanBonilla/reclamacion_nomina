@@ -71,17 +71,17 @@
    * @param {object[]} detalles Detalles del grupo. @returns {{d:object, bloque:boolean, ultima:boolean}[]} Cada fila con si va en un bloque de ligados y si es la última del bloque.
    */
   function ordenCambio(detalles) {
-    const sin = (sentido) => detalles.filter((d) => d.par === undefined && d.sentido === sentido).map((d) => ({ d, bloque: false, ultima: true }));
-    const bloques = [...new Set(detalles.filter((d) => d.par !== undefined).map((d) => d.par))]
-      .map((par) => detalles.filter((d) => d.par === par).sort((a, b) => (a.sentido === b.sentido ? 0 : a.sentido === 'entra' ? -1 : 1)))
+    const sin = (sentido) => detalles.filter((d) => d.vinculo === undefined && d.sentido === sentido).map((d) => ({ d, bloque: false, ultima: true }));
+    const bloques = [...new Set(detalles.filter((d) => d.vinculo !== undefined).map((d) => d.vinculo))]
+      .map((vinculo) => detalles.filter((d) => d.vinculo === vinculo).sort((a, b) => (a.sentido === b.sentido ? 0 : a.sentido === 'entra' ? -1 : 1)))
       .flatMap((b) => b.map((d, i) => ({ d, bloque: true, ultima: i === b.length - 1 })));
     return [...sin('entra'), ...bloques, ...sin('sale')];
   }
   function tablaGrupo(g, n) {
     if (g.tipo === 'cambio') {
       // Columna de valor solo si el grupo tiene trabajadores ligados: al que sale se le resta (−) y al que entra se le suma (+).
-      const conValor = g.detalles.some((d) => d.par !== undefined);
-      const celdaValor = (d) => (conValor ? `<td data-lbl="Valor">${d.par === undefined ? '—' : `${d.sentido === 'sale' ? '−' : '+'}${H.fmtCOP(d.valor)}`}</td>` : '');
+      const conValor = g.detalles.some((d) => d.vinculo !== undefined);
+      const celdaValor = (d) => (conValor ? `<td data-lbl="Valor">${d.vinculo === undefined ? '—' : `${d.sentido === 'sale' ? '−' : '+'}${H.fmtCOP(d.valor)}`}</td>` : '');
       return `<div class="tabla-wrap tabla-wrap--mini"><table class="tabla"><thead><tr><th>Movimiento</th><th>Servicio</th><th>Trabajador</th>${conValor ? '<th>Valor</th>' : ''}<th>Comentario</th><th>Aprobación</th></tr></thead><tbody>${
         ordenCambio(g.detalles).map(({ d, bloque, ultima }) => `<tr><td data-lbl="Movimiento"><span class="pill-mov pill-mov--${d.sentido}">${d.sentido === 'sale' ? 'Sale' : 'Entra'}</span></td><td data-lbl="Servicio">${e(d.servicio)}</td><td data-lbl="Trabajador">${e(d.trabajador)} <small>${e(d.cod)}</small></td>${celdaValor(d)}<td data-lbl="Comentario">${e(d.comentario) || '—'}</td>${celdaAprob(n, g, d)}</tr>`
           // Los trabajadores ligados se ven juntos, como una sola casilla: sin línea entre ellos y con un fondo suave.

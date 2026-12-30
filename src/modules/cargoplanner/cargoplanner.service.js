@@ -238,15 +238,16 @@ const servicios = async (sede) => {
   }), site);
 };
 /**
- * Trabajadores de Cargoplanner como `{codigo (Overlord), nombre}`. Con `rutaTrabajadores` vacía en `config/cargoplanner.js` sale una lista vacía.
+ * Trabajadores de Cargoplanner como `{codigo (Overlord), nombre, cedula}`. Con `rutaTrabajadores` vacía en `config/cargoplanner.js` sale una lista vacía.
  * @param {string} sede Nombre de la sede activa.
- * @returns {Promise<Array<{codigo: string, nombre: string}>>}
+ * @returns {Promise<Array<{codigo: string, nombre: string, cedula: string}>>}
  */
 const trabajadores = async (sede) => {
   const site = cfg.rutaTrabajadores ? siteOError(sede) : undefined;
   return cargar(`trabajadores:${site}`, 'trabajadores', cfg.rutaTrabajadores, (lista) => filtrarTrabajadores(lista, site), (r) => ({
     codigo: String(r[cfg.campos.trabajadorCodigo]).trim(),
     nombre: String(r[cfg.campos.trabajadorNombre] ?? '').trim(),
+    cedula: String(r[cfg.campos.trabajadorDNI] ?? '').trim(),
   }), site);
 };
 

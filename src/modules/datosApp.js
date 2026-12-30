@@ -31,7 +31,7 @@ async function datosApp(usuario, { extraIds } = {}) {
     repo.listar(usuario, { desde: periodo, extraIds }),
     cargoplanner.catalogos(usuario.sede),
     // Solo las zonas y coordinadores de la sede activa.
-    db.query('SELECT z.nombre AS zona, s.nombre AS subzona FROM zonas z JOIN subzonas s ON s.zona_id = z.id WHERE z.sede_id = $1 ORDER BY z.id, s.id', [usuario.sedeId]),
+    db.query('SELECT z.nombre AS zona, s.nombre AS subzona FROM sedes z JOIN subzonas s ON s.sede_id = z.id WHERE z.id = $1 ORDER BY s.id', [usuario.sedeId]),
     db.query('SELECT id, nombre, activo FROM coordinadores WHERE sede_id = $1 ORDER BY nombre', [usuario.sedeId]),
   ]);
   const zonas = {};
@@ -44,7 +44,7 @@ async function datosApp(usuario, { extraIds } = {}) {
     usuario: { id: usuario.id, nombre: usuario.nombre, correo: usuario.correo, rol: usuario.rol, zona: usuario.zona, sede: usuario.sede, permisos: usuario.permisos },
     zonas: propias,
     servicios: cat.servicios.map((s) => ({ id: s.codigo, nombre: s.nombre, categoria: s.categoria || '' })),
-    trabajadores: cat.trabajadores.map((t) => ({ cod: t.codigo, nombre: t.nombre })),
+    trabajadores: cat.trabajadores.map((t) => ({ cod: t.codigo, nombre: t.nombre, cedula: t.cedula || '' })),
     coordinadores: coords.rows,
     cargoplannerConectado: cargoplanner.conectado,
     unidades: ['Jornal', 'Hora', 'Caja', 'No aplica'],
